@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: "Lookbook", href: "#lookbook" },
   { label: "Starts From ₹3L", href: "#package" },
   { label: "Stories", href: "#stories" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -52,19 +53,19 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:flex xl:gap-6">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative whitespace-nowrap py-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#191614]/80 transition-colors hover:text-[#8C312B] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#8C312B] after:transition-all after:duration-300 hover:after:w-full"
+              className="relative whitespace-nowrap py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#191614]/80 transition-colors hover:text-[#8C312B] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#8C312B] after:transition-all after:duration-300 hover:after:w-full xl:text-xs"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Instagram Link + Consult CTA + Mobile Trigger */}
+        {/* Instagram Link + Mobile Trigger */}
         <div className="flex shrink-0 items-center gap-4">
           <a
             href="https://www.instagram.com/reo20_1/"
@@ -75,13 +76,6 @@ export default function Navbar() {
           >
             <InstagramGlyph className="h-3.5 w-3.5 text-[#8C312B]" />
             <span>INSTAGRAM</span>
-          </a>
-
-          <a
-            href="#contact"
-            className="hidden whitespace-nowrap border border-[#8C312B] bg-[#8C312B] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#FAF6F0] transition-colors hover:bg-[#191614] hover:border-[#191614] lg:inline-block"
-          >
-            Consult
           </a>
 
           <button
@@ -117,13 +111,6 @@ export default function Navbar() {
                   {item.label}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="py-3 text-xs font-semibold tracking-[0.16em] uppercase text-[#8C312B]"
-              >
-                Book Consultation
-              </a>
               <a
                 href="https://www.instagram.com/reo20_1/"
                 target="_blank"

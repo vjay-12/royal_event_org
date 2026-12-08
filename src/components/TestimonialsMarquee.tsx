@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Star } from "lucide-react";
 import { FAMILY_STORIES } from "@/data/portfolio";
+import { CONTACT_DETAILS } from "@/data/showcaseData";
 
 const MARQUEE_ITEMS = [...FAMILY_STORIES, ...FAMILY_STORIES];
 const CARD_STEP = 396; // 372px card + 24px gap
@@ -83,7 +84,7 @@ export default function TestimonialsMarquee() {
 
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href="https://share.google/ZOTP1a3adtCnBD96M"
+              href={CONTACT_DETAILS.googleBusinessUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border-b border-[#9E7432] pb-1 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614] transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"

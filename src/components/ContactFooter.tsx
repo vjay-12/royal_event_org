@@ -2,10 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import InstagramGlyph from "@/components/InstagramGlyph";
 import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import FloatingContactButton from "@/components/FloatingContactButton";
+import { CONTACT_DETAILS } from "@/data/showcaseData";
 
 export default function ContactFooter() {
   const [name, setName] = useState("");
@@ -34,7 +35,7 @@ export default function ContactFooter() {
       {/* 07B. Dark Charcoal Consultation Section with Architectural Underline Inputs */}
       <footer
         id="contact"
-        className="bg-[#191614] pt-16 pb-12 text-[#FAF6F0] sm:pt-22"
+        className="scroll-mt-16 bg-[#191614] pt-16 pb-12 text-[#FAF6F0] sm:pt-22"
       >
         <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-12 border-b border-[#FAF6F0]/15 pb-16 lg:grid-cols-12 lg:gap-16">
@@ -53,35 +54,84 @@ export default function ContactFooter() {
                 and Tamil Nadu.
               </p>
 
-              <div className="mt-9 space-y-5 border-t border-[#FAF6F0]/15 pt-6 text-sm">
-                <div className="flex items-center justify-between border-b border-[#FAF6F0]/10 pb-3">
-                  <span className="text-xs tracking-[0.16em] uppercase text-[#FAF6F0]/55">
-                    Social Showcase
+              <div className="mt-8 space-y-4 border-t border-[#FAF6F0]/15 pt-6 text-sm">
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#FAF6F0]/12 pb-3">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    Address
+                  </span>
+                  <span className="text-right font-serif text-lg text-[#FAF6F0]">
+                    {CONTACT_DETAILS.address}
+                  </span>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#FAF6F0]/12 pb-3">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    Phone
                   </span>
                   <a
-                    href="https://www.instagram.com/reo20_1/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow Royal Event Organizer on Instagram"
-                    className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
+                    href={CONTACT_DETAILS.phoneHref}
+                    className="font-serif text-lg text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
                   >
-                    <InstagramGlyph className="h-4 w-4 text-[#9E7432]" />
-                    <span>INSTAGRAM</span>
+                    {CONTACT_DETAILS.phone}
                   </a>
                 </div>
 
-                <div className="flex items-center justify-between border-b border-[#FAF6F0]/10 pb-3">
-                  <span className="text-xs tracking-[0.16em] uppercase text-[#FAF6F0]/55">
-                    Service Region
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#FAF6F0]/12 pb-3">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    WhatsApp
                   </span>
-                  <span className="font-serif text-lg text-[#FAF6F0]">
-                    Vellore &bull; Tamil Nadu
-                  </span>
+                  <a
+                    href={CONTACT_DETAILS.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-serif text-lg text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
+                  >
+                    {CONTACT_DETAILS.whatsapp}
+                  </a>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[0.16em] uppercase text-[#FAF6F0]/55">
-                    Flagship Wedding Suite
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#FAF6F0]/12 pb-3">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    Email
+                  </span>
+                  <a
+                    href={`mailto:${CONTACT_DETAILS.email}`}
+                    className="break-all text-right font-serif text-lg text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
+                  >
+                    {CONTACT_DETAILS.email}
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 border-b border-[#FAF6F0]/12 pb-3">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    Social
+                  </span>
+                  <div className="flex flex-wrap items-center justify-end gap-5">
+                    <a
+                      href={CONTACT_DETAILS.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Follow Royal Event Organizer on Instagram"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
+                    >
+                      <InstagramGlyph className="h-3.5 w-3.5 text-[#9E7432]" />
+                      <span>INSTAGRAM</span>
+                    </a>
+                    <a
+                      href={CONTACT_DETAILS.googleBusinessUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#FAF6F0] transition-colors hover:text-[#9E7432]"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#9E7432]" />
+                      <span>Google Business</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-4 pt-0.5">
+                  <span className="text-[11px] tracking-[0.16em] uppercase text-[#FAF6F0]/55">
+                    Flagship Suite
                   </span>
                   <span className="font-serif text-lg text-[#9E7432]">
                     Package Starts From ₹3L
