@@ -1,0 +1,348 @@
+export type PortfolioCategory = "wedding" | "birthday";
+
+export interface PortfolioItem {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  category: PortfolioCategory;
+  tag: string;
+  title: string;
+  note: string;
+}
+
+export interface CelebrationChapter {
+  num: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  highlights: string[];
+}
+
+export interface PackageLineItem {
+  index: string;
+  title: string;
+  detail: string;
+}
+
+export interface FamilyStory {
+  quote: string;
+  family: string;
+  occasion: string;
+  location: string;
+  rating: number;
+}
+
+export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+  {
+    id: "wed-muhurtham",
+    src: "/images/muhurtham.jpg",
+    width: 1080,
+    height: 810,
+    category: "wedding",
+    tag: "Traditional Muhurtham",
+    title: "Temple-Arch Garland Mandapam",
+    note: "Auspicious South Indian Muhurtham stage with marigold, jasmine, and crimson floral temple arches beneath a hanging blossom canopy.",
+  },
+  {
+    id: "wed-entrance",
+    src: "/images/royal/wed/Entrance.webp",
+    width: 1079,
+    height: 1080,
+    category: "wedding",
+    tag: "Grand Entrance",
+    title: "Peach & Amber Fairy-Light Walk",
+    note: "Pleated peach-chiffon ceiling corridor studded with warm fairy lights, brass chandeliers, ornate urns, and patterned red carpet.",
+  },
+  {
+    id: "wed-6",
+    src: "/images/royal/wed/wed6.jpg",
+    width: 1280,
+    height: 573,
+    category: "wedding",
+    tag: "Signature Reception",
+    title: "Lotus Crystal Canopy Stage",
+    note: "Sculptural ivory lotus relief framed by blush marble panels, cascading crystal floral garlands, and chandeliers.",
+  },
+  {
+    id: "bd-3",
+    src: "/images/royal/bd/bd3.jpg",
+    width: 1360,
+    height: 621,
+    category: "birthday",
+    tag: "First Birthday",
+    title: "Krithvika Butterfly Garden",
+    note: "Custom arched backdrop with lilac-blush organic balloons, illuminated marquee name letters, milestone easel, and dessert pedestals.",
+  },
+  {
+    id: "wed-767560413",
+    src: "/images/royal/wed/767560413_17903274492498426_2586168786115629126_n.webp",
+    width: 1080,
+    height: 724,
+    category: "wedding",
+    tag: "Floral Mandap",
+    title: "Crimson & Marigold Ring Arch",
+    note: "Pleated ivory drape stage anchored by a circular fresh-floral ring, glowing butterfly floor lamps, and velvet loveseat.",
+  },
+  {
+    id: "wed-625572065",
+    src: "/images/royal/wed/625572065_17875339446498426_6905909445561280079_n.webp",
+    width: 1080,
+    height: 688,
+    category: "wedding",
+    tag: "Classic Muhurtham",
+    title: "Ivory & Gold Monogram Frame",
+    note: "Boxed white chrysanthemum floral border with carved gold royal settee, brass candle columns, and custom monogram crest.",
+  },
+  {
+    id: "bd-1",
+    src: "/images/royal/bd/bd1.webp",
+    width: 838,
+    height: 1080,
+    category: "birthday",
+    tag: "Garden Soirée",
+    title: "Sky-Blue & Gold Confetti Ring",
+    note: "Outdoor lawn installation featuring powder-blue, white, and chrome-gold balloons framing a warm script neon birthday sign.",
+  },
+  {
+    id: "wed-1",
+    src: "/images/wed/wed1.webp",
+    width: 1080,
+    height: 788,
+    category: "wedding",
+    tag: "Twilight Reception",
+    title: "Royal Violet & LED Lotus Wings",
+    note: "Rich aubergine drapes contrasted with warm LED-rimmed architectural wing panels and rose-pink floral clusters.",
+  },
+  {
+    id: "wed-625509619",
+    src: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    width: 1080,
+    height: 1080,
+    category: "wedding",
+    tag: "Traditional Welcome",
+    title: "Chenda Melam Couple Procession",
+    note: "Energetic traditional percussion ensemble heralding the newlyweds onto an ivory-and-floral celebration stage.",
+  },
+  {
+    id: "bd-509278127",
+    src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
+    width: 1080,
+    height: 907,
+    category: "birthday",
+    tag: "Kids Theme Party",
+    title: "Crimson Rose Wall & Safari Fun",
+    note: "Vibrant red floral backdrop with metallic lilac-and-gold balloon arch, themed cake pedestals, and playful character cutouts.",
+  },
+  {
+    id: "wed-769294764",
+    src: "/images/royal/wed/769294764_17903272713498426_3462190160121176296_n.webp",
+    width: 1080,
+    height: 566,
+    category: "wedding",
+    tag: "Grand Hall",
+    title: "Teal Peacock-Petal Backdrop",
+    note: "Deep teal pleated drapery illuminated by glowing scalloped wing panels, twin floral side arches, and hanging jasmine strings.",
+  },
+  {
+    id: "wed-768247420",
+    src: "/images/royal/wed/768247420_17903272323498426_9111678285524270600_n.webp",
+    width: 1080,
+    height: 629,
+    category: "wedding",
+    tag: "Botanical Stage",
+    title: "Emerald Hedge & Blossom Arch",
+    note: "Lush green botanical wall topped with vibrant mixed roses, globe floor lamps, and an ivory tufted gold-trim sofa.",
+  },
+  {
+    id: "bd-2",
+    src: "/images/royal/bd/bd2.webp",
+    width: 1080,
+    height: 1080,
+    category: "birthday",
+    tag: "Evening Celebration",
+    title: "Neon Spectrum Balloon Arch",
+    note: "Dramatic golden-draped backdrop illuminated with crimson and cobalt uplighting around a butterfly-accented balloon ring.",
+  },
+  {
+    id: "wed-768567725",
+    src: "/images/royal/wed/768567725_17903273310498426_6689961633286674887_n.webp",
+    width: 1080,
+    height: 600,
+    category: "wedding",
+    tag: "Fairy-Light Stage",
+    title: "Champagne Drapes & Crimson Orbs",
+    note: "Warm champagne curtain waterfall backlit by fairy-light strands, vibrant floral valance, and carved antique gold seating.",
+  },
+  {
+    id: "wed-5",
+    src: "/images/royal/wed/wed5.jpg",
+    width: 1020,
+    height: 566,
+    category: "wedding",
+    tag: "Engagement & Reception",
+    title: "Pastel Lilac Architectural Waves",
+    note: "Soft lavender drapery layered with sculptural white wire-mesh wave screens and minimalist floral pedestal columns.",
+  },
+  {
+    id: "bd-509642858",
+    src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
+    width: 1080,
+    height: 994,
+    category: "birthday",
+    tag: "Botanical Birthday",
+    title: "Garden Wall & Azure Balloon Ring",
+    note: "Crisp green hedge backdrop accented with sky-blue and metallic-gold balloons and a glowing Happy Birthday neon centerpiece.",
+  },
+];
+
+export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
+  {
+    num: "01",
+    title: "Muhurtham & Temple Mandaps",
+    subtitle: "Dawn Rituals • Vaazhai Maram • Sacred Floristry",
+    description:
+      "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, and live Mangala Vathiyam.",
+    image: "/images/muhurtham.jpg",
+    imageWidth: 1080,
+    imageHeight: 810,
+    imageAlt: "Traditional temple-arch floral Muhurtham mandapam with fresh marigold, jasmine canopy, and golden backdrop",
+    highlights: ["Twin Banana Tree Entrance", "Nadaswaram & Thavil", "200-Guest Morning Tiffin"],
+  },
+  {
+    num: "02",
+    title: "Grand Receptions & Stage Craft",
+    subtitle: "Sculptural Backdrops • Crystal Canopies • Lighting",
+    description:
+      "Architectural lotus reliefs, pleated velvet and silk drapery, monogrammed crests, and fairy-lit entrance corridors designed to photograph effortlessly from every angle.",
+    image: "/images/wed/wed1.webp",
+    imageWidth: 1080,
+    imageHeight: 788,
+    imageAlt: "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
+    highlights: ["Custom Stage Architecture", "400-Guest Grand Dinner", "DJ & Concert Soundscape"],
+  },
+  {
+    num: "03",
+    title: "Haldi, Mehendi & Sangeet",
+    subtitle: "Percussion Welcomes • Live Stalls • Folk Energy",
+    description:
+      "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral rings, interactive beverage and chaat stalls, and seamless stage transitions.",
+    image: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    imageWidth: 1080,
+    imageHeight: 1080,
+    imageAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
+    highlights: ["Chenda Melam Processions", "5 Live Refreshment Stalls", "Botanical & Ring Backdrops"],
+  },
+  {
+    num: "04",
+    title: "Milestone Birthdays & 1st Year Parties",
+    subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
+    description:
+      "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, and outdoor lawn balloon rings crafted with the same design discipline.",
+    image: "/images/royal/bd/bd1.webp",
+    imageWidth: 838,
+    imageHeight: 1080,
+    imageAlt: "Outdoor sky-blue and gold confetti balloon ring with neon Happy Birthday sign",
+    highlights: ["Marquee Letters & Easels", "Theme Cutouts & Pedestals", "Indoor & Lawn Installations"],
+  },
+];
+
+export const WEDDING_PACKAGE_ITEMS: PackageLineItem[] = [
+  {
+    index: "01",
+    title: "400-Guest Grand Dinner (20+ Items)",
+    detail: "Lavish evening reception spread with traditional sweets, specialty curries, live counters, and curated banana-leaf or buffet dining.",
+  },
+  {
+    index: "02",
+    title: "200-Guest Morning Tiffin (15+ Items)",
+    detail: "Authentic dawn Muhurtham breakfast served warm—filter coffee, tiffin classics, pongal, vadai, and regional delicacies.",
+  },
+  {
+    index: "03",
+    title: "Muhurtham & Reception Stages",
+    detail: "Two distinct architectural stage builds—traditional auspicious mandap framing by morning and bespoke sculptural reception backdrop by evening.",
+  },
+  {
+    index: "04",
+    title: "Outdoor Decor & Twin Banana Trees",
+    detail: "Grand draped welcome corridor with fairy lighting, ornate floral urns, red carpet aisle, and auspicious Vaazhai Maram entrance framing.",
+  },
+  {
+    index: "05",
+    title: "Mangala Vathiyam Ensemble",
+    detail: "Live classical Nadaswaram and Thavil musicians accompanying sacred Muhurtham timings and family welcomes.",
+  },
+  {
+    index: "06",
+    title: "DJ & Reception Soundscape",
+    detail: "Professional evening DJ, crisp hall audio engineering, and warm ambient stage lighting.",
+  },
+  {
+    index: "07",
+    title: "5 Live Refreshment Stalls",
+    detail: "Interactive guest stalls covering welcome beverages, chaat/snacks, fresh juices, desserts, and traditional paan or beeda.",
+  },
+  {
+    index: "08",
+    title: "Uniformed Service Staff",
+    detail: "Dedicated hospitality crew managing dining hall turnover, VIP seating, and round-the-clock guest assistance.",
+  },
+  {
+    index: "09",
+    title: "Mini-Bus Guest Transport (~10 km)",
+    detail: "Organized mini-bus shuttle coordination within an approximate 10 km radius for effortless family and guest transit.",
+  },
+  {
+    index: "10",
+    title: "400 Return Gifts (Thamboolam)",
+    detail: "Thoughtfully packed auspicious return-gift bags ready for distribution to every departing guest.",
+  },
+];
+
+export const FAMILY_STORIES: FamilyStory[] = [
+  {
+    quote:
+      "From the 6 AM dawn Muhurtham floral mandapam to the banana-leaf breakfast for 200 relatives, our family stayed completely relaxed while every ritual ran on time.",
+    family: "Sundaram & Meenakshi Family",
+    occasion: "Muhurtham & Temple Mandapam",
+    location: "Vellore",
+    rating: 5,
+  },
+  {
+    quote:
+      "Guests walked through the peach fairy-light corridor into the LED lotus wing reception stage and immediately asked who designed the hall.",
+    family: "Praveen & Kavya",
+    occasion: "Grand Reception & Stage Craft",
+    location: "Chennai",
+    rating: 5,
+  },
+  {
+    quote:
+      "Having one team handle the 400-guest dinner, five refreshment stalls, Mangala Vathiyam, mini-bus shuttle, and 400 return gifts kept our budget transparent and stress-free.",
+    family: "Karthikeyan & Nithya Family",
+    occasion: "Complete Wedding Package",
+    location: "Kanchipuram",
+    rating: 5,
+  },
+  {
+    quote:
+      "They transformed our daughter Krithvika’s first birthday into a butterfly storybook—custom cutouts, marquee letters, and dessert pedestals finished hours before guests arrived.",
+    family: "Aravind & Sneha",
+    occasion: "1st Year Birthday Celebration",
+    location: "Vellore",
+    rating: 5,
+  },
+  {
+    quote:
+      "The live Chenda Melam procession brought unforgettable energy to our sangeet and reception entrance, backed by courteous uniformed dining staff throughout the night.",
+    family: "Vignesh & Deepika",
+    occasion: "Sangeet & Family Hospitality",
+    location: "Ranipet",
+    rating: 5,
+  },
+];
