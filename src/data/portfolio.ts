@@ -20,7 +20,7 @@ export interface CelebrationChapter {
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
-  trimLetterbox?: boolean;
+  imageClass: string;
   highlights: string[];
 }
 
@@ -212,6 +212,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageWidth: 1080,
     imageHeight: 810,
     imageAlt: "Traditional temple-arch floral Muhurtham mandapam with fresh marigold, jasmine canopy, and golden backdrop",
+    imageClass: "h-full w-full object-cover object-center",
     highlights: ["Twin Banana Tree Entrance", "Nadaswaram & Thavil", "200-Guest Morning Tiffin"],
   },
   {
@@ -224,7 +225,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageWidth: 1080,
     imageHeight: 788,
     imageAlt: "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
-    trimLetterbox: true,
+    imageClass: "h-full w-full scale-[1.06] object-cover object-center",
     highlights: ["Custom Stage Architecture", "400-Guest Grand Dinner", "DJ & Concert Soundscape"],
   },
   {
@@ -237,6 +238,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageWidth: 1080,
     imageHeight: 1080,
     imageAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
+    imageClass: "h-full w-full object-cover object-[50%_28%]",
     highlights: ["Chenda Melam Processions", "5 Live Refreshment Stalls", "Botanical & Ring Backdrops"],
   },
   {
@@ -249,6 +251,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageWidth: 1360,
     imageHeight: 621,
     imageAlt: "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
+    imageClass: "h-full w-full object-cover object-center",
     highlights: ["Marquee Letters & Easels", "Theme Cutouts & Pedestals", "Indoor & Lawn Installations"],
   },
 ];
