@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -28,7 +28,7 @@ export default function Hero() {
     <section
       id="top"
       ref={heroRef}
-      className="relative bg-[#FAF6F0] pt-6 pb-8 sm:pt-7 sm:pb-10 lg:pt-8 lg:pb-12"
+      className="relative border-b border-[#9E7432]/30 bg-[#FAF6F0] pt-7 pb-12 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16"
     >
       <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-start gap-9 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
         {/* Left Editorial Column */}
@@ -96,19 +96,19 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.55, ease: EASE }}
-            className="mb-7 flex flex-wrap items-center gap-7"
+            className="mb-7 flex flex-wrap items-center gap-5"
           >
             <a
               href="#package"
-              className="group relative inline-flex items-center gap-2.5 border-b border-[#9E7432] pb-2 text-xs font-semibold tracking-[0.16em] uppercase text-[#8C312B] transition-colors hover:text-[#191614] after:absolute after:bottom-[-1px] after:left-0 after:h-[1.5px] after:w-0 after:bg-[#8C312B] after:transition-all after:duration-300 hover:after:w-full"
+              className="inline-flex items-center gap-2.5 bg-[#8C312B] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FAF6F0] transition-colors hover:bg-[#191614]"
             >
               <span>Explore Package &bull; Starts From ₹3L</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowDownRight className="h-4 w-4" />
             </a>
 
             <a
               href="#lookbook"
-              className="inline-flex items-center gap-2 border-b border-[#9E7432]/40 pb-2 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614]/80 transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"
+              className="inline-flex items-center gap-2 border-b border-[#9E7432] pb-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614] transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"
             >
               <span>Browse Event Lookbook</span>
             </a>

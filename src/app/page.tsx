@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import FluidDivider from "@/components/FluidDivider";
 import Manifesto from "@/components/Manifesto";
 import Celebrations from "@/components/Celebrations";
 import Lookbook from "@/components/Lookbook";
@@ -13,7 +12,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <FluidDivider />
         <Manifesto />
         <Celebrations />
         <Lookbook />

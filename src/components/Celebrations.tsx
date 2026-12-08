@@ -57,7 +57,6 @@ export default function Celebrations() {
                   onClick={() => setActiveIndex(idx)}
                   role="button"
                   tabIndex={0}
-                  data-cursor="interactive"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();

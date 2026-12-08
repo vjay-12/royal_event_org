@@ -5,7 +5,6 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${jakarta.variable} ${notoTamil.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#FAF6F0] text-[#191614] font-sans selection:bg-[#8C312B] selection:text-[#FAF6F0]">
-        <CustomCursor />
         {children}
       </body>
     </html>

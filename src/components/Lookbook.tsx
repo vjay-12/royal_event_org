@@ -156,7 +156,6 @@ export default function Lookbook() {
                 }}
                 role="button"
                 tabIndex={0}
-                data-cursor="interactive"
                 aria-label={`Open ${item.title} in lightbox`}
                 className="group mb-8 break-inside-avoid cursor-pointer border-b border-[#9E7432]/30 pb-4 focus:outline-none"
               >
