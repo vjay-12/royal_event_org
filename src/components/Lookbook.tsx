@@ -8,18 +8,10 @@ import { PORTFOLIO_ITEMS, PortfolioCategory } from "@/data/portfolio";
 
 type FilterValue = "all" | PortfolioCategory;
 
-const FILTER_TABS: { label: string; value: FilterValue; count: number }[] = [
-  { label: "All", value: "all", count: PORTFOLIO_ITEMS.length },
-  {
-    label: "Weddings & Stages",
-    value: "wedding",
-    count: PORTFOLIO_ITEMS.filter((i) => i.category === "wedding").length,
-  },
-  {
-    label: "Birthdays & Milestones",
-    value: "birthday",
-    count: PORTFOLIO_ITEMS.filter((i) => i.category === "birthday").length,
-  },
+const FILTER_TABS: { label: string; value: FilterValue }[] = [
+  { label: "All Moments", value: "all" },
+  { label: "Weddings & Stages", value: "wedding" },
+  { label: "Birthdays & Milestones", value: "birthday" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -93,7 +85,7 @@ export default function Lookbook() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#191614]/70">
-            {PORTFOLIO_ITEMS.length} authentic installations by Royal Event Organizer—filter by
+            Authentic installations by Royal Event Organizer—filter by
             occasion or select any frame for a fullscreen inspection.
           </p>
         </div>
@@ -123,9 +115,7 @@ export default function Lookbook() {
                       : "text-[#191614]/60 hover:text-[#191614]"
                   }`}
                 >
-                  <span>
-                    {tab.label} ({tab.count})
-                  </span>
+                  <span>{tab.label}</span>
                   {selected && (
                     <motion.span
                       layoutId="lookbookTabUnderline"
@@ -139,7 +129,7 @@ export default function Lookbook() {
           </div>
 
           <span className="text-xs font-medium tracking-[0.12em] uppercase text-[#9E7432]">
-            {visibleItems.length} Frames Shown
+            Curated Archive
           </span>
         </div>
 
@@ -259,9 +249,7 @@ export default function Lookbook() {
 
                 <div className="border-t border-[#9E7432]/30 pt-4">
                   <div className="mb-3 flex items-center justify-between text-xs tracking-[0.14em] uppercase text-[#9E7432]">
-                    <span>
-                      Frame {lightboxIndex + 1} / {visibleItems.length}
-                    </span>
+                    <span>Curated Lookbook</span>
                     <span>&larr; &rarr; Keys</span>
                   </div>
 

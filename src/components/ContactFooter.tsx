@@ -49,8 +49,8 @@ export default function ContactFooter() {
               </h2>
               <p className="mt-5 text-sm leading-[1.8] text-[#FAF6F0]/70">
                 Share your Muhurtham or birthday date to preview stage concepts,
-                20+ item dinner menus, and venue availability across Vellore,
-                Chennai, and Tamil Nadu.
+                20+ item dinner menus, and venue availability across Vellore
+                and Tamil Nadu.
               </p>
 
               <div className="mt-9 space-y-5 border-t border-[#FAF6F0]/15 pt-6 text-sm">
@@ -75,7 +75,7 @@ export default function ContactFooter() {
                     Service Region
                   </span>
                   <span className="font-serif text-lg text-[#FAF6F0]">
-                    Vellore &bull; Chennai &bull; Tamil Nadu
+                    Vellore &bull; Tamil Nadu
                   </span>
                 </div>
 
@@ -190,7 +190,7 @@ export default function ContactFooter() {
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="e.g., Vellore / Chennai · ~400 Dinner Guests · Lotus stage"
+                  placeholder="e.g., Vellore, Tamil Nadu · ~400 Dinner Guests · Lotus stage"
                   className="mt-2 w-full border-b border-[#FAF6F0]/30 bg-transparent pb-2.5 text-sm text-[#FAF6F0] placeholder:text-[#FAF6F0]/35 focus:border-[#9E7432] focus:outline-none"
                 />
               </div>

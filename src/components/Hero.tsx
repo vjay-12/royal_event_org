@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
-import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -41,7 +40,7 @@ export default function Hero() {
             className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase text-[#8C312B]"
           >
             <span className="h-[1px] w-7 bg-[#9E7432]" />
-            <span>Royal Event Organizer · Vellore &amp; Chennai</span>
+            <span>Royal Event Organizer · Vellore, Tamil Nadu</span>
           </motion.div>
 
           {/* Curtain-Mask Serif Headline */}
@@ -87,7 +86,7 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.45, ease: EASE }}
             className="mb-5 max-w-lg text-[15px] leading-[1.7] text-[#191614]/80 sm:text-base"
           >
-            Across Vellore, Chennai, and Tamil Nadu, we unite architectural
+            Across Vellore and Tamil Nadu, we unite architectural
             Muhurtham mandaps, 400-guest feast hospitality, Mangala Vathiyam,
             and milestone birthday craft under a single accountable team.
           </motion.p>
@@ -111,7 +110,7 @@ export default function Hero() {
               href="#lookbook"
               className="inline-flex items-center gap-2 border-b border-[#9E7432] pb-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614] transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"
             >
-              <span>Browse {PORTFOLIO_ITEMS.length}-Event Lookbook</span>
+              <span>Browse Event Lookbook</span>
             </a>
           </motion.div>
 

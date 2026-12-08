@@ -20,6 +20,7 @@ export interface CelebrationChapter {
   imageWidth: number;
   imageHeight: number;
   imageAlt: string;
+  trimLetterbox?: boolean;
   highlights: string[];
 }
 
@@ -70,7 +71,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-3",
-    src: "/images/royal/bd/bd3.jpg",
+    src: "/images/bd/bd3.jpg",
     width: 1360,
     height: 621,
     category: "birthday",
@@ -223,6 +224,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageWidth: 1080,
     imageHeight: 788,
     imageAlt: "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
+    trimLetterbox: true,
     highlights: ["Custom Stage Architecture", "400-Guest Grand Dinner", "DJ & Concert Soundscape"],
   },
   {
@@ -243,10 +245,10 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
     description:
       "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, and outdoor lawn balloon rings crafted with the same design discipline.",
-    image: "/images/royal/bd/bd1.webp",
-    imageWidth: 838,
-    imageHeight: 1080,
-    imageAlt: "Outdoor sky-blue and gold confetti balloon ring with neon Happy Birthday sign",
+    image: "/images/bd/bd3.jpg",
+    imageWidth: 1360,
+    imageHeight: 621,
+    imageAlt: "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
     highlights: ["Marquee Letters & Easels", "Theme Cutouts & Pedestals", "Indoor & Lawn Installations"],
   },
 ];
@@ -318,7 +320,7 @@ export const FAMILY_STORIES: FamilyStory[] = [
       "Guests walked through the peach fairy-light corridor into the LED lotus wing reception stage and immediately asked who designed the hall.",
     family: "Praveen & Kavya",
     occasion: "Grand Reception & Stage Craft",
-    location: "Chennai",
+    location: "Tamil Nadu",
     rating: 5,
   },
   {

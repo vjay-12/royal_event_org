@@ -42,7 +42,7 @@ export default function Manifesto() {
             simply bless the couple.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold tracking-[0.16em] uppercase text-[#9E7432]">
-            <span>Vellore &amp; Chennai</span>
+            <span>Vellore &amp; Tamil Nadu</span>
             <span aria-hidden="true">&bull;</span>
             <span>In-House Decor &amp; Feast</span>
             <span aria-hidden="true">&bull;</span>

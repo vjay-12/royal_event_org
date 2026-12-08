@@ -31,7 +31,7 @@ const notoTamil = Noto_Serif_Tamil({
 export const metadata: Metadata = {
   title: "Royal Event Organizer — South Indian Weddings & Bespoke Celebrations",
   description:
-    "Editorial event design, architectural wedding mandaps, all-inclusive wedding packages starting from ₹3L, and milestone birthday celebrations across Vellore, Chennai & Tamil Nadu.",
+    "Editorial event design, architectural wedding mandaps, all-inclusive wedding packages starting from ₹3L, and milestone birthday celebrations across Vellore & Tamil Nadu.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

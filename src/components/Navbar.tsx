@@ -46,7 +46,7 @@ export default function Navbar() {
               Royal Event Organizer
             </span>
             <span className="whitespace-nowrap text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9E7432]">
-              Vellore · Chennai · Tamil Nadu
+              Vellore · Tamil Nadu
             </span>
           </span>
         </a>

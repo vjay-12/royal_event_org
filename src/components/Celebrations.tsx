@@ -10,6 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Celebrations() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const activeChapter = CELEBRATION_CHAPTERS[activeIndex];
 
   return (
     <section
@@ -121,13 +122,21 @@ export default function Celebrations() {
 
                           {/* Mobile/Tablet Inline Photo Preview */}
                           <div className="mt-4 overflow-hidden border border-[#9E7432]/40 bg-[#F1EAE0] p-1.5 lg:hidden">
-                            <div className="aspect-[4/3] w-full border border-[#9E7432]/30 bg-[#F1EAE0]">
+                            <div
+                              className={`aspect-[4/3] w-full overflow-hidden border border-[#9E7432]/30 bg-[#F1EAE0] ${
+                                chapter.trimLetterbox ? "" : "p-1.5"
+                              }`}
+                            >
                               <Image
                                 src={chapter.image}
                                 alt={chapter.imageAlt}
                                 width={chapter.imageWidth}
                                 height={chapter.imageHeight}
-                                className="h-full w-full object-contain"
+                                className={
+                                  chapter.trimLetterbox
+                                    ? "h-full w-full scale-[1.06] object-cover object-center"
+                                    : "h-full w-full object-contain"
+                                }
                               />
                             </div>
                           </div>
@@ -144,22 +153,30 @@ export default function Celebrations() {
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-24">
               <div className="border border-[#9E7432]/50 bg-[#F1EAE0] p-3">
-                <div className="relative aspect-[4/3] overflow-hidden border border-[#9E7432]/40 bg-[#F1EAE0] p-2">
+                <div
+                  className={`relative aspect-[4/3] overflow-hidden border border-[#9E7432]/40 bg-[#F1EAE0] ${
+                    activeChapter.trimLetterbox ? "" : "p-2"
+                  }`}
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
-                      key={CELEBRATION_CHAPTERS[activeIndex].num}
+                      key={activeChapter.num}
                       initial={{ opacity: 0, scale: 0.985 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.985 }}
                       transition={{ duration: 0.4, ease: EASE }}
-                      className="flex h-full w-full items-center justify-center"
+                      className="flex h-full w-full items-center justify-center overflow-hidden"
                     >
                       <Image
-                        src={CELEBRATION_CHAPTERS[activeIndex].image}
-                        alt={CELEBRATION_CHAPTERS[activeIndex].imageAlt}
-                        width={CELEBRATION_CHAPTERS[activeIndex].imageWidth}
-                        height={CELEBRATION_CHAPTERS[activeIndex].imageHeight}
-                        className="h-full w-full object-contain"
+                        src={activeChapter.image}
+                        alt={activeChapter.imageAlt}
+                        width={activeChapter.imageWidth}
+                        height={activeChapter.imageHeight}
+                        className={
+                          activeChapter.trimLetterbox
+                            ? "h-full w-full scale-[1.06] object-cover object-center"
+                            : "h-full w-full object-contain"
+                        }
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -168,10 +185,10 @@ export default function Celebrations() {
                 <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-[#9E7432]/25 pt-3">
                   <div>
                     <div className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#8C312B]">
-                      Chapter {CELEBRATION_CHAPTERS[activeIndex].num} Preview
+                      Chapter {activeChapter.num} Preview
                     </div>
                     <div className="font-serif text-lg font-medium text-[#191614]">
-                      {CELEBRATION_CHAPTERS[activeIndex].title}
+                      {activeChapter.title}
                     </div>
                   </div>
                   <a
