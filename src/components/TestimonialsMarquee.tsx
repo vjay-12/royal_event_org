@@ -7,9 +7,17 @@ import {
   useAnimationFrame,
   useMotionValue,
 } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Star } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Star,
+} from "lucide-react";
 import { FAMILY_STORIES } from "@/data/portfolio";
 import { CONTACT_DETAILS } from "@/data/showcaseData";
+import VideoStories from "@/components/VideoStories";
 
 const MARQUEE_ITEMS = [...FAMILY_STORIES, ...FAMILY_STORIES];
 const CARD_STEP = 396; // 372px card + 24px gap
@@ -68,17 +76,17 @@ export default function TestimonialsMarquee() {
     <section
       id="stories"
       aria-label="Family Stories"
-      className="scroll-mt-20 overflow-hidden border-b border-[#9E7432]/30 bg-[#FAF6F0] py-16 md:py-24"
+      className="scroll-mt-20 overflow-hidden border-b border-brass-light/30 bg-sand py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#9E7432]/35 pb-7 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-7 md:flex-row md:items-end">
           <div>
-            <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8C312B]">
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
               07 · Family Stories
             </span>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-[#191614] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink-primary sm:text-4xl lg:text-[2.85rem]">
               Trusted Across{" "}
-              <em className="italic text-[#8C312B]">Generations</em>
+              <em className="italic text-kumkum">Generations</em>
             </h2>
           </div>
 
@@ -87,9 +95,9 @@ export default function TestimonialsMarquee() {
               href={CONTACT_DETAILS.googleBusinessUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-b border-[#9E7432] pb-1 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614] transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"
+              className="inline-flex items-center gap-2 border-b border-brass-light pb-1 text-xs font-medium tracking-[0.18em] uppercase text-ink-primary transition-colors hover:border-kumkum hover:text-kumkum"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#8C312B]" />
+              <MapPin className="h-3.5 w-3.5 text-kumkum" />
               <span>Google Business Profile (5.0 &#9733;)</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -100,7 +108,7 @@ export default function TestimonialsMarquee() {
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label="Previous family testimonial"
-                className="flex h-9 w-9 items-center justify-center border border-[#9E7432]/50 bg-[#FFFDF9] text-[#191614] transition-colors hover:border-[#8C312B] hover:bg-[#8C312B] hover:text-[#FAF6F0]"
+                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-brass-light/50 bg-[#FBF8F2] text-ink-primary transition-colors hover:border-kumkum hover:bg-kumkum hover:text-silk"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -108,7 +116,7 @@ export default function TestimonialsMarquee() {
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label="Next family testimonial"
-                className="flex h-9 w-9 items-center justify-center border border-[#9E7432]/50 bg-[#FFFDF9] text-[#191614] transition-colors hover:border-[#8C312B] hover:bg-[#8C312B] hover:text-[#FAF6F0]"
+                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-brass-light/50 bg-[#FBF8F2] text-ink-primary transition-colors hover:border-kumkum hover:bg-kumkum hover:text-silk"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -117,13 +125,16 @@ export default function TestimonialsMarquee() {
         </div>
       </div>
 
+      {/* Vertical 9:16 Celebration Reels & Moments */}
+      <VideoStories />
+
       {/* Seamless 5-Card Horizontal Scrolling Marquee Track */}
       <div
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
-        className="relative mt-10 cursor-grab select-none active:cursor-grabbing"
+        className="relative mt-14 cursor-grab select-none active:cursor-grabbing"
       >
         <motion.div
           ref={trackRef}
@@ -142,11 +153,11 @@ export default function TestimonialsMarquee() {
           {MARQUEE_ITEMS.map((story, idx) => (
             <article
               key={`${story.family}-${idx}`}
-              className="flex w-[310px] shrink-0 flex-col justify-between border border-[#9E7432]/40 bg-[#FFFDF9] p-6 sm:w-[372px] sm:p-7"
+              className="flex w-[310px] shrink-0 flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-6 sm:w-[372px] sm:p-7"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}
-                <div className="flex items-center justify-between gap-3 border-b border-[#9E7432]/20 pb-3.5">
+                <div className="flex items-center justify-between gap-3 border-b border-brass-light/20 pb-3.5">
                   <div
                     className="flex items-center gap-1"
                     aria-label={`${story.rating} out of 5 stars`}
@@ -154,26 +165,30 @@ export default function TestimonialsMarquee() {
                     {Array.from({ length: story.rating }).map((_, sIdx) => (
                       <Star
                         key={sIdx}
-                        className="h-3.5 w-3.5 fill-[#9E7432] text-[#9E7432]"
+                        className="h-3.5 w-3.5 fill-brass-light text-brass-light"
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8C312B]">
+                  <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-kumkum">
                     {story.occasion}
                   </span>
                 </div>
 
-                <blockquote className="mt-4 font-serif text-lg leading-[1.52] italic text-[#191614] sm:text-[1.22rem]">
+                <blockquote className="mt-4 font-serif text-lg leading-[1.55] italic text-ink-primary sm:text-[1.22rem]">
                   “{story.quote}”
                 </blockquote>
               </div>
 
-              <div className="mt-6 border-t border-[#9E7432]/20 pt-3.5">
-                <div className="text-sm font-semibold text-[#191614]">
+              <div className="mt-6 border-t border-brass-light/20 pt-3.5">
+                <div className="text-sm font-medium text-ink-primary">
                   {story.family}
                 </div>
-                <div className="mt-0.5 text-[11px] font-semibold tracking-[0.15em] uppercase text-[#9E7432]">
-                  {story.location} &bull; Verified Celebration
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium tracking-[0.16em] uppercase">
+                  <span className="text-ink-muted">{story.location}</span>
+                  <span className="inline-flex items-center gap-1 text-vaazhai">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    <span>Verified Celebration</span>
+                  </span>
                 </div>
               </div>
             </article>

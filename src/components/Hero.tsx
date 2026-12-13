@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,38 +12,56 @@ const HEADLINE_LINES = [
 ];
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Dual-layer counter-parallax between primary arch portal and secondary stage inset
-  const archY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const insetY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-
   return (
     <section
-      id="top"
-      ref={heroRef}
-      className="relative border-b border-[#9E7432]/30 bg-[#FAF6F0] pt-7 pb-12 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16"
+      id="home"
+      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#1D1714] pt-28 pb-16 lg:min-h-screen"
     >
-      <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-start gap-9 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
-        {/* Left Editorial Column */}
-        <div className="lg:col-span-6 lg:pt-1">
+      {/* Leveled & Right-Framed Entrance.webp Backdrop */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-0 w-full overflow-hidden lg:left-[34%] lg:w-[66%]">
+        <Image
+          src="/images/Entrance.webp"
+          alt="Draped peach silk wedding entrance walkway illuminated with fairy lights, brass chandeliers, ornate urns, and red carpet"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 66vw"
+          className="h-full w-full -rotate-[1.2deg] scale-[1.06] object-cover object-center opacity-100"
+        />
+
+        {/* Desktop Left-Edge Horizontal Blend into #1D1714 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#1D1714] from-5% via-[#1D1714]/75 via-25% to-transparent to-55% lg:block"
+        />
+
+        {/* Mobile Vertical Gradient for Crisp Text Legibility */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1714] via-[#1D1714]/88 to-[#1D1714]/35 lg:hidden"
+        />
+      </div>
+
+      {/* Subtle Top & Bottom Editorial Vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#1D1714]/50 via-transparent to-[#1D1714]/65"
+      />
+
+      {/* Left-Aligned Editorial Copy Block */}
+      <div className="relative z-10 mx-auto w-full max-w-[1260px] px-5 sm:px-8 lg:px-10">
+        <div className="max-w-xl xl:max-w-2xl">
+          {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase text-[#8C312B]"
+            className="text-xs font-medium tracking-[0.18em] uppercase text-[#CFA65B]"
           >
-            <span className="h-[1px] w-7 bg-[#9E7432]" />
-            <span>Royal Event Organizer · Vellore, Tamil Nadu</span>
+            &mdash; ROYAL EVENT ORGANIZER &middot; VELLORE, TAMIL NADU
           </motion.div>
 
-          {/* Curtain-Mask Serif Headline */}
-          <h1 className="mt-3.5 mb-3.5 font-serif text-[2.55rem] leading-[1.02] font-medium tracking-[-0.02em] text-[#191614] sm:text-[3.35rem] lg:text-[3.95rem]">
+          {/* Curtain-Mask Display Headline (Bodoni Moda) */}
+          <h1 className="mt-4 font-serif text-4xl leading-[1.04] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
@@ -59,7 +76,7 @@ export default function Hero() {
                 >
                   {i === 1 ? (
                     <>
-                      Our <em className="italic text-[#8C312B]">Royal</em>{" "}
+                      Our <em className="italic text-[#CFA65B]">Royal</em>{" "}
                       Responsibility
                     </>
                   ) : (
@@ -70,138 +87,50 @@ export default function Hero() {
             ))}
           </h1>
 
-          {/* Tagline */}
+          {/* Sub-Tagline */}
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
-            className="mb-3 text-xs font-semibold tracking-[0.26em] uppercase text-[#9E7432]"
+            className="mt-5 text-xs font-medium tracking-[0.16em] uppercase text-[#CFA65B]"
           >
-            One Team &bull; One Budget &bull; No Stress
+            ONE TEAM &middot; ONE BUDGET &middot; NO STRESS
           </motion.p>
 
+          {/* Body Copy (Jost Light 300) */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.45, ease: EASE }}
-            className="mb-5 max-w-lg text-[15px] leading-[1.7] text-[#191614]/80 sm:text-base"
+            className="mt-4 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base lg:text-[17px]"
           >
-            Across Vellore and Tamil Nadu, we unite architectural
-            Muhurtham mandaps, 400-guest feast hospitality, Mangala Vathiyam,
-            and milestone birthday craft under a single accountable team.
+            Across Vellore and Tamil Nadu, we unite architectural Muhurtham
+            mandaps, 400-guest feast hospitality, Mangala Vathiyam, and
+            milestone birthday craft under a single accountable team.
           </motion.p>
 
-          {/* Editorial Actions */}
+          {/* Side-by-Side CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.55, ease: EASE }}
-            className="mb-7 flex flex-wrap items-center gap-5"
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
             <a
               href="#package"
-              className="inline-flex items-center gap-2.5 bg-[#8C312B] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FAF6F0] transition-colors hover:bg-[#191614]"
+              className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#8F2D1E] px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
             >
-              <span>Explore Package &bull; Starts From ₹3L</span>
-              <ArrowDownRight className="h-4 w-4" />
+              <span>EXPLORE PACKAGE &middot; STARTS FROM ₹3L</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 
             <a
               href="#lookbook"
-              className="inline-flex items-center gap-2 border-b border-[#9E7432] pb-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#191614] transition-colors hover:border-[#8C312B] hover:text-[#8C312B]"
+              className="group inline-flex items-center gap-2.5 rounded-[4px] border border-[#CFA65B]/60 px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#CFA65B]/10"
             >
-              <span>Browse Event Lookbook</span>
+              <span>BROWSE LOOKBOOK</span>
+              <ArrowRight className="h-4 w-4 text-[#CFA65B] transition-transform duration-300 group-hover:translate-x-1" />
             </a>
-          </motion.div>
-
-          {/* Open Inline Stats with Vertical Hairlines (Unboxed) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.85, delay: 0.68, ease: EASE }}
-            className="grid grid-cols-3 border-t border-[#9E7432]/30 pt-5"
-          >
-            <div className="pr-4">
-              <div className="font-serif text-2xl font-semibold text-[#191614] sm:text-3xl">
-                One Team
-              </div>
-              <div className="mt-1 text-[11px] tracking-[0.12em] uppercase text-[#191614]/60">
-                Decor, Feast &amp; Logistics
-              </div>
-            </div>
-
-            <div className="border-l border-[#9E7432]/30 px-4 sm:px-6">
-              <div className="font-serif text-2xl font-semibold text-[#191614] sm:text-3xl">
-                400+ Guests
-              </div>
-              <div className="mt-1 text-[11px] tracking-[0.12em] uppercase text-[#191614]/60">
-                Turnkey Dining &amp; Gifts
-              </div>
-            </div>
-
-            <div className="border-l border-[#9E7432]/30 pl-4 sm:pl-6">
-              <div className="font-serif text-2xl font-semibold text-[#8C312B] sm:text-3xl">
-                5.0 &#9733;
-              </div>
-              <div className="mt-1 text-[11px] tracking-[0.12em] uppercase text-[#191614]/60">
-                Family Trust Rating
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Right Dual-Layer Parallax Arch Portal + Inset */}
-        <div className="relative pb-10 sm:pl-8 lg:col-span-6 lg:pb-12">
-          {/* Primary Arched Portal: Entrance.webp */}
-          <motion.div
-            style={{ y: archY }}
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-            className="relative mx-auto max-w-[425px] border border-[#9E7432]/65 bg-[#F1EAE0] p-2.5 rounded-t-full rounded-b-[8px]"
-          >
-            <div className="relative aspect-[4/4.35] overflow-hidden rounded-t-full rounded-b-[4px]">
-              <Image
-                src="/images/royal/wed/Entrance.webp"
-                alt="Peach and amber fairy-lit wedding entrance walkway by Royal Event Organizer"
-                width={1079}
-                height={1080}
-                priority
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="mt-2.5 flex items-center justify-between px-2 pb-1 text-[11px] tracking-[0.14em] uppercase text-[#191614]/75">
-              <span>Grand Welcome Corridor</span>
-              <span className="font-semibold text-[#8C312B]">REO Signature</span>
-            </div>
-          </motion.div>
-
-          {/* Secondary Counter-Parallax Inset: wed5.jpg */}
-          <motion.div
-            style={{ y: insetY }}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.35, ease: EASE }}
-            className="absolute bottom-0 left-0 z-10 w-[62%] max-w-[305px] border border-[#9E7432] bg-[#FAF6F0] p-2 sm:w-[54%]"
-          >
-            <div className="relative aspect-[16/9] overflow-hidden border border-[#9E7432]/30 bg-[#F1EAE0]">
-              <Image
-                src="/images/wed/wed5.jpg"
-                alt="Pastel lilac architectural reception stage with white wave panels and floral pedestals"
-                width={1020}
-                height={566}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="mt-2 flex items-baseline justify-between gap-2 px-0.5">
-              <span className="font-serif text-sm font-semibold text-[#191614]">
-                Signature Reception Stage
-              </span>
-              <span className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#9E7432]">
-                Stage Craft
-              </span>
-            </div>
           </motion.div>
         </div>
       </div>

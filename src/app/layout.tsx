@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Noto_Serif_Tamil,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Bodoni_Moda, Jost, Noto_Serif_Tamil } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jost = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const notoTamil = Noto_Serif_Tamil({
   subsets: ["tamil"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-tamil",
   display: "swap",
 });
@@ -38,9 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${notoTamil.variable} scroll-smooth antialiased`}
+      className={`${bodoniModa.variable} ${jost.variable} ${notoTamil.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#FAF6F0] text-[#191614] font-sans selection:bg-[#8C312B] selection:text-[#FAF6F0]">
+      <body className="min-h-screen bg-silk text-ink-primary font-sans font-light selection:bg-kumkum selection:text-silk">
         {children}
       </body>
     </html>

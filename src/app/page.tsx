@@ -2,19 +2,19 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Manifesto from "@/components/Manifesto";
 import Celebrations from "@/components/Celebrations";
-import Lookbook from "@/components/Lookbook";
+import LookbookSection from "@/components/LookbookSection";
 import WeddingPackage from "@/components/WeddingPackage";
 import ContactFooter from "@/components/ContactFooter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FAF6F0] text-[#191614]">
+    <div id="top" className="min-h-screen bg-silk text-ink-primary">
       <Navbar />
       <main>
         <Hero />
         <Manifesto />
         <Celebrations />
-        <Lookbook />
+        <LookbookSection />
         <WeddingPackage />
       </main>
       <ContactFooter />

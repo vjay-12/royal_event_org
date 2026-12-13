@@ -1,37 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #FAF6F0;
-  --sandstone: #F1EAE0;
-  --charcoal: #191614;
-  --brass: #9E7432;
-  --vermilion: #8C312B;
+  --bg-silk: #F7F1E5;
+  --bg-sand: #EDE3D2;
+  --bg-teak: #1D1714;
+  --ink-primary: #211B18;
+  --ink-muted: #665B52;
+  --accent-kumkum: #8F2D1E;
+  --accent-vaazhai: #234232;
+  --brass-light: #9A7234;
+  --brass-dark: #CFA65B;
 }
 
 @theme inline {
-  --color-ivory: var(--ivory);
-  --color-sandstone: var(--sandstone);
-  --color-charcoal: var(--charcoal);
-  --color-brass: var(--brass);
-  --color-vermilion: var(--vermilion);
+  --color-silk: var(--bg-silk);
+  --color-sand: var(--bg-sand);
+  --color-teak: var(--bg-teak);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-kumkum: var(--accent-kumkum);
+  --color-vaazhai: var(--accent-vaazhai);
+  --color-brass-light: var(--brass-light);
+  --color-brass-dark: var(--brass-dark);
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
   --font-tamil: var(--font-tamil);
 }
 
 html {
-  background-color: var(--ivory);
-  color: var(--charcoal);
+  background-color: var(--bg-silk);
+  color: var(--ink-primary);
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--charcoal);
+  background-color: var(--bg-silk);
+  color: var(--ink-primary);
+  font-weight: 300;
   overflow-x: hidden;
   position: relative;
 }
 
-/* Subtle tactile raw-silk grain across the unboxed canvas */
+/* Subtle tactile Chettinad pattu-silk grain across the canvas */
 body::before {
   content: "";
   position: fixed;
@@ -40,13 +49,4 @@ body::before {
   z-index: 60;
   opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-}
-
-/* Architectural hairline utilities */
-.hairline-brass {
-  border-color: rgba(158, 116, 50, 0.34);
-}
-
-.hairline-ink {
-  border-color: rgba(25, 22, 20, 0.14);
 }

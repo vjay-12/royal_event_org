@@ -1,142 +1,112 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
-import { WEDDING_PACKAGE_ITEMS } from "@/data/portfolio";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const PACKAGE_PILLARS = [
+  {
+    num: "01",
+    title: "Mandap & Stage Craft",
+    description:
+      "Temple pillars, fresh jasmine & marigold garlands & reception floral stage.",
+  },
+  {
+    num: "02",
+    title: "400-Guest Feast Hospitality",
+    description:
+      "Traditional banana-leaf Muhurtham virundhu & disciplined dining flow.",
+  },
+  {
+    num: "03",
+    title: "Photo, Video & Mangala Vathiyam",
+    description: "4K candid/traditional coverage + live Nadaswaram & Thavil.",
+  },
+  {
+    num: "04",
+    title: "Single-Point Coordination",
+    description:
+      "Dedicated floor manager, welcome garlands & return thamboolam bags.",
+  },
+];
 
 export default function WeddingPackage() {
   return (
     <section
       id="package"
-      className="border-b border-[#9E7432]/30 bg-[#F1EAE0] py-16 md:py-24"
+      className="scroll-mt-20 border-y border-[#CFA65B]/20 bg-[#1D1714] py-16 text-[#F7F1E5] lg:py-20"
     >
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
-        {/* Section Eyebrow */}
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8C312B]">
-              06 · Turnkey Wedding Ledger
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Price Anchor & Action */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="lg:col-span-5"
+          >
+            <span className="text-xs font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
+              06 &middot; TURNKEY WEDDING LEDGER
             </span>
-            <div className="mt-2 overflow-hidden">
-              <motion.h2
-                initial={{ y: "100%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.75, ease: EASE }}
-                className="font-serif text-3xl leading-[1.1] font-medium text-[#191614] sm:text-4xl lg:text-5xl"
-              >
-                Printed Wedding{" "}
-                <em className="italic text-[#8C312B]">Invitation Ledger</em>
-              </motion.h2>
-            </div>
-          </div>
 
-          <p className="max-w-sm text-sm text-[#191614]/70">
-            One transparent starting figure covering stage craft, catering,
-            ritual music, transport, and return gifts.
-          </p>
-        </div>
+            <h2 className="mt-3 font-serif text-4xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-5xl lg:text-6xl">
+              Starts From <em className="italic text-[#CFA65B]">₹3L</em>
+            </h2>
 
-        {/* Printed South Indian Wedding Invitation Sheet */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, ease: EASE }}
-          className="border-2 border-[#9E7432] bg-[#FAF6F0] p-2.5 sm:p-3.5"
-        >
-          <div className="relative border border-[#9E7432] px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
-            {/* Corner Vermilion Brackets */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-3 left-3 h-5 w-5 border-t-2 border-l-2 border-[#8C312B]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-3 right-3 h-5 w-5 border-t-2 border-r-2 border-[#8C312B]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-[#8C312B]"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 bottom-3 h-5 w-5 border-r-2 border-b-2 border-[#8C312B]"
-            />
+            <p className="mt-4 max-w-md text-sm leading-relaxed font-light text-[#EDE3D2]/85 sm:text-base">
+              Complete single-team Muhurtham &amp; Reception execution across
+              Vellore&mdash;transparent, itemized, and stress-free.
+            </p>
 
-            {/* Invitation Ledger Header */}
-            <div className="mx-auto max-w-2xl border-b border-[#9E7432]/35 pb-8 text-center">
-              <p className="font-tamil text-xl font-semibold text-[#8C312B] sm:text-2xl">
-                திருமண முழு பேக்கேஜ்
-              </p>
-              <h3 className="mt-2 font-serif text-3xl font-medium text-[#191614] sm:text-5xl">
-                Complete South Indian Wedding Suite
-              </h3>
-
-              <div className="mt-6 inline-flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 border-y border-[#9E7432]/60 bg-[#F1EAE0]/70 px-7 py-3">
-                <span className="font-serif text-2xl font-bold tracking-[0.02em] text-[#8C312B] sm:text-4xl">
-                  Package Starts From ₹3L
-                </span>
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#191614]/75">
-                  All-Inclusive Wedding Suite
-                </span>
-              </div>
-
-              <p className="mt-5 text-sm leading-relaxed text-[#191614]/75 sm:text-[15px]">
-                Engineered around our promise—<em>One Team • One Budget • No Stress</em>—so
-                both families enjoy every Muhurtham blessing without vendor coordination.
-              </p>
-            </div>
-
-            {/* 10-Item Open Ledger Rows */}
-            <div className="mt-8 grid grid-cols-1 gap-x-12 md:grid-cols-2">
-              {WEDDING_PACKAGE_ITEMS.map((item) => (
-                <div
-                  key={item.index}
-                  className="flex items-start gap-4 border-b border-dashed border-[#9E7432]/35 py-5"
-                >
-                  <span className="font-serif text-lg font-semibold italic text-[#9E7432]">
-                    {item.index}
-                  </span>
-                  <div>
-                    <h4 className="font-serif text-xl font-semibold text-[#191614]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#191614]/70">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Invitation Footer Action */}
-            <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-[#9E7432]/35 pt-7 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#8C312B] bg-[#8C312B]/10 font-serif text-sm font-bold text-[#8C312B]">
-                  REO
-                </span>
-                <div className="text-sm text-[#191614]/75">
-                  <strong className="block font-semibold text-[#191614]">
-                    Tailored Guest Counts &amp; Stage Upgrades
-                  </strong>
-                  Custom menu pairings, additional shuttle buses, and live Chenda
-                  Melam welcome available.
-                </div>
-              </div>
-
+            <div className="mt-7">
               <a
                 href="#contact"
-                className="inline-flex shrink-0 items-center gap-2 bg-[#8C312B] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FAF6F0] transition-colors hover:bg-[#191614]"
+                className="group inline-flex items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
               >
-                <span>Reserve This Package</span>
-                <ArrowDownRight className="h-4 w-4" />
+                <span>BOOK DATE &amp; GET CUSTOM QUOTE</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
+
+            <div className="mt-3.5">
+              <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/30 bg-[#234232]/90 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#F7F1E5]">
+                <Check className="h-3.5 w-3.5 text-[#CFA65B]" />
+                <span>ZERO HIDDEN VENDOR MARKUPS</span>
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Right Column: 2x2 Inclusion Grid */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {PACKAGE_PILLARS.map((card, idx) => (
+              <motion.article
+                key={card.num}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                className="rounded-[6px] border border-[#CFA65B]/25 bg-[#261E1A] p-5 transition-colors hover:border-[#CFA65B]/50 sm:p-6"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
+                    <span className="text-[#CFA65B]">{card.num} &middot; </span>
+                    {card.title}
+                  </h3>
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="mt-1 h-4 w-4 shrink-0 text-[#CFA65B]"
+                  />
+                </div>
+
+                <p className="mt-2 text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
+                  {card.description}
+                </p>
+              </motion.article>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
