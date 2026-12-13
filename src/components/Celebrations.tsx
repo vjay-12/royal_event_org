@@ -52,8 +52,8 @@ export default function Celebrations() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed font-light text-ink-muted">
-            Hover any chapter to preview its stagecraft, or click to inspect the
-            complete A–Z Tamil Nadu celebration checklist and guest scale specs.
+            Hover any chapter to preview its stagecraft, or click to explore
+            real venue photos, full deliverables, and guest scale options.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function Celebrations() {
                       openGuideByNum(chapter.num);
                     }
                   }}
-                  aria-label={`Inspect A–Z Guide for ${chapter.title}`}
+                  aria-label={`Explore full details for ${chapter.title}`}
                   className="group cursor-pointer py-6 transition-colors focus:outline-none"
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -155,7 +155,7 @@ export default function Celebrations() {
 
                   {/* Subtle Micro-Prompt on Every Card */}
                   <div className="mt-3 flex items-center gap-2 pl-10 text-[10px] font-medium tracking-[0.18em] uppercase text-kumkum/80 transition-colors group-hover:text-kumkum sm:pl-14">
-                    <span>INSPECT A–Z GUIDE</span>
+                    <span>EXPLORE FULL DETAILS</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export default function Celebrations() {
                     onClick={() => openGuideByNum(activeChapter.num)}
                     className="text-[11px] font-medium tracking-[0.18em] uppercase text-brass-light transition-colors hover:text-kumkum"
                   >
-                    Open A–Z &rarr;
+                    Explore Details &rarr;
                   </button>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function Celebrations() {
         </div>
       </div>
 
-      {/* Full-Viewport A–Z Celebration Detail View */}
+      {/* Full-Viewport Complete Celebration Detail View */}
       <CelebrationDetailDrawer guide={selectedGuide} onClose={closeGuide} />
     </section>
   );

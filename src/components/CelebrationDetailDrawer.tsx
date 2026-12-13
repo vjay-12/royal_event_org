@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, CheckCircle2, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Users, X } from "lucide-react";
 import { CelebrationGuide } from "@/data/services";
 import { CONTACT_DETAILS } from "@/data/showcaseData";
 import { useModalBackClose } from "@/hooks/useModalBackClose";
@@ -35,33 +35,33 @@ export default function CelebrationDetailDrawer({
           transition={{ duration: 0.32, ease: EASE }}
           role="dialog"
           aria-modal="true"
-          aria-label={`${guide.title} A to Z Celebration Guide`}
-          className="fixed inset-0 z-50 overflow-y-auto bg-silk text-ink-primary"
+          aria-label={`${guide.title} Complete Celebration Guide`}
+          className="fixed inset-0 z-50 overflow-y-auto bg-[#F7F1E5] text-[#211B18]"
         >
           {/* Sticky Top Bar */}
-          <div className="sticky top-0 z-20 border-b border-brass-light/30 bg-silk/95 backdrop-blur-md">
-            <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <div className="sticky top-0 z-20 border-b border-[#9A7234]/25 bg-[#F7F1E5]/95 backdrop-blur-md">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-[4px] border border-brass-light/45 bg-sand/60 px-3.5 py-2 text-xs font-medium tracking-[0.16em] uppercase text-ink-primary transition-colors hover:border-kumkum hover:text-kumkum"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] border border-[#9A7234]/40 bg-[#EDE3D2]/70 px-3.5 py-2 text-xs font-medium tracking-[0.14em] uppercase text-[#211B18] transition-colors hover:border-[#8F2D1E] hover:text-[#8F2D1E]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Celebrations</span>
               </button>
 
               <div className="hidden text-center sm:block">
-                <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-brass-light">
-                  Chapter {guide.num} &bull; Complete A–Z Celebration Guide
+                <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#9A7234]">
+                  CHAPTER {guide.num} &middot; COMPLETE CELEBRATION GUIDE
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <a
                   href={buildWhatsAppUrl(guide.whatsappPrefill)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden items-center gap-2 rounded-[4px] bg-kumkum px-4 py-2 text-[11px] font-medium tracking-[0.16em] uppercase text-silk transition-colors hover:bg-teak sm:inline-flex"
+                  className="hidden items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-4 py-2 text-[11px] font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417] sm:inline-flex"
                 >
                   <span>WhatsApp Enquiry</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export default function CelebrationDetailDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close celebration detail"
-                  className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-brass-light/45 text-ink-primary transition-colors hover:bg-kumkum hover:text-silk"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -79,40 +79,45 @@ export default function CelebrationDetailDrawer({
           </div>
 
           {/* Detail Content Body */}
-          <div className="mx-auto max-w-[1160px] px-5 py-10 sm:px-8 sm:py-14">
-            {/* Overview & Cultural Craft Note */}
-            <div className="grid grid-cols-1 items-center gap-8 border-b border-brass-light/30 pb-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7">
-                <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
-                  Chapter {guide.num} &bull; Vellore &amp; Tamil Nadu
-                </span>
-                <h3 className="mt-2 font-serif text-3xl leading-[1.06] font-normal tracking-[-0.02em] text-ink-primary sm:text-5xl">
+          <div className="mx-auto max-w-6xl space-y-10 px-5 py-8 sm:px-8 sm:py-12">
+            {/* Hero Cover & Editorial Overview */}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-6">
+                <div className="inline-flex items-center gap-2 rounded-[4px] border border-[#234232]/25 bg-[#234232]/10 px-3 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#234232]">
+                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{guide.guestSummary}</span>
+                </div>
+
+                <h3 className="mt-4 font-serif text-3xl leading-[1.08] font-normal tracking-[-0.02em] text-[#211B18] sm:text-4xl lg:text-5xl">
                   {guide.title}
                 </h3>
-                <p className="mt-2 text-xs font-medium tracking-[0.18em] uppercase text-brass-light">
+
+                <p className="mt-2 text-xs font-medium tracking-[0.18em] uppercase text-[#9A7234]">
                   {guide.subtitle}
                 </p>
-                <p className="mt-5 text-base leading-[1.78] font-light text-ink-primary/85">
+
+                <p className="mt-4 text-sm leading-relaxed font-light text-[#211B18]/85 sm:text-base">
                   {guide.overview}
                 </p>
-                <div className="mt-5 rounded-[6px] border border-brass-light/35 bg-sand/70 p-5">
-                  <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-vaazhai">
+
+                <div className="mt-5 rounded-[6px] border border-[#9A7234]/25 bg-[#EDE3D2]/65 p-4">
+                  <div className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#234232]">
                     Cultural Craft Note
                   </div>
-                  <p className="mt-1.5 text-sm leading-[1.72] font-light text-ink-muted">
+                  <p className="mt-1 text-xs leading-relaxed font-light text-[#5C534C] sm:text-sm">
                     {guide.culturalNote}
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-[6px] border border-brass-light/45 bg-sand p-2">
-                  <div className="aspect-[4/3] overflow-hidden rounded-[4px]">
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-[6px] border border-[#9A7234]/35 bg-[#EDE3D2] p-2">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#EDE3D2]">
                     <Image
                       src={guide.previewImage}
                       alt={guide.previewAlt}
-                      width={1080}
-                      height={810}
+                      width={1200}
+                      height={750}
                       className={guide.imageClass}
                     />
                   </div>
@@ -120,127 +125,107 @@ export default function CelebrationDetailDrawer({
               </div>
             </div>
 
-            {/* Guest Scale Configurations */}
-            <div className="border-b border-brass-light/30 py-10">
-              <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-brass-light">
-                Guest Scale Configurations
-              </span>
-              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="rounded-[6px] border border-brass-light/35 bg-sand/60 p-6">
-                  <div className="text-xs font-medium tracking-[0.16em] uppercase text-vaazhai">
-                    {guide.scaleSpecs.intimate.guests}
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed font-light text-ink-muted">
-                    {guide.scaleSpecs.intimate.scope}
-                  </p>
-                </div>
-                <div className="rounded-[6px] border border-brass-light/45 bg-[#FBF8F2] p-6">
-                  <div className="text-xs font-medium tracking-[0.16em] uppercase text-kumkum">
-                    {guide.scaleSpecs.grand.guests}
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed font-light text-ink-muted">
-                    {guide.scaleSpecs.grand.scope}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Included in Starts From ₹3L vs Bespoke Add-ons */}
-            <div className="border-b border-brass-light/30 py-10">
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div>
-                  <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-vaazhai">
-                    Included in Starts From ₹3L Suite
-                  </span>
-                  <ul className="mt-4 space-y-3">
-                    {guide.includedInBase.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm font-light text-ink-primary"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vaazhai" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-brass-light">
-                    Bespoke Upgrades &amp; Add-Ons
-                  </span>
-                  <ul className="mt-4 space-y-3">
-                    {guide.bespokeAddOns.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm font-light text-ink-muted"
-                      >
-                        <Plus className="mt-0.5 h-4 w-4 shrink-0 text-brass-light" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Complete A–Z Execution Checklist */}
-            <div className="py-10">
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <div>
-                  <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
-                    Complete Execution Checklist
-                  </span>
-                  <h4 className="mt-1 font-serif text-2xl font-normal tracking-[-0.015em] text-ink-primary sm:text-3xl">
-                    A–Z Celebration Standards
-                  </h4>
-                </div>
-                <span className="text-xs font-medium tracking-[0.16em] uppercase text-brass-light">
-                  26 Accountable Checkpoints
+            {/* Curated Chapter Photo Strip (Real Project Photos) */}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#9A7234]/20 pb-3">
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A7234]">
+                  Curated Chapter Gallery
+                </span>
+                <span className="text-xs font-light text-[#5C534C]">
+                  Real Vellore setups crafted by Royal Event Organizer
                 </span>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {guide.azChecklist.map((row) => (
-                  <div
-                    key={row.letter}
-                    className="flex items-start gap-4 rounded-[6px] border border-brass-light/30 bg-[#FBF8F2] p-4"
+              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {guide.galleryPhotos.map((photo) => (
+                  <figure
+                    key={`${guide.slug}-${photo.caption}`}
+                    className="group overflow-hidden rounded-[6px] border border-[#9A7234]/25 bg-[#EDE3D2]/65 p-1.5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-brass-light/50 bg-sand font-serif text-base font-medium text-kumkum">
-                      {row.letter}
-                    </span>
-                    <div>
-                      <div className="font-serif text-lg font-medium text-ink-primary">
-                        {row.title}
-                      </div>
-                      <p className="mt-0.5 text-xs leading-relaxed font-light text-ink-muted">
-                        {row.detail}
-                      </p>
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-[#EDE3D2]">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        className={
+                          photo.imageClass ??
+                          "h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        }
+                      />
                     </div>
+                    <figcaption className="px-1.5 pt-2 pb-1 text-[11px] font-medium tracking-[0.06em] text-[#211B18]">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
+            {/* 4 Concise Deliverable Pillars (2x2 Grid) */}
+            <div>
+              <div className="border-b border-[#9A7234]/20 pb-3">
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8F2D1E]">
+                  Everything Included (End-to-End Execution)
+                </span>
+                <h4 className="mt-1 font-serif text-2xl font-normal tracking-[-0.015em] text-[#211B18] sm:text-3xl">
+                  Single-Team Scope &amp; Deliverables
+                </h4>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {guide.deliverablePillars.map((pillar, idx) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-[6px] border border-[#9A7234]/20 bg-[#EDE3D2]/70 p-5"
+                  >
+                    <h5 className="font-serif text-lg font-medium text-[#211B18]">
+                      <span className="mr-2 text-[#8F2D1E]">
+                        0{idx + 1} &middot;
+                      </span>
+                      {pillar.title}
+                    </h5>
+                    <ul className="mt-3 space-y-2">
+                      {pillar.items.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-xs leading-relaxed font-light text-[#5C534C] sm:text-sm"
+                        >
+                          <Check
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#234232]"
+                            strokeWidth={2.3}
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Bottom Direct WhatsApp CTA */}
-            <div className="mt-4 flex flex-col items-start justify-between gap-6 rounded-[6px] border border-brass-dark/45 bg-teak p-7 text-silk sm:flex-row sm:items-center sm:p-9">
+            {/* Bottom Direct Action Bar */}
+            <div className="flex flex-col items-start justify-between gap-5 rounded-[6px] border border-[#CFA65B]/35 bg-[#1D1714] p-6 text-[#F7F1E5] sm:flex-row sm:items-center">
               <div>
-                <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-brass-dark">
-                  Direct Vellore Concierge
+                <div className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
+                  Turnkey Execution &middot; Starts From ₹3L
                 </div>
-                <h5 className="mt-1 font-serif text-2xl font-normal text-silk">
-                  Discuss {guide.title} for your dates
-                </h5>
+                <p className="mt-1 font-serif text-xl font-normal text-[#F7F1E5] sm:text-2xl">
+                  Check Vellore dates for{" "}
+                  <em className="italic text-[#CFA65B]">{guide.title}</em>
+                </p>
               </div>
 
               <a
-                href={buildWhatsAppUrl(guide.whatsappPrefill)}
+                href={buildWhatsAppUrl(
+                  `Namaskaram Royal Event Organizer, we are interested in ${guide.title} (${guide.guestSummary}). ${guide.whatsappPrefill}`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2.5 rounded-[4px] bg-kumkum px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-silk transition-colors hover:bg-brass-dark hover:text-teak"
+                className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
               >
-                <span>Enquire About This Celebration on WhatsApp</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>ENQUIRE THIS CHAPTER ON WHATSAPP &rarr;</span>
               </a>
             </div>
           </div>
