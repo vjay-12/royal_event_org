@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import { CONTACT_DETAILS } from "@/data/showcaseData";
+import { TimestampEyebrow } from "@/components/EditorialPrimitives";
 
 const CELEBRATION_TYPES = [
   "Muhurtham & Wedding",
@@ -138,9 +139,11 @@ export default function Contact() {
         {/* Left Column — Editorial Promise & Studio Ledger */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#8F2D1E]">
-              07 &middot; PRIVATE CONSULTATION
-            </p>
+            <TimestampEyebrow
+              time="22:45"
+              label="Private consultation"
+              tone="light"
+            />
 
             <h2 className="mt-3 font-serif text-4xl leading-[1.1] font-normal tracking-[-0.02em] text-[#211B18] sm:text-5xl">
               Let us compose your{" "}

@@ -3,18 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import InstagramGlyph from "@/components/InstagramGlyph";
 import ReoLogo from "@/components/ReoLogo";
+import { CONTACT_DETAILS } from "@/data/showcaseData";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Our Craft", href: "#craft" },
+  { label: "Services", href: "#services" },
   { label: "Celebrations", href: "#celebrations" },
-  { label: "Lookbook", href: "#lookbook" },
-  { label: "Starts From ₹3L", href: "#package" },
-  { label: "Stories", href: "#stories" },
-  { label: "Contact", href: "#contact" },
+  { label: "Process", href: "#process" },
+  { label: "Packages", href: "#package" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export default function Navbar() {
@@ -50,7 +49,7 @@ export default function Navbar() {
       className={`fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
         isLightNav
           ? "border-[#9A7234]/20 bg-[#F7F1E5]/95"
-          : "border-[#CFA65B]/20 bg-[#1D1714]/80"
+          : "border-[#CFA65B]/15 bg-[#1D1714]/75"
       }`}
     >
       {/* Top 2px Scroll Progress Hairline */}
@@ -62,7 +61,7 @@ export default function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 lg:gap-8 lg:px-10">
+      <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:gap-8 lg:px-10">
         {/* REO Crown Mark + Hairline + Two-Line Brand Typography */}
         <Link
           href="#home"
@@ -99,16 +98,16 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Center 5 Concise Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-3.5 lg:flex xl:gap-5"
+          className="hidden items-center gap-6 lg:flex xl:gap-8"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`relative whitespace-nowrap py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full xl:text-xs ${
+              className={`relative whitespace-nowrap py-1 text-xs font-medium tracking-[0.12em] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
                 isLightNav
                   ? "text-[#211B18]/85 hover:text-[#8F2D1E] after:bg-[#8F2D1E]"
                   : "text-[#F7F1E5]/90 hover:text-[#CFA65B] after:bg-[#CFA65B]"
@@ -119,25 +118,18 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Instagram Link + Mobile Trigger */}
-        <div className="flex shrink-0 items-center gap-4">
+        {/* Right Primary Sindoor CTA + Mobile Drawer Trigger */}
+        <div className="flex shrink-0 items-center gap-3">
           <a
-            href="https://www.instagram.com/reo20_1/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Follow Royal Event Organizer on Instagram"
-            className={`hidden whitespace-nowrap items-center gap-1.5 border-b pb-0.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 sm:inline-flex ${
-              isLightNav
-                ? "border-[#9A7234]/60 text-[#211B18] hover:border-[#8F2D1E] hover:text-[#8F2D1E]"
-                : "border-[#CFA65B]/55 text-[#CFA65B] hover:border-[#F7F1E5] hover:text-[#F7F1E5]"
-            }`}
+            href="#contact"
+            className="group hidden items-center gap-1 rounded-[4px] bg-[#8F2D1E] py-1 text-[#F7F1E5] transition-colors hover:bg-[#762417] sm:inline-flex"
           >
-            <InstagramGlyph
-              className={`h-3.5 w-3.5 transition-colors duration-300 ${
-                isLightNav ? "text-[#8F2D1E]" : "text-[#CFA65B]"
-              }`}
-            />
-            <span>INSTAGRAM</span>
+            <span className="px-4 py-1.5 text-xs font-medium tracking-[0.1em] uppercase">
+              Plan Your Event
+            </span>
+            <span className="mr-1 flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#1D1714]/30 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
           </a>
 
           <button
@@ -180,29 +172,37 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`py-3 text-xs font-medium tracking-[0.18em] uppercase ${
+                  className={`py-3 text-xs font-medium tracking-[0.16em] uppercase ${
                     isLightNav ? "text-[#211B18]" : "text-[#F7F1E5]"
                   }`}
                 >
                   {item.label}
                 </a>
               ))}
-              <a
-                href="https://www.instagram.com/reo20_1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2 py-3 text-xs font-medium tracking-[0.18em] uppercase ${
-                  isLightNav ? "text-[#9A7234]" : "text-[#CFA65B]"
-                }`}
-              >
-                <InstagramGlyph
-                  className={`h-3.5 w-3.5 ${
-                    isLightNav ? "text-[#8F2D1E]" : "text-[#CFA65B]"
+
+              <div className="flex items-center justify-between gap-4 pt-4">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-4 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-[#F7F1E5]"
+                >
+                  <span>Plan Your Event</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+
+                <a
+                  href={CONTACT_DETAILS.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className={`inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] uppercase ${
+                    isLightNav ? "text-[#9A7234]" : "text-[#CFA65B]"
                   }`}
-                />
-                <span>INSTAGRAM</span>
-              </a>
+                >
+                  <InstagramGlyph className="h-3.5 w-3.5" />
+                  <span>Instagram</span>
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

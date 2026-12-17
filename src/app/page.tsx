@@ -1,9 +1,12 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Manifesto from "@/components/Manifesto";
-import Celebrations from "@/components/Celebrations";
-import LookbookSection from "@/components/LookbookSection";
-import WeddingPackage from "@/components/WeddingPackage";
+import StatementBand from "@/components/StatementBand";
+import WhatWePlanAccordion from "@/components/WhatWePlanAccordion";
+import SelectedCelebrations from "@/components/SelectedCelebrations";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import KindWordsCarousel from "@/components/KindWordsCarousel";
+import PackagesSection from "@/components/PackagesSection";
+import FaqAccordion from "@/components/FaqAccordion";
 import ContactFooter from "@/components/ContactFooter";
 
 export default function Home() {
@@ -12,10 +15,13 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Manifesto />
-        <Celebrations />
-        <LookbookSection />
-        <WeddingPackage />
+        <StatementBand />
+        <WhatWePlanAccordion />
+        <SelectedCelebrations />
+        <ProcessTimeline />
+        <KindWordsCarousel />
+        <PackagesSection />
+        <FaqAccordion />
       </main>
       <ContactFooter />
     </div>
