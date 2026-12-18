@@ -27,7 +27,7 @@ export default function WhatWePlanAccordion() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 bg-[#F5EFE8] py-20 text-[#14100E] lg:py-28"
+      className="scroll-mt-20 bg-[#F5EFE8] pt-14 pb-20 text-[#14100E] md:pt-16 lg:pb-24"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Split Header */}
@@ -57,7 +57,7 @@ export default function WhatWePlanAccordion() {
         </div>
 
         {/* Desktop 5-Panel Horizontal Expandable Vertical Accordion (01 - 05) */}
-        <div className="mt-12 hidden h-[490px] gap-2.5 lg:flex">
+        <div className="mt-10 hidden h-[520px] gap-2.5 lg:flex">
           {ACCORDION_PILLARS.map((panel, idx) => {
             const isActive = idx === activeIdx;
             return (
@@ -110,12 +110,12 @@ export default function WhatWePlanAccordion() {
 
                 {/* Collapsed Vertical Spine */}
                 {!isActive && (
-                  <div className="relative z-10 flex h-full flex-col items-center justify-between px-3 pt-5 pb-6 text-white">
+                  <div className="relative z-10 flex h-full flex-col items-center justify-between px-3 pt-5 pb-7 text-white">
                     <span className="text-4xl font-semibold tracking-[-0.03em] tabular-nums">
                       {panel.num}
                     </span>
                     <div className="flex flex-1 items-end justify-center">
-                      <span className="whitespace-nowrap text-base font-bold tracking-[-0.01em] text-white [writing-mode:vertical-rl] rotate-180">
+                      <span className="whitespace-nowrap text-xl font-semibold tracking-tight text-white [writing-mode:vertical-rl] rotate-180 md:text-2xl">
                         {panel.title}
                       </span>
                     </div>

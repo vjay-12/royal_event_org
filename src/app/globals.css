@@ -23,6 +23,7 @@
 html {
   background-color: var(--vh-dark);
   color: var(--vh-ink-light);
+  scroll-behavior: smooth;
 }
 
 body {

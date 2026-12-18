@@ -24,7 +24,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const updateContrast = () => {
-      const checkY = 74;
+      const checkY = 88;
       const lightSections = ["services", "process", "packages", "faq"];
       let overLight = false;
 
@@ -32,7 +32,7 @@ export default function Navbar() {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= checkY && rect.bottom > checkY) {
+        if (rect.top <= checkY && rect.bottom > 40) {
           overLight = true;
           break;
         }
@@ -57,7 +57,7 @@ export default function Navbar() {
           : "border-b border-white/10 bg-[#14100E]/80 text-[#F5EFE8] backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         {/* Italic Serif Brand Wordmark (Matches Velvet Hour 00:00) */}
         <Link
           href="#home"

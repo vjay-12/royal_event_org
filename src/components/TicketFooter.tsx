@@ -16,7 +16,10 @@ const EXPLORE_LINKS = [
 
 export default function TicketFooter() {
   return (
-    <footer className="relative overflow-hidden bg-[#14100E] pt-20 pb-10 text-[#F5EFE8]">
+    <footer
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden bg-[#14100E] pt-20 pb-10 text-[#F5EFE8]"
+    >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Top Half: Headline CTA + 3 Columns */}
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
