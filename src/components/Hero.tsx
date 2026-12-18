@@ -84,12 +84,12 @@ export default function Hero() {
           </motion.p>
         </div>
 
-        <h1 className="overflow-hidden">
+        <h1 className="overflow-hidden pb-1">
           <motion.span
             initial={{ y: "100%" }}
             animate={{ y: "0%" }}
             transition={{ duration: 0.8, delay: 0.06, ease: EASE }}
-            className="block bg-gradient-to-b from-white via-white/95 to-[#C7BFB5] bg-clip-text font-sans text-[3.1rem] leading-[0.86] font-extrabold tracking-[-0.04em] uppercase text-transparent sm:text-[5.5rem] md:text-[7rem] lg:text-[9rem] xl:text-[10.5rem]"
+            className="block bg-gradient-to-b from-white via-white/95 to-[#C7BFB5] bg-clip-text pr-1 font-sans text-[clamp(2.4rem,8.4vw,7.6rem)] leading-[0.9] font-extrabold tracking-[-0.035em] uppercase text-transparent"
           >
             CELEBRATIONS
           </motion.span>
