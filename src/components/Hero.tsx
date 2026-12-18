@@ -24,7 +24,7 @@ export default function Hero() {
     if (isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 6000);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [isPaused, total]);
 
@@ -46,7 +46,7 @@ export default function Hero() {
             <div
               key={slide.num}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isActive ? "z-[1] opacity-100 scale-100" : "z-0 opacity-0 scale-105"
               }`}
             >
