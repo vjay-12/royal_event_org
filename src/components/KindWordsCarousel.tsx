@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { KIND_WORDS_SLIDES } from "@/data/velvetData";
-import { CONTACT_DETAILS } from "@/data/showcaseData";
 import { TimestampEyebrow } from "@/components/EditorialPrimitives";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -16,7 +15,8 @@ export default function KindWordsCarousel() {
 
   const handlePrev = () => {
     setActive(
-      (prev) => (prev - 1 + KIND_WORDS_SLIDES.length) % KIND_WORDS_SLIDES.length
+      (prev) =>
+        (prev - 1 + KIND_WORDS_SLIDES.length) % KIND_WORDS_SLIDES.length
     );
   };
 
@@ -27,19 +27,19 @@ export default function KindWordsCarousel() {
   return (
     <section
       id="stories"
-      className="scroll-mt-20 bg-[#1D1714] py-20 text-[#F7F1E5] lg:py-24"
+      className="scroll-mt-20 bg-[#14100E] py-20 text-[#F5EFE8] lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <TimestampEyebrow time="19:30" label="Kind words" tone="dark" />
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <TimestampEyebrow time="22:00" label="Kind words" tone="dark" />
 
-        <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Oversized Quote + Author + Controls */}
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Oversized Quote Mark + Testimonial + Author + Arrows */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              {/* Oversized Quotation Display */}
+              {/* Oversized Burnt Vermilion Quote Glyph */}
               <div
                 aria-hidden="true"
-                className="font-serif text-6xl leading-none font-normal text-[#8F2D1E] select-none sm:text-7xl"
+                className="font-serif text-7xl leading-none font-normal text-[#D94A1E] select-none sm:text-8xl"
               >
                 &ldquo;
               </div>
@@ -50,15 +50,15 @@ export default function KindWordsCarousel() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.38, ease: EASE }}
+                  transition={{ duration: 0.35, ease: EASE }}
                 >
-                  <blockquote className="mt-2 font-serif text-2xl leading-[1.3] font-normal tracking-[-0.01em] text-[#F7F1E5] sm:text-3xl lg:text-[2.25rem]">
+                  <blockquote className="mt-2 font-sans text-2xl leading-[1.2] font-medium tracking-[-0.025em] text-[#F5EFE8] sm:text-4xl lg:text-[2.5rem]">
                     {current.quote}
                   </blockquote>
 
-                  {/* Author Identity */}
+                  {/* Client Identity */}
                   <div className="mt-8 flex items-center gap-3.5">
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#CFA65B]/50">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/20">
                       <Image
                         src={current.avatarSrc}
                         alt={current.family}
@@ -68,11 +68,11 @@ export default function KindWordsCarousel() {
                       />
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-[#F7F1E5]">
+                      <div className="text-sm font-semibold text-[#F5EFE8]">
                         {current.family}
                       </div>
-                      <div className="text-xs font-light text-[#EDE3D2]/70">
-                        {current.occasion} &middot; {current.location}
+                      <div className="text-xs text-[#B5ACA4]">
+                        {current.occasion}, {current.location}
                       </div>
                     </div>
                   </div>
@@ -80,50 +80,38 @@ export default function KindWordsCarousel() {
               </AnimatePresence>
             </div>
 
-            {/* Arrow Controls + Tabular Counter + Google Reviews Link */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#CFA65B]/20 pt-6">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous family story"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#CFA65B]/35 bg-[#261E1A] text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#8F2D1E]"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next family story"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#CFA65B]/35 bg-[#261E1A] text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#8F2D1E]"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-
-                <span className="ml-2 text-xs font-medium tracking-[0.18em] text-[#EDE3D2]/70 tabular-nums">
-                  0{active + 1} / 0{KIND_WORDS_SLIDES.length}
-                </span>
-              </div>
-
-              <a
-                href={CONTACT_DETAILS.googleBusinessUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#CFA65B] transition-colors hover:text-[#F7F1E5]"
+            {/* Arrow Controls + Counter (01 / 03) */}
+            <div className="mt-10 flex items-center gap-3 pt-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-transparent text-[#F5EFE8] transition-colors hover:border-[#D94A1E] hover:bg-[#D94A1E]"
               >
-                <span>5.0 ★ Google Business Reviews</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-transparent text-[#F5EFE8] transition-colors hover:border-[#D94A1E] hover:bg-[#D94A1E]"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <span className="ml-2 text-xs font-medium tracking-[0.12em] text-[#B5ACA4] tabular-nums">
+                0{active + 1} / 0{KIND_WORDS_SLIDES.length}
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Tall Rounded Celebration Portrait */}
+          {/* Right Column: Tall Rounded Real Celebration Portrait */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-[#CFA65B]/30 bg-[#261E1A] sm:aspect-[5/4]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#1C1613] sm:aspect-[5/4]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.portraitSrc}
-                  initial={{ opacity: 0, scale: 1.03 }}
+                  initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.45, ease: EASE }}

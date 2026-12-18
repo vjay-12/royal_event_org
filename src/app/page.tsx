@@ -11,7 +11,7 @@ import ContactFooter from "@/components/ContactFooter";
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-silk text-ink-primary">
+    <div id="top" className="min-h-screen bg-[#14100E] text-[#F5EFE8]">
       <Navbar />
       <main>
         <Hero />

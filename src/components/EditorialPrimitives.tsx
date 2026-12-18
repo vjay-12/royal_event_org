@@ -14,20 +14,20 @@ export function TimestampEyebrow({
   tone = "light",
 }: TimestampEyebrowProps) {
   return (
-    <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase">
+    <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em]">
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-[#8F2D1E]"
+        className="h-1.5 w-1.5 rounded-full bg-[#D94A1E]"
       />
       <span
         className={`tabular-nums ${
-          tone === "dark" ? "text-[#CFA65B]" : "text-[#9A7234]"
+          tone === "dark" ? "text-[#F5EFE8]" : "text-[#14100E]"
         }`}
       >
         {time}
       </span>
       <span
-        className={tone === "dark" ? "text-[#EDE3D2]/75" : "text-[#665B52]"}
+        className={tone === "dark" ? "text-[#B5ACA4]" : "text-[#5C534C]"}
       >
         {label}
       </span>
@@ -39,7 +39,7 @@ interface SplitArrowButtonProps {
   href?: string;
   onClick?: () => void;
   label: string;
-  variant?: "sindoor" | "silk" | "teak";
+  variant?: "accent" | "light" | "dark";
   external?: boolean;
   className?: string;
 }
@@ -48,38 +48,38 @@ export function SplitArrowButton({
   href,
   onClick,
   label,
-  variant = "sindoor",
+  variant = "accent",
   external = false,
   className = "",
 }: SplitArrowButtonProps) {
   const outerClasses =
-    variant === "sindoor"
-      ? "bg-[#8F2D1E] text-[#F7F1E5] hover:bg-[#762417]"
-      : variant === "silk"
-      ? "bg-[#EDE3D2] text-[#211B18] border border-[#9A7234]/25 hover:border-[#8F2D1E]"
-      : "bg-[#1D1714] text-[#F7F1E5] border border-[#CFA65B]/30 hover:border-[#CFA65B]";
+    variant === "accent"
+      ? "bg-[#D94A1E] text-white hover:bg-[#c23e16]"
+      : variant === "light"
+      ? "bg-[#ECE4DA] text-[#14100E] hover:bg-[#e2d7ca]"
+      : "bg-[#14100E] text-[#F5EFE8] hover:bg-[#231d19]";
 
   const badgeClasses =
-    variant === "sindoor"
-      ? "bg-[#1D1714]/30 text-[#F7F1E5]"
-      : variant === "silk"
-      ? "bg-[#1D1714] text-[#F7F1E5]"
-      : "bg-[#8F2D1E] text-[#F7F1E5]";
+    variant === "accent"
+      ? "bg-[#14100E]/25 text-white"
+      : variant === "light"
+      ? "bg-[#14100E] text-white"
+      : "bg-[#D94A1E] text-white";
 
   const content = (
     <>
-      <span className="px-4 py-2.5 text-xs font-medium tracking-[0.12em] uppercase sm:px-5">
+      <span className="px-4 py-2 text-xs font-medium tracking-[0.02em] sm:px-5 sm:text-[13px]">
         {label}
       </span>
       <span
-        className={`mr-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${badgeClasses}`}
+        className={`mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${badgeClasses}`}
       >
-        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
     </>
   );
 
-  const sharedClass = `group inline-flex cursor-pointer items-center gap-1 rounded-[4px] py-1 transition-colors ${outerClasses} ${className}`;
+  const sharedClass = `group inline-flex cursor-pointer items-center justify-between gap-1 rounded-[7px] py-1 transition-colors ${outerClasses} ${className}`;
 
   if (href) {
     return (

@@ -22,35 +22,35 @@ export default function FaqAccordion() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-b border-[#9A7234]/20 bg-[#F7F1E5] py-20 text-[#211B18] lg:py-24"
+      className="scroll-mt-20 bg-[#F5EFE8] py-20 text-[#14100E] lg:py-28"
     >
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-10">
+      <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
         {/* Left Sticky Column */}
         <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <TimestampEyebrow time="22:00" label="Good questions" tone="light" />
-          <h2 className="mt-4 font-serif text-4xl leading-[1.06] font-normal tracking-[-0.02em] text-[#211B18] sm:text-5xl">
-            Things families ask{" "}
-            <em className="italic text-[#8F2D1E]">before they book.</em>
+          <TimestampEyebrow time="23:30" label="Good questions" tone="light" />
+          <h2 className="mt-4 font-sans text-4xl leading-[1.04] font-bold tracking-[-0.03em] text-[#14100E] sm:text-5xl">
+            Things people ask <br className="hidden sm:block" />
+            before they book.
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed font-light text-[#665B52] sm:text-base">
-            Not seeing your question? Send a quick message on WhatsApp and our
-            Vellore planning desk replies within one working day.
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5C534C]">
+            Not seeing yours? Send it over on WhatsApp and we reply within one
+            working day.
           </p>
 
           <div className="mt-7">
             <SplitArrowButton
               href={`${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(
-                "Hi REO, we have a question about our upcoming celebration in Vellore."
+                "Hi REO, we have a question before booking our celebration in Vellore."
               )}`}
               external
-              label="Ask Us on WhatsApp"
-              variant="silk"
+              label="Ask us anything"
+              variant="light"
             />
           </div>
         </div>
 
         {/* Right Hairline-Divided Accordion */}
-        <div className="divide-y divide-[#9A7234]/25 border-t border-b border-[#9A7234]/25 lg:col-span-7">
+        <div className="divide-y divide-[#14100E]/12 border-t border-b border-[#14100E]/12 lg:col-span-7">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -62,10 +62,10 @@ export default function FaqAccordion() {
                   className="flex w-full cursor-pointer items-center justify-between gap-4 text-left focus:outline-none"
                 >
                   <span
-                    className={`font-serif text-lg font-normal transition-colors sm:text-xl ${
+                    className={`text-base font-medium transition-colors sm:text-lg ${
                       isOpen
-                        ? "text-[#8F2D1E]"
-                        : "text-[#211B18] hover:text-[#8F2D1E]"
+                        ? "text-[#D94A1E]"
+                        : "text-[#14100E] hover:text-[#D94A1E]"
                     }`}
                   >
                     {item.question}
@@ -75,8 +75,8 @@ export default function FaqAccordion() {
                     aria-hidden="true"
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                       isOpen
-                        ? "bg-[#8F2D1E] text-[#F7F1E5]"
-                        : "border border-[#9A7234]/35 text-[#211B18] hover:border-[#8F2D1E]"
+                        ? "bg-[#D94A1E] text-white"
+                        : "border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] hover:border-[#D94A1E]"
                     }`}
                   >
                     {isOpen ? (
@@ -96,7 +96,7 @@ export default function FaqAccordion() {
                       transition={{ duration: 0.3, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 pr-10 text-sm leading-relaxed font-light text-[#665B52]">
+                      <p className="pt-3 pr-10 text-sm leading-relaxed text-[#5C534C]">
                         {item.answer}
                       </p>
                     </motion.div>

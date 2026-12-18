@@ -41,8 +41,8 @@ export interface CelebrationGuide {
 export const CELEBRATION_GUIDES: CelebrationGuide[] = [
   {
     num: "01",
-    slug: "muhurtham-temple-mandaps",
-    title: "Muhurtham & Temple Mandaps",
+    slug: "weddings-muhurthams",
+    title: "Weddings & Muhurthams",
     subtitle: "Dawn Rituals • Vaazhai Maram • Sacred Floristry",
     guestSummary: "150–400+ Guests · Intimate to Grand Kalyana Mandapams",
     overview:
@@ -118,12 +118,94 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Muhurtham & Temple Mandap celebration in Vellore and would like chapter details & availability.",
+      "Hi REO, we're planning a Muhurtham & Wedding celebration in Vellore and would like full details & availability.",
   },
   {
     num: "02",
-    slug: "grand-receptions-stage-craft",
-    title: "Grand Receptions & Stage Craft",
+    slug: "private-celebrations",
+    title: "Private Celebrations & Milestones",
+    subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
+    guestSummary: "100–400+ Guests · Home Lawns to Banquet Halls",
+    overview:
+      "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, organic double-stuffed balloon rings, dessert pedestals, and joyful family hospitality.",
+    culturalNote:
+      "Whether celebrating a baby's first birthday in Vellore or an elder's 60th Shashtiabdapoorthi milestone, we build bespoke photo-ready stages hours ahead of arrival so parents enjoy every moment with their child.",
+    previewImage: "/images/bd/bd3.jpg",
+    previewAlt:
+      "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
+    imageClass: "h-full w-full object-cover object-center",
+    galleryPhotos: [
+      {
+        src: "/images/bd/bd3.jpg",
+        alt: "Krithvika butterfly garden first birthday backdrop with marquee name letters",
+        caption: "Custom Theme Stage",
+        width: 1360,
+        height: 621,
+      },
+      {
+        src: "/images/royal/bd/bd1.webp",
+        alt: "Outdoor lawn installation with powder-blue, white, and gold balloon ring",
+        caption: "Lawn Balloon Ring",
+        width: 838,
+        height: 1080,
+        imageClass: "h-full w-full object-cover object-[50%_30%]",
+      },
+      {
+        src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
+        alt: "Crimson rose backdrop paired with metallic balloon arch and cake pedestals",
+        caption: "Cake & Plinth Styling",
+        width: 1080,
+        height: 907,
+      },
+      {
+        src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
+        alt: "Botanical green wall stage framed with sky-blue and gold balloons and neon script",
+        caption: "Neon & Botanical Wall",
+        width: 1080,
+        height: 994,
+      },
+    ],
+    deliverablePillars: [
+      {
+        title: "Stage, Mandap & Entrance Architecture",
+        items: [
+          "Custom matte-finish backdrop or double-stuffed organic balloon ring",
+          "Illuminated marquee name letters, script neon & milestone photo easel",
+          "Tiered dessert plinths, butterfly wing lamps & welcome balloon columns",
+        ],
+      },
+      {
+        title: "Feast, Dining & Guest Hospitality",
+        items: [
+          "Live cotton candy, popcorn & chilled ice cream counters for children",
+          "Kid-friendly mini snacks paired with classic adult banquet spreads",
+          "Curated return-gift & keepsake distribution desk for families",
+        ],
+      },
+      {
+        title: "Photography, Videography & Live Music",
+        items: [
+          "Warm amber or pastel wash lighting calibrated for glare-free portraits",
+          "Clear celebration sound system for cake countdowns & kids games",
+          "Highlight portrait & vertical birthday reel coverage options",
+        ],
+      },
+      {
+        title: "Floor Management & Ritual Coordination",
+        items: [
+          "Child-safe weighted backdrop frames & cleanly taped floor cabling",
+          "Full stage completed 2 hours early for stress-free family pre-shoots",
+          "Front-row grandparent seating & swift post-party pack-up",
+        ],
+      },
+    ],
+    whatsappPrefill:
+      "Hi REO, we're planning a Milestone Birthday / Private Celebration in Vellore and would like full details.",
+  },
+  {
+    num: "03",
+    slug: "grand-receptions-galas",
+    title: "Grand Receptions & Galas",
     subtitle: "Sculptural Backdrops • Crystal Canopies • Lighting",
     guestSummary: "150–400+ Guests · Sculptural Stages & Grand Virundhu",
     overview:
@@ -203,15 +285,15 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Hi REO, we're planning a Grand Reception in Vellore and would like details on Stage Craft & Dining execution.",
   },
   {
-    num: "03",
-    slug: "haldi-mehendi-sangeet",
-    title: "Haldi, Mehendi & Sangeet",
-    subtitle: "Percussion Welcomes • Live Stalls • Folk Energy",
-    guestSummary: "150–400+ Guests · Courtyards, Lawns & Pre-Wedding Evenings",
+    num: "04",
+    slug: "feast-hospitality",
+    title: "Feast, Haldi & Hospitality",
+    subtitle: "Percussion Welcomes • Live Stalls • 400-Guest Dining",
+    guestSummary: "150–400+ Guests · Courtyards, Dining Halls & Pre-Wedding",
     overview:
-      "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral ring arches, botanical green walls, interactive beverage & chaat stalls, and rhythmic sound setups.",
+      "High-spirited Haldi & Sangeet evenings plus disciplined banana-leaf and buffet dining for 400+ guests—animated by Chenda Melam processions, 5 live refreshment counters, and warm family hosting.",
     culturalNote:
-      "Haldi, Nalangu, and Sangeet evenings set the emotional warmth for both families meeting for the first time. We pair vibrant South Indian folk energy with stain-conscious surface prep and effortless snack hospitality.",
+      "Food and music define how elders remember an event. We run dedicated pandhi ushers, spotless table turnover, steaming filter coffee, and interactive chaat counters under one supervisor.",
     previewImage:
       "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
     previewAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
@@ -259,9 +341,9 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       {
         title: "Feast, Dining & Guest Hospitality",
         items: [
-          "Live pani puri, chaat & South Indian evening tiffin refreshment stalls",
-          "Chilled rose milk, badam milk & fresh mint mojito welcome bar",
-          "Quick towel, handwash & chilled drink service beside Haldi zones",
+          "20+ item grand reception dinner + 15+ item dawn Muhurtham tiffin",
+          "Live pani puri, chaat, ice cream, rose milk & filter coffee bars",
+          "Uniformed dining captains, extra buffer plates & elders table care",
         ],
       },
       {
@@ -282,88 +364,87 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Haldi, Mehendi & Sangeet celebration in Vellore and want full chapter details.",
+      "Hi REO, we're planning our Feast, Haldi & Hospitality arrangements and would like details.",
   },
   {
-    num: "04",
-    slug: "milestone-birthdays-1st-year",
-    title: "Milestone Birthdays & 1st Year Parties",
-    subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
-    guestSummary: "150–400+ Guests · Home Lawns to Banquet Halls",
+    num: "05",
+    slug: "destination-weddings",
+    title: "Destination & Regional Weddings",
+    subtitle: "Vellore • Katpadi • Yelagiri • Tamil Nadu",
+    guestSummary: "200–400+ Guests · Full Two-Day Regional Production",
     overview:
-      "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, organic double-stuffed balloon rings, dessert pedestals, and joyful family hospitality.",
+      "Self-contained stage rigging, dawn floristry, culinary teams, and guest transit servicing Yelagiri hills, Kanchipuram temple towns, Ranipet, Ambur, Arcot, and resort venues across Tamil Nadu.",
     culturalNote:
-      "Whether celebrating a baby's first birthday in Vellore or an elder's 60th Shashtiabdapoorthi milestone, we build bespoke photo-ready stages hours ahead of arrival so parents enjoy every moment with their child.",
-    previewImage: "/images/bd/bd3.jpg",
+      "Destination weddings require every nail, garland, generator backup, and mini-bus pickup timed cleanly away from city warehouses—our in-house crew travels self-sufficiently.",
+    previewImage: "/images/royal/wed/wed6.jpg",
     previewAlt:
-      "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
+      "Sculptural ivory lotus canopy wedding stage with crystal floral garlands",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/bd/bd3.jpg",
-        alt: "Krithvika butterfly garden first birthday backdrop with marquee name letters",
-        caption: "Custom Theme Stage",
-        width: 1360,
-        height: 621,
+        src: "/images/royal/wed/wed6.jpg",
+        alt: "Sculptural ivory lotus canopy stage with chandeliers",
+        caption: "Lotus Canopy Stage",
+        width: 1280,
+        height: 573,
       },
       {
-        src: "/images/royal/bd/bd1.webp",
-        alt: "Outdoor lawn installation with powder-blue, white, and gold balloon ring",
-        caption: "Lawn Balloon Ring",
-        width: 838,
+        src: "/images/Entrance.webp",
+        alt: "Fairy-lit peach silk corridor welcoming outstation guests",
+        caption: "Outstation Welcome",
+        width: 1079,
         height: 1080,
-        imageClass: "h-full w-full object-cover object-[50%_30%]",
       },
       {
-        src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
-        alt: "Crimson rose backdrop paired with metallic balloon arch and cake pedestals",
-        caption: "Cake & Plinth Styling",
+        src: "/images/royal/wed/769294764_17903272713498426_3462190160121176296_n.webp",
+        alt: "Deep teal peacock-petal stage draped with jasmine garlands",
+        caption: "Teal Peacock Stage",
         width: 1080,
-        height: 907,
+        height: 566,
       },
       {
-        src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
-        alt: "Botanical green wall stage framed with sky-blue and gold balloons and neon script",
-        caption: "Neon & Botanical Wall",
+        src: "/images/muhurtham.jpg",
+        alt: "Temple-arch marigold Muhurtham mandapam",
+        caption: "Dawn Manavarai",
         width: 1080,
-        height: 994,
+        height: 810,
       },
     ],
     deliverablePillars: [
       {
         title: "Stage, Mandap & Entrance Architecture",
         items: [
-          "Custom matte-finish backdrop or double-stuffed organic balloon ring",
-          "Illuminated marquee name letters, script neon & milestone photo easel",
-          "Tiered dessert plinths, butterfly wing lamps & welcome balloon columns",
+          "Pre-fabricated modular mandaps & lotus arches transported on schedule",
+          "Resort lawn & hill-station wind-braced canopies and warm lighting",
+          "Unified two-day aesthetic linking Haldi, Muhurtham & Reception",
         ],
       },
       {
         title: "Feast, Dining & Guest Hospitality",
         items: [
-          "Live cotton candy, popcorn & chilled ice cream counters for children",
-          "Kid-friendly mini snacks paired with classic adult banquet spreads",
-          "Curated return-gift & keepsake distribution desk for families",
+          "Dedicated mobile hospitality desk welcoming outstation families",
+          "Mini-bus & shuttle loops connecting hotels, stations & venues",
+          "All-meal planning from welcome high-tea to midnight send-off snacks",
         ],
       },
       {
         title: "Photography, Videography & Live Music",
         items: [
-          "Warm amber or pastel wash lighting calibrated for glare-free portraits",
-          "Clear celebration sound system for cake countdowns & kids games",
-          "Highlight portrait & vertical birthday reel coverage options",
+          "Dawn Nadaswaram, evening Chenda Melam & cocktail sound setup",
+          "Full-weekend photo, 4K traditional & drone aerial coverage sync",
+          "Scheduled golden-hour couple portrait timing beside stage work",
         ],
       },
       {
         title: "Floor Management & Ritual Coordination",
         items: [
-          "Child-safe weighted backdrop frames & cleanly taped floor cabling",
-          "Full stage completed 2 hours early for stress-free family pre-shoots",
-          "Front-row grandparent seating & swift post-party pack-up",
+          "Single-point regional producer handling hall/resort permissions",
+          "Hotel room welcome hampers & return thamboolam inventory",
+          "Complete load-out & venue inspection before checkout",
         ],
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Milestone Birthday / 1st Year Party in Vellore and want full chapter details.",
+      "Hi REO, we're planning an outstation / destination wedding in Tamil Nadu and want full production details.",
   },
 ];

@@ -1,52 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg-silk: #F7F1E5;
-  --bg-sand: #EDE3D2;
-  --bg-teak: #1D1714;
-  --ink-primary: #211B18;
-  --ink-muted: #665B52;
-  --accent-kumkum: #8F2D1E;
-  --accent-vaazhai: #234232;
-  --brass-light: #9A7234;
-  --brass-dark: #CFA65B;
+  --vh-dark: #14100E;
+  --vh-cream: #F5EFE8;
+  --vh-surface: #ECE4DA;
+  --vh-accent: #D94A1E;
+  --vh-ink-dark: #14100E;
+  --vh-ink-muted-dark: #5C534C;
+  --vh-ink-light: #F5EFE8;
+  --vh-ink-muted-light: #B5ACA4;
 }
 
 @theme inline {
-  --color-silk: var(--bg-silk);
-  --color-sand: var(--bg-sand);
-  --color-teak: var(--bg-teak);
-  --color-ink-primary: var(--ink-primary);
-  --color-ink-muted: var(--ink-muted);
-  --color-kumkum: var(--accent-kumkum);
-  --color-vaazhai: var(--accent-vaazhai);
-  --color-brass-light: var(--brass-light);
-  --color-brass-dark: var(--brass-dark);
+  --color-vh-dark: var(--vh-dark);
+  --color-vh-cream: var(--vh-cream);
+  --color-vh-surface: var(--vh-surface);
+  --color-vh-accent: var(--vh-accent);
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
-  --font-tamil: var(--font-tamil);
 }
 
 html {
-  background-color: var(--bg-silk);
-  color: var(--ink-primary);
+  background-color: var(--vh-dark);
+  color: var(--vh-ink-light);
 }
 
 body {
-  background-color: var(--bg-silk);
-  color: var(--ink-primary);
-  font-weight: 300;
-  overflow-x: hidden;
-  position: relative;
-}
-
-/* Subtle tactile Chettinad pattu-silk grain across the canvas */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-color: var(--vh-dark);
+  color: var(--vh-ink-light);
+  overflow-x: clip;
 }

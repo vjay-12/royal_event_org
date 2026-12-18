@@ -7,40 +7,41 @@ import {
   SplitArrowButton,
   TimestampEyebrow,
 } from "@/components/EditorialPrimitives";
+import { triggerPlanEventModal } from "@/components/Navbar";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function PackagesSection() {
   return (
     <section
-      id="package"
-      className="scroll-mt-20 border-b border-[#9A7234]/20 bg-[#F7F1E5] py-20 text-[#211B18] lg:py-24"
+      id="packages"
+      className="scroll-mt-20 border-b border-[#14100E]/10 bg-[#F5EFE8] py-20 text-[#14100E] lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        {/* Top Header Split */}
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        {/* Split Header */}
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <TimestampEyebrow
-              time="21:00"
+              time="22:45"
               label="Ways to work with us"
               tone="light"
             />
-            <h2 className="mt-4 font-serif text-4xl leading-[1.06] font-normal tracking-[-0.02em] text-[#211B18] sm:text-5xl lg:text-[3.35rem]">
-              Choose how much of the celebration{" "}
-              <em className="italic text-[#8F2D1E]">we carry.</em>
+            <h2 className="mt-4 font-sans text-4xl leading-[1.02] font-bold tracking-[-0.03em] text-[#14100E] sm:text-5xl lg:text-[3.75rem]">
+              Choose how much of <br className="hidden sm:block" />
+              the evening we carry.
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-sm leading-relaxed font-light text-[#665B52] sm:text-base">
-              Every celebration begins with a direct venue &amp; date check and
-              closes with effortless family hospitality. Transparent, itemized
-              budgets with zero hidden vendor markups.
+            <p className="max-w-md text-sm leading-relaxed text-[#5C534C] sm:text-[15px]">
+              Every package starts with a free call and ends with a calm
+              celebration. Fees depend on guest count and venue, so we always
+              send a clear written proposal first.
             </p>
           </div>
         </div>
 
-        {/* 3 Equal-Width Tiers */}
+        {/* 3 Equal-Width Pricing Cards */}
         <div className="mt-12 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
           {PRICING_TIERS.map((tier, idx) => {
             const isDark = Boolean(tier.featured);
@@ -50,86 +51,77 @@ export default function PackagesSection() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-                className={`flex flex-col justify-between rounded-[6px] border p-7 sm:p-8 ${
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                whileHover={{ y: -4 }}
+                className={`flex flex-col justify-between rounded-2xl p-7 transition-shadow duration-300 sm:p-8 ${
                   isDark
-                    ? "border-[#CFA65B]/45 bg-[#1D1714] text-[#F7F1E5] shadow-md"
-                    : "border-[#9A7234]/25 bg-[#EDE3D2] text-[#211B18]"
+                    ? "bg-[#14100E] text-[#F5EFE8] shadow-xl"
+                    : "border border-[#14100E]/10 bg-[#ECE4DA] text-[#14100E] hover:shadow-md"
                 }`}
               >
                 <div>
-                  {/* Card Top Row */}
                   <div className="flex items-center justify-between gap-3">
                     <h3
                       className={`text-sm font-medium ${
-                        isDark ? "text-[#EDE3D2]" : "text-[#211B18]"
+                        isDark ? "text-[#B5ACA4]" : "text-[#5C534C]"
                       }`}
                     >
                       {tier.name}
                     </h3>
+
                     {tier.badge && (
-                      <span className="rounded-[4px] bg-[#8F2D1E] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#F7F1E5]">
+                      <span className="rounded-full bg-[#D94A1E] px-3 py-1 text-[11px] font-semibold text-white">
                         {tier.badge}
                       </span>
                     )}
                   </div>
 
-                  {/* Price / Scale Headline */}
                   <div
-                    className={`mt-4 font-serif text-3xl font-normal tracking-[-0.02em] tabular-nums sm:text-4xl ${
-                      isDark ? "text-[#F7F1E5]" : "text-[#211B18]"
+                    className={`mt-4 font-sans text-4xl font-bold tracking-[-0.03em] tabular-nums sm:text-[2.6rem] ${
+                      isDark ? "text-[#F5EFE8]" : "text-[#14100E]"
                     }`}
                   >
-                    {tier.priceLabel.includes("₹3L") ? (
-                      <>
-                        Starts From{" "}
-                        <em className="italic text-[#CFA65B]">₹3L</em>
-                      </>
-                    ) : (
-                      tier.priceLabel
-                    )}
+                    {tier.priceLabel}
                   </div>
 
                   <p
-                    className={`mt-3 text-xs leading-relaxed font-light sm:text-sm ${
-                      isDark ? "text-[#EDE3D2]/80" : "text-[#665B52]"
+                    className={`mt-3 text-xs leading-relaxed sm:text-sm ${
+                      isDark ? "text-[#B5ACA4]" : "text-[#5C534C]"
                     }`}
                   >
                     {tier.subtitle}
                   </p>
 
-                  {/* Checkmark Inclusions */}
                   <ul
                     className={`mt-6 space-y-3 border-t pt-6 ${
-                      isDark ? "border-[#CFA65B]/20" : "border-[#9A7234]/20"
+                      isDark ? "border-white/12" : "border-[#14100E]/12"
                     }`}
                   >
                     {tier.features.map((feature) => (
                       <li
                         key={feature}
                         className={`flex items-start gap-2.5 text-xs leading-relaxed sm:text-sm ${
-                          isDark ? "text-[#EDE3D2]/90" : "text-[#211B18]/85"
+                          isDark ? "text-[#F5EFE8]/90" : "text-[#14100E]/85"
                         }`}
                       >
                         <Check
-                          className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                            isDark ? "text-[#CFA65B]" : "text-[#234232]"
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            isDark ? "text-[#D94A1E]" : "text-[#14100E]"
                           }`}
-                          strokeWidth={2.4}
+                          strokeWidth={2.2}
                           aria-hidden="true"
                         />
-                        <span className="font-light">{feature}</span>
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Action Button */}
                 <div className="mt-8 pt-2">
                   <SplitArrowButton
-                    href={tier.ctaHref}
+                    onClick={triggerPlanEventModal}
                     label={tier.ctaLabel}
-                    variant={isDark ? "sindoor" : "teak"}
+                    variant={isDark ? "accent" : "dark"}
                   />
                 </div>
               </motion.article>

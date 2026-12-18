@@ -91,18 +91,18 @@ function LookbookArchiveInner({
         role="dialog"
         aria-modal="true"
         aria-label="Full Vellore Celebration Gallery Archive"
-        className="fixed inset-0 z-50 overflow-y-auto bg-[#F7F1E5] text-[#211B18]"
+        className="fixed inset-0 z-50 overflow-y-auto bg-[#F5EFE8] text-[#14100E]"
       >
         {/* Sticky Archive Header */}
-        <div className="sticky top-0 z-20 border-b border-[#9A7234]/25 bg-[#F7F1E5]/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1260px] flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="sticky top-0 z-20 border-b border-[#14100E]/10 bg-[#F5EFE8]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#8F2D1E]">
+                <div className="text-xs font-medium text-[#D94A1E]">
                   Vellore Installations Archive
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-[#211B18]">
-                  Celebration Gallery by Category
+                <h3 className="font-sans text-2xl font-bold tracking-[-0.02em] text-[#14100E]">
+                  Selected Events &amp; Stages
                 </h3>
               </div>
 
@@ -110,7 +110,7 @@ function LookbookArchiveInner({
                 type="button"
                 onClick={closeArchive}
                 aria-label="Close gallery archive"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5] lg:hidden"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] transition-colors hover:bg-[#14100E] hover:text-white lg:hidden"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -125,10 +125,10 @@ function LookbookArchiveInner({
                     key={tab.value}
                     type="button"
                     onClick={() => setActiveTab(tab.value)}
-                    className={`relative cursor-pointer rounded-[4px] px-3.5 py-2 text-[10px] font-medium tracking-[0.16em] uppercase transition-colors ${
+                    className={`cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? "bg-[#8F2D1E] text-[#F7F1E5]"
-                        : "border border-[#9A7234]/35 bg-[#EDE3D2]/60 text-[#665B52] hover:border-[#9A7234] hover:text-[#211B18]"
+                        ? "bg-[#D94A1E] text-white"
+                        : "bg-[#ECE4DA] text-[#5C534C] hover:text-[#14100E]"
                     }`}
                   >
                     {tab.label}
@@ -140,7 +140,7 @@ function LookbookArchiveInner({
                 type="button"
                 onClick={closeArchive}
                 aria-label="Close gallery archive"
-                className="ml-2 hidden h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5] lg:flex"
+                className="ml-2 hidden h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] transition-colors hover:bg-[#14100E] hover:text-white lg:flex"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -149,22 +149,22 @@ function LookbookArchiveInner({
         </div>
 
         {/* Archive Grid */}
-        <div className="mx-auto max-w-[1260px] px-5 py-10 sm:px-8">
+        <div className="mx-auto max-w-[1360px] px-5 py-10 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {archiveFiltered.map((item) => (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-[6px] border border-[#9A7234]/30 bg-[#EDE3D2]/50 p-2"
+                className="overflow-hidden rounded-2xl bg-[#ECE4DA] p-2.5"
               >
                 {item.isPlaceholder || !item.src ? (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-[4px] border border-dashed border-[#9A7234]/40 bg-[#EDE3D2]/60 px-6 text-center">
-                    <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#9A7234]">
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#14100E]/20 bg-[#F5EFE8]/60 px-6 text-center">
+                    <span className="text-[11px] font-medium text-[#D94A1E]">
                       {item.categoryLabel}
                     </span>
-                    <span className="mt-2 font-serif text-lg text-[#211B18]">
+                    <span className="mt-2 font-sans text-lg font-bold text-[#14100E]">
                       {item.title}
                     </span>
-                    <span className="mt-2 text-[10px] font-medium tracking-[0.16em] uppercase text-[#665B52]">
+                    <span className="mt-1.5 text-xs text-[#5C534C]">
                       {item.note}
                     </span>
                   </div>
@@ -172,7 +172,7 @@ function LookbookArchiveInner({
                   <button
                     type="button"
                     onClick={() => openPhotoLightbox(item)}
-                    className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[4px] bg-[#EDE3D2] text-left focus:outline-none"
+                    className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl bg-[#14100E] text-left focus:outline-none"
                   >
                     <Image
                       src={item.src}
@@ -183,20 +183,20 @@ function LookbookArchiveInner({
                         item.focalClass ?? "object-center"
                       } ${item.trimLetterbox ? "scale-[1.06]" : ""}`}
                     />
-                    <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#1D1714]/80 via-[#1D1714]/15 to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#CFA65B]">
+                    <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-[#14100E]/85 via-[#14100E]/15 to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="text-xs font-medium text-[#D94A1E]">
                         Inspect Photo
                       </span>
-                      <Expand className="h-3.5 w-3.5 text-[#F7F1E5]" />
+                      <Expand className="h-3.5 w-3.5 text-white" />
                     </div>
                   </button>
                 )}
 
-                <div className="px-1.5 pt-2.5 pb-1">
-                  <div className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#8F2D1E]">
+                <div className="px-2 pt-3 pb-1">
+                  <div className="text-[11px] font-medium text-[#D94A1E]">
                     {item.tag}
                   </div>
-                  <h4 className="mt-0.5 font-serif text-lg text-[#211B18]">
+                  <h4 className="mt-0.5 font-sans text-lg font-bold tracking-[-0.015em] text-[#14100E]">
                     {item.title}
                   </h4>
                 </div>
@@ -214,23 +214,23 @@ function LookbookArchiveInner({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1D1714]/94 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#14100E]/94 p-4 backdrop-blur-md sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={realPhotos[lightboxIndex].title}
             onClick={closeLightbox}
           >
             <div
-              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[6px] border border-[#CFA65B]/45 bg-[#EDE3D2] p-3 sm:p-5"
+              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#F5EFE8] p-4 sm:p-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between gap-4 border-b border-[#9A7234]/25 pb-3">
+              <div className="mb-3 flex items-center justify-between gap-4 border-b border-[#14100E]/10 pb-3">
                 <div>
-                  <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#8F2D1E]">
+                  <span className="text-xs font-medium text-[#D94A1E]">
                     {realPhotos[lightboxIndex].tag} &bull;{" "}
                     {realPhotos[lightboxIndex].categoryLabel}
                   </span>
-                  <h4 className="font-serif text-xl font-medium text-[#211B18] sm:text-2xl">
+                  <h4 className="font-sans text-xl font-bold text-[#14100E] sm:text-2xl">
                     {realPhotos[lightboxIndex].title}
                   </h4>
                 </div>
@@ -238,13 +238,13 @@ function LookbookArchiveInner({
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close photo lightbox"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] transition-colors hover:bg-[#14100E] hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="relative flex max-h-[68vh] min-h-[300px] items-center justify-center overflow-hidden rounded-[6px] bg-[#1D1714]">
+              <div className="relative flex max-h-[68vh] min-h-[300px] items-center justify-center overflow-hidden rounded-xl bg-[#14100E]">
                 <Image
                   src={realPhotos[lightboxIndex].src!}
                   alt={realPhotos[lightboxIndex].title}
@@ -254,8 +254,8 @@ function LookbookArchiveInner({
                 />
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-4 pt-1">
-                <p className="max-w-2xl text-xs font-light text-[#665B52] sm:text-sm">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <p className="max-w-2xl text-xs text-[#5C534C] sm:text-sm">
                   {realPhotos[lightboxIndex].note}
                 </p>
 
@@ -269,11 +269,11 @@ function LookbookArchiveInner({
                       )
                     }
                     aria-label="Previous photo"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] transition-colors hover:bg-[#D94A1E] hover:text-white"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="px-2 text-[11px] font-medium tracking-[0.16em] text-[#665B52] tabular-nums">
+                  <span className="px-2 text-xs font-medium text-[#5C534C] tabular-nums">
                     {lightboxIndex + 1} / {realPhotos.length}
                   </span>
                   <button
@@ -282,7 +282,7 @@ function LookbookArchiveInner({
                       setLightboxIndex((lightboxIndex + 1) % realPhotos.length)
                     }
                     aria-label="Next photo"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#9A7234]/40 text-[#211B18] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#14100E]/15 bg-[#ECE4DA] text-[#14100E] transition-colors hover:bg-[#D94A1E] hover:text-white"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
