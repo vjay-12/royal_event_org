@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState, MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -49,6 +48,15 @@ export default function Navbar() {
     };
   }, []);
 
+  const handleScrollToTop = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.location.hash !== "#top") {
+      window.history.replaceState(null, "", "#top");
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-300 ${
@@ -59,16 +67,17 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         {/* Italic Serif Brand Wordmark (Matches Velvet Hour 00:00) */}
-        <Link
-          href="#home"
-          className={`shrink-0 font-serif text-[1.7rem] italic leading-none tracking-[-0.01em] transition-colors ${
+        <a
+          href="#top"
+          onClick={handleScrollToTop}
+          className={`shrink-0 cursor-pointer font-serif text-[1.7rem] italic leading-none tracking-[-0.01em] transition-colors ${
             isLightSurface
               ? "text-[#14100E] hover:text-[#D94A1E]"
               : "text-[#F5EFE8] hover:text-[#D94A1E]"
           }`}
         >
           Royal Event
-        </Link>
+        </a>
 
         {/* Center 4 Concise Links */}
         <nav
