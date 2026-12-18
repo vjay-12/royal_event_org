@@ -85,40 +85,37 @@ export default function WhatWePlanAccordion() {
                   }
                 }}
                 aria-label={`${panel.num} ${panel.title}`}
-                className={`relative min-w-[78px] cursor-pointer overflow-hidden rounded-2xl transition-colors duration-300 ${
-                  isActive ? "bg-[#14100E]" : panel.swatchClass
-                }`}
+                className="relative min-w-[78px] cursor-pointer overflow-hidden rounded-2xl bg-[#14100E] transition-colors duration-300"
               >
-                {/* Full-Bleed Real Photo */}
-                <div
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    isActive
-                      ? "opacity-100"
-                      : "pointer-events-none opacity-0"
-                  }`}
-                >
+                {/* Real Background Photo Always Visible Across Both Collapsed & Active Strips */}
+                <div className="absolute inset-0">
                   <Image
                     src={panel.image}
                     alt={panel.alt}
                     fill
                     sizes="(max-width: 1280px) 55vw, 720px"
-                    className={`h-full w-full ${
+                    className={`h-full w-full transition-transform duration-700 ${
                       panel.imageClass ?? "object-cover object-center"
                     }`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14100E]/92 via-[#14100E]/25 to-[#14100E]/20" />
+                  {/* Scrim: dark overlay for crisp vertical labels on collapsed strips; bottom vignette on active strip */}
+                  <div
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive
+                        ? "bg-gradient-to-t from-[#14100E]/92 via-[#14100E]/25 to-[#14100E]/20"
+                        : "bg-black/45"
+                    }`}
+                  />
                 </div>
 
                 {/* Collapsed Vertical Spine */}
                 {!isActive && (
-                  <div
-                    className={`relative z-10 flex h-full flex-col justify-between p-5 ${panel.accentTextClass}`}
-                  >
-                    <span className="text-4xl font-semibold tracking-[-0.03em] tabular-nums opacity-90">
+                  <div className="relative z-10 flex h-full flex-col items-center justify-between px-3 pt-5 pb-6 text-white">
+                    <span className="text-4xl font-semibold tracking-[-0.03em] tabular-nums">
                       {panel.num}
                     </span>
-                    <div className="flex items-end justify-start pb-2">
-                      <span className="whitespace-nowrap text-base font-medium tracking-[-0.01em] [writing-mode:vertical-rl] rotate-180">
+                    <div className="flex flex-1 items-end justify-center">
+                      <span className="whitespace-nowrap text-base font-bold tracking-[-0.01em] text-white [writing-mode:vertical-rl] rotate-180">
                         {panel.title}
                       </span>
                     </div>
