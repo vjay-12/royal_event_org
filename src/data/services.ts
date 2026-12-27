@@ -44,7 +44,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     slug: "muhurtham-temple-mandaps",
     title: "Muhurtham & Temple Mandaps",
     subtitle: "Dawn Rituals • Vaazhai Maram • Sacred Floristry",
-    guestSummary: "150–400+ Guests · Intimate to Grand Kalyana Mandapams",
+    guestSummary: "150–700 Guests · Intimate to Grand Kalyana Mandapams",
     overview:
       "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, live Mangala Vathiyam, and 200-guest dawn tiffin hospitality.",
     culturalNote:
@@ -125,11 +125,11 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     slug: "grand-receptions-stage-craft",
     title: "Grand Receptions & Stage Craft",
     subtitle: "Sculptural Backdrops • Crystal Canopies • Lighting",
-    guestSummary: "150–400+ Guests · Sculptural Stages & Grand Virundhu",
+    guestSummary: "150–700 Guests · Sculptural Stages & Grand Virundhu",
     overview:
-      "Architectural lotus reliefs, pleated velvet and silk drapery, glowing entrance corridors, DJ & hall lighting, five live refreshment stalls, and 400-guest grand reception dinner execution.",
+      "Architectural lotus reliefs, pleated velvet and silk drapery, glowing entrance corridors, DJ & hall lighting, five live refreshment stalls, and up to 700-guest grand reception dinner execution.",
     culturalNote:
-      "A reception stage is where every family portrait lives for generations. We tune stage width, velvet sofa elevation, chandelier glow, and dining hall flow so both the welcome walk and the 400-guest feast feel effortless.",
+      "A reception stage is where every family portrait lives for generations. We tune stage width, velvet sofa elevation, chandelier glow, and dining hall flow so both the welcome walk and the 700-guest feast feel effortless.",
     previewImage: "/images/wed/wed1.webp",
     previewAlt:
       "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
@@ -177,7 +177,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       {
         title: "Feast, Dining & Guest Hospitality",
         items: [
-          "400-guest grand reception dinner spread (20+ curated evening items)",
+          "Up to 700-guest grand reception dinner spread (20+ curated items)",
           "5 live foyer stalls (welcome drinks, chaat, ice cream & sweet beeda)",
           "Uniformed floor service crew, buffer plates & 10 km mini-bus shuttle",
         ],
@@ -194,7 +194,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         title: "Floor Management & Ritual Coordination",
         items: [
           "Dedicated floor captain directing VIP elders & queue flow smoothly",
-          "Organized 400-guest return gift & thamboolam handover counter",
+          "Organized up to 700-guest return gift & thamboolam handover desk",
           "Complete overnight stage dismantling & spotless mandapam sign-off",
         ],
       },
@@ -207,7 +207,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     slug: "haldi-mehendi-sangeet",
     title: "Haldi, Mehendi & Sangeet",
     subtitle: "Percussion Welcomes • Live Stalls • Folk Energy",
-    guestSummary: "150–400+ Guests · Courtyards, Lawns & Pre-Wedding Evenings",
+    guestSummary: "150–700 Guests · Courtyards, Lawns & Pre-Wedding Evenings",
     overview:
       "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral ring arches, botanical green walls, interactive beverage & chaat stalls, and rhythmic sound setups.",
     culturalNote:
@@ -289,7 +289,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     slug: "milestone-birthdays-1st-year",
     title: "Milestone Birthdays & 1st Year Parties",
     subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
-    guestSummary: "150–400+ Guests · Home Lawns to Banquet Halls",
+    guestSummary: "150–700 Guests · Home Lawns to Banquet Halls",
     overview:
       "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, organic double-stuffed balloon rings, dessert pedestals, and joyful family hospitality.",
     culturalNote:
@@ -365,5 +365,87 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     ],
     whatsappPrefill:
       "Hi REO, we're planning a Milestone Birthday / 1st Year Party in Vellore and want full chapter details.",
+  },
+  {
+    num: "05",
+    slug: "corporate-events-gala-nights",
+    title: "Corporate Events & Gala Nights",
+    subtitle: "LED Stages • Conferences • Executive Hospitality",
+    guestSummary: "100–700 Guests · Conventions, Summits & Annual Galas",
+    overview:
+      "Turnkey production for corporate conferences, medical & institutional summits, product launches, dealer meets, and annual gala dinners across Vellore and Tamil Nadu.",
+    culturalNote:
+      "Corporate and institutional events run on exact audio clarity, brand-accurate backdrop printing, and swift executive banquet pacing—managed by one accountable production lead from rig-in to teardown.",
+    previewImage: "/images/corporate/corporate-1.webp",
+    previewAlt:
+      "Corporate conference and gala banquet hall with LED stage screen and structured round-table seating",
+    imageClass: "h-full w-full object-cover object-center",
+    galleryPhotos: [
+      {
+        src: "/images/corporate/corporate-1.webp",
+        alt: "Corporate conference hall with geometric LED stage and banquet tables",
+        caption: "LED Stage & Hall",
+        width: 1000,
+        height: 666,
+      },
+      {
+        src: "/images/corporate/corporate-2.webp",
+        alt: "Chandelier convention hall arranged for executive keynote and dining",
+        caption: "Executive Banquet",
+        width: 1000,
+        height: 669,
+      },
+      {
+        src: "/images/Entrance.webp",
+        alt: "Illuminated arrival walkway welcoming corporate guests and delegates",
+        caption: "VIP Arrival Corridor",
+        width: 1079,
+        height: 1080,
+      },
+      {
+        src: "/images/wed/wed1.webp",
+        alt: "Grand evening stage lighting and audio setup for gala awards",
+        caption: "Awards Night Lighting",
+        width: 1080,
+        height: 788,
+        imageClass: "h-full w-full scale-[1.06] object-cover object-center",
+      },
+    ],
+    deliverablePillars: [
+      {
+        title: "Stage, Mandap & Entrance Architecture",
+        items: [
+          "High-contrast LED wall, custom flex branding & acrylic podium builds",
+          "Structured round-table linen drapers, chair bows & VIP dais riser",
+          "Registration foyer desks, standee totems & red carpet arrival lane",
+        ],
+      },
+      {
+        title: "Feast, Dining & Guest Hospitality",
+        items: [
+          "Welcome tea/coffee counters, executive snacks & plated or buffet lunch",
+          "High-volume dinner hospitality scaling smoothly up to 700 delegates",
+          "Uniformed banquet stewards keeping session breaks punctual",
+        ],
+      },
+      {
+        title: "Photography, Videography & Live Music",
+        items: [
+          "Line-array hall acoustics, wireless lapel/podium mics & AV switcher",
+          "Balanced camera key lighting for keynote speeches & award handoffs",
+          "Event photography, corporate highlight reel & acoustic ambient music",
+        ],
+      },
+      {
+        title: "Floor Management & Ritual Coordination",
+        items: [
+          "Cue-sheet stage caller managing speaker entries, lamps & trophies",
+          "Dedicated delegate hospitality runner & power backup coordination",
+          "Prompt overnight breakdown & zero-clutter venue handover",
+        ],
+      },
+    ],
+    whatsappPrefill:
+      "Hi REO, we're planning a Corporate Event / Gala in Vellore and would like full production details.",
   },
 ];

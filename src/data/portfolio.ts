@@ -254,13 +254,26 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     imageClass: "h-full w-full object-cover object-center",
     highlights: ["Marquee Letters & Easels", "Theme Cutouts & Pedestals", "Indoor & Lawn Installations"],
   },
+  {
+    num: "05",
+    title: "Corporate Events & Gala Nights",
+    subtitle: "LED Stages • Conferences • Executive Hospitality",
+    description:
+      "Polished corporate summits, annual awards nights, dealer meets, and institution conventions featuring geometric LED stages, pro acoustics, and structured round-table dining.",
+    image: "/images/corporate/corporate-1.webp",
+    imageWidth: 1000,
+    imageHeight: 666,
+    imageAlt: "Corporate conference and gala hall with geometric LED stage screen and round-table banquet seating",
+    imageClass: "h-full w-full object-cover object-center",
+    highlights: ["LED Stage & Podium", "Up to 700-Delegate Dining", "Pro AV & Lighting"],
+  },
 ];
 
 export const WEDDING_PACKAGE_ITEMS: PackageLineItem[] = [
   {
     index: "01",
-    title: "400-Guest Grand Dinner (20+ Items)",
-    detail: "Lavish evening reception spread with traditional sweets, specialty curries, live counters, and curated banana-leaf or buffet dining.",
+    title: "Up to 700-Guest Grand Dinner (20+ Items)",
+    detail: "Lavish evening reception spread with traditional sweets, specialty curries, live counters, and curated banana-leaf or buffet dining for up to 700 guests.",
   },
   {
     index: "02",
@@ -304,7 +317,7 @@ export const WEDDING_PACKAGE_ITEMS: PackageLineItem[] = [
   },
   {
     index: "10",
-    title: "400 Return Gifts (Thamboolam)",
+    title: "Up to 700 Return Gifts (Thamboolam)",
     detail: "Thoughtfully packed auspicious return-gift bags ready for distribution to every departing guest.",
   },
 ];

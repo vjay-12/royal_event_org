@@ -60,7 +60,9 @@ function AnimatedStatNumber({
 
   return (
     <div className="font-serif text-4xl font-normal tracking-[-0.02em] text-[#9A7234] tabular-nums md:text-5xl">
-      <span className="tabular-nums">{displayValue}</span>
+      <span className="tabular-nums">
+        {displayValue.toLocaleString("en-IN")}
+      </span>
       <span>{suffix}</span>
     </div>
   );

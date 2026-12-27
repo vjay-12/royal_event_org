@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Our Craft", href: "#craft" },
   { label: "Celebrations", href: "#celebrations" },
   { label: "Lookbook", href: "#lookbook" },
-  { label: "Starts From ₹3L", href: "#package" },
+  { label: "From ₹2.99L", href: "#package" },
   { label: "Stories", href: "#stories" },
   { label: "Contact", href: "#contact" },
 ];

@@ -45,7 +45,7 @@ export default function Celebrations() {
                 transition={{ duration: 0.75, ease: EASE }}
                 className="font-serif text-3xl leading-[1.08] font-normal tracking-[-0.02em] text-ink-primary sm:text-4xl lg:text-[2.85rem]"
               >
-                Four Pillars of{" "}
+                Five Pillars of{" "}
                 <em className="italic text-kumkum">Occasion Craft</em>
               </motion.h2>
             </div>

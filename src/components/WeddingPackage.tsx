@@ -14,9 +14,9 @@ const PACKAGE_PILLARS = [
   },
   {
     num: "02",
-    title: "400-Guest Feast Hospitality",
+    title: "700-Guest Feast Hospitality",
     description:
-      "Traditional banana-leaf Muhurtham virundhu & disciplined dining flow.",
+      "Traditional banana-leaf Muhurtham virundhu & disciplined dining flow for up to 700 guests.",
   },
   {
     num: "03",
@@ -52,12 +52,13 @@ export default function WeddingPackage() {
             </span>
 
             <h2 className="mt-3 font-serif text-4xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-5xl lg:text-6xl">
-              Starts From <em className="italic text-[#CFA65B]">₹3L</em>
+              Starts From <em className="italic text-[#CFA65B]">₹2.99L</em>
             </h2>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed font-light text-[#EDE3D2]/85 sm:text-base">
-              Complete single-team Muhurtham &amp; Reception execution across
-              Vellore&mdash;transparent, itemized, and stress-free.
+              For up to 700 guests &amp; members&mdash;complete single-team
+              Muhurtham &amp; Reception execution across Vellore, itemized and
+              stress-free.
             </p>
 
             <div className="mt-7">

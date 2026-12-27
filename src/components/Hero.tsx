@@ -105,8 +105,9 @@ export default function Hero() {
             className="mt-4 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base lg:text-[17px]"
           >
             Across Vellore and Tamil Nadu, we unite architectural Muhurtham
-            mandaps, 400-guest feast hospitality, Mangala Vathiyam, and
-            milestone birthday craft under a single accountable team.
+            mandaps, up to 700-guest feast hospitality, corporate events,
+            Mangala Vathiyam, and milestone birthday craft under a single
+            accountable team&mdash;all-inclusive from ₹2.99L.
           </motion.p>
 
           {/* Side-by-Side CTAs */}
@@ -120,7 +121,7 @@ export default function Hero() {
               href="#package"
               className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#8F2D1E] px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
             >
-              <span>EXPLORE PACKAGE &middot; STARTS FROM ₹3L</span>
+              <span>EXPLORE PACKAGE &middot; ₹2.99L (700 GUESTS)</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 

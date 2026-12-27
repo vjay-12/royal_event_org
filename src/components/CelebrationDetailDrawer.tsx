@@ -209,7 +209,7 @@ export default function CelebrationDetailDrawer({
             <div className="flex flex-col items-start justify-between gap-5 rounded-[6px] border border-[#CFA65B]/35 bg-[#1D1714] p-6 text-[#F7F1E5] sm:flex-row sm:items-center">
               <div>
                 <div className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
-                  Turnkey Execution &middot; Starts From ₹3L
+                  Turnkey Execution &middot; Starts From ₹2.99L (Up to 700 Guests)
                 </div>
                 <p className="mt-1 font-serif text-xl font-normal text-[#F7F1E5] sm:text-2xl">
                   Check Vellore dates for{" "}

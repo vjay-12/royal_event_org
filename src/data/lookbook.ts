@@ -3,7 +3,8 @@ export type ArchiveCategory =
   | "muhurtham"
   | "reception"
   | "haldi"
-  | "birthday";
+  | "birthday"
+  | "corporate";
 
 export interface LookbookEntry {
   id: string;
@@ -27,6 +28,7 @@ export const ARCHIVE_TABS: { label: string; value: ArchiveCategory }[] = [
   { label: "RECEPTIONS & STAGES", value: "reception" },
   { label: "HALDI & TRADITIONAL", value: "haldi" },
   { label: "BIRTHDAYS & MILESTONES", value: "birthday" },
+  { label: "CORPORATE EVENTS", value: "corporate" },
 ];
 
 export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
@@ -216,6 +218,29 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
     tag: "Botanical Birthday",
     title: "Garden Wall & Azure Balloon Ring",
     note: "Crisp green hedge backdrop accented with sky-blue and metallic-gold balloons and neon signage.",
+  },
+
+  {
+    id: "ar-corporate-gala",
+    src: "/images/corporate/corporate-1.webp",
+    width: 1000,
+    height: 666,
+    category: "corporate",
+    categoryLabel: "Corporate Events",
+    tag: "Corporate Gala",
+    title: "Executive Conference & LED Stage Hall",
+    note: "Structured round-table banquet seating facing a crisp geometric LED stage backdrop and pro acoustics.",
+  },
+  {
+    id: "ar-corporate-summit",
+    src: "/images/corporate/corporate-2.webp",
+    width: 1000,
+    height: 669,
+    category: "corporate",
+    categoryLabel: "Corporate Events",
+    tag: "Chandelier Convention",
+    title: "VIP Keynote & Chandelier Ballroom",
+    note: "Formal corporate convention seating with head dais, AV projection screens, and uniformed banquet service.",
   },
 
   // Architectural Placeholder Slots for Upcoming Vellore Installations (append real photos here)

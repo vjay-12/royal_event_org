@@ -18,11 +18,11 @@ export interface ProofStat {
 
 export const CONTACT_DETAILS: ContactDetails = {
   address: "Vellore, Tamil Nadu, India",
-  phone: "+91 93617 24521",
-  phoneHref: "tel:+919361724521",
-  whatsapp: "+91 93617 24521",
-  whatsappNumber: "919361724521",
-  whatsappHref: "https://wa.me/919361724521",
+  phone: "+91 96777 78841",
+  phoneHref: "tel:+919677778841",
+  whatsapp: "+91 96777 78841",
+  whatsappNumber: "919677778841",
+  whatsappHref: "https://wa.me/919677778841",
   email: "royaleventorganizer@gmail.com",
   instagramUrl: "https://www.instagram.com/reo20_1/",
   googleBusinessUrl: "https://share.google/ZOTP1a3adtCnBD96M",
@@ -30,18 +30,18 @@ export const CONTACT_DETAILS: ContactDetails = {
 
 export const PROOF_STATS: ProofStat[] = [
   {
-    value: 10,
+    value: 1000,
     suffix: "+",
-    label: "YEARS CRAFTING CELEBRATIONS IN VELLORE",
+    label: "Events",
   },
   {
-    value: 250,
+    value: 500,
     suffix: "+",
-    label: "WEDDINGS & FAMILY MILESTONES DELIVERED",
+    label: "Weddings and Muhurthams",
   },
   {
-    value: 400,
-    suffix: "+",
-    label: "GUEST MUHURTHAM FEASTS MANAGED",
+    value: 1,
+    suffix: " Lakh+",
+    label: "Happy Guests",
   },
 ];

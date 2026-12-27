@@ -9,14 +9,15 @@ const CELEBRATION_TYPES = [
   "Reception",
   "Haldi / Sangeet",
   "Birthday / Family",
+  "Corporate Events",
 ] as const;
 
 type CelebrationType = (typeof CELEBRATION_TYPES)[number];
 
 const GUEST_SCALES = [
-  "150–200 Guests",
-  "300–400 Guests",
-  "400+ Guests",
+  "150–300 Guests",
+  "300–500 Guests",
+  "Up to 700 Guests",
 ] as const;
 
 type GuestScale = (typeof GUEST_SCALES)[number];
@@ -45,6 +46,12 @@ const CELEBRATION_INCLUSIONS: Record<CelebrationType, string[]> = {
     "Floral & Balloon Columns",
     "Family Dining Flow",
     "Photo & Video",
+  ],
+  "Corporate Events": [
+    "LED Stage & Podium",
+    "Executive Banquet Dining",
+    "AV & Acoustic Rigging",
+    "Delegate Hospitality",
   ],
 };
 
@@ -79,12 +86,15 @@ export default function Contact() {
   const [celebrationType, setCelebrationType] = useState<CelebrationType>(
     "Muhurtham & Wedding"
   );
-  const [guestScale, setGuestScale] = useState<GuestScale>("300–400 Guests");
+  const [guestScale, setGuestScale] = useState<GuestScale>("Up to 700 Guests");
   const [venue, setVenue] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
 
-  const scaleLabel = guestScale.replace(/ Guests$/, " Guest");
+  const scaleLabel =
+    guestScale === "Up to 700 Guests"
+      ? "700-Guest"
+      : guestScale.replace(/ Guests$/, " Guest");
   const formattedDate = useMemo(() => formatBriefDate(eventDate), [eventDate]);
   const inclusions = CELEBRATION_INCLUSIONS[celebrationType];
 
