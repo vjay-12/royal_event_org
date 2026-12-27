@@ -7,7 +7,7 @@ import { CONTACT_DETAILS } from "@/data/showcaseData";
 import { useModalBackClose } from "@/hooks/useModalBackClose";
 
 const QUICK_STARTERS = [
-  "Hi REO, we're planning a Wedding in Vellore and want details on the ₹2.99L package (up to 700 guests).",
+  "Hi REO, we're planning a Wedding and want details on the ₹2.99L package (up to 700 guests).",
   "Hi REO, looking for Mandap Decor & Traditional Feast availability.",
   "Hi REO, we'd like to enquire about a Birthday, Family, or Corporate Event.",
 ];

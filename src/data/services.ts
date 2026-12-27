@@ -106,7 +106,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Muhurtham & Temple Mandap celebration in Vellore and would like chapter details & availability.",
+      "Hi REO, we're planning a Muhurtham & Temple Mandap celebration and would like chapter details & availability.",
   },
   {
     num: "02",
@@ -188,7 +188,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Grand Reception in Vellore and would like details on Stage Craft & Dining execution.",
+      "Hi REO, we're planning a Grand Reception and would like details on Stage Craft & Dining execution.",
   },
   {
     num: "03",
@@ -269,7 +269,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Haldi, Mehendi & Sangeet celebration in Vellore and want full chapter details.",
+      "Hi REO, we're planning a Haldi, Mehendi & Sangeet celebration and want full chapter details.",
   },
   {
     num: "04",
@@ -351,7 +351,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Milestone Birthday / 1st Year Party in Vellore and want full chapter details.",
+      "Hi REO, we're planning a Milestone Birthday / 1st Year Party and want full chapter details.",
   },
   {
     num: "05",
@@ -433,6 +433,6 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Corporate Event / Gala in Vellore and would like full production details.",
+      "Hi REO, we're planning a Corporate Event / Gala and would like full production details.",
   },
 ];

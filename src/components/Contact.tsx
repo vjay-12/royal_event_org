@@ -99,9 +99,9 @@ export default function Contact() {
   const inclusions = CELEBRATION_INCLUSIONS[celebrationType];
 
   const summaryHeadline = useMemo(() => {
-    const locationPart = venue.trim() ? `at ${venue.trim()}` : "in Vellore";
+    const locationPart = venue.trim() ? ` at ${venue.trim()}` : "";
     const datePart = formattedDate ? ` · ${formattedDate}` : "";
-    return `Signature ${scaleLabel} ${celebrationType} ${locationPart}${datePart}`;
+    return `Signature ${scaleLabel} ${celebrationType}${locationPart}${datePart}`;
   }, [scaleLabel, celebrationType, venue, formattedDate]);
 
   const whatsappUrl = useMemo(() => {
@@ -113,7 +113,7 @@ export default function Contact() {
       `*Phone / WhatsApp:* ${phone.trim() || "To be shared"}`,
       `*Celebration Type:* ${celebrationType}`,
       `*Guest Scale:* ${guestScale}`,
-      `*Mandapam / Venue:* ${venue.trim() || "Vellore (TBD)"}`,
+      `*Mandapam / Venue:* ${venue.trim() || "To be decided"}`,
       `*Event Date:* ${formattedDate || "Date TBD"}`,
       "",
       `Includes: ${inclusions.join(" · ")}`,
