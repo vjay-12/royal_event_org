@@ -117,7 +117,7 @@ export default function LookbookSection() {
               role="button"
               tabIndex={0}
               aria-label={`Inspect ${item.title}`}
-              className="group cursor-pointer border-b border-brass-light/30 pb-4 focus:outline-none"
+              className="group cursor-pointer rounded-[6px] border-b border-brass-light/30 pb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumkum/60"
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-brass-light/35 bg-sand">
                 <Image
@@ -125,6 +125,7 @@ export default function LookbookSection() {
                   alt={item.title}
                   width={item.width!}
                   height={item.height!}
+                  loading="lazy"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
                     item.trimLetterbox ? "scale-[1.06] group-hover:scale-[1.09]" : ""

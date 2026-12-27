@@ -32,6 +32,7 @@ export interface PackageLineItem {
 
 export interface FamilyStory {
   quote: string;
+  highlightNote?: string;
   family: string;
   occasion: string;
   location: string;
@@ -329,6 +330,7 @@ export const FAMILY_STORIES: FamilyStory[] = [
     location: "VELLORE",
     occasion: "GOOGLE REVIEW",
     quote: "Price is affordable. Good quality items. Customer service is good.",
+    highlightNote: "Verified 5-star Google review — value, quality & service.",
     rating: 5,
     reviewUrl: "https://maps.app.goo.gl/iHRw1gYGsULhtwwa6",
   },
@@ -373,6 +375,7 @@ export const FAMILY_STORIES: FamilyStory[] = [
     location: "KANCHIPURAM",
     occasion: "GOOGLE REVIEW",
     quote: "Excellent event planner, good communication, affordable price",
+    highlightNote: "Verified 5-star Google review — clear planning & pricing.",
     rating: 5,
     reviewUrl: "https://maps.app.goo.gl/1LhFtGz7Tuse6Wz68",
   },

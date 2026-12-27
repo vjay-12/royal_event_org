@@ -88,7 +88,7 @@ function ActiveReelCard({
       role="button"
       tabIndex={0}
       aria-label={reel.ariaLabel}
-      className="group relative aspect-[9/16] cursor-pointer overflow-hidden rounded-[6px] border border-[#9A7234]/45 bg-[#EDE3D2] focus:outline-none"
+      className="group relative aspect-[9/16] cursor-pointer overflow-hidden rounded-[6px] border border-[#9A7234]/45 bg-[#EDE3D2] focus:outline-none focus-visible:ring-2 focus-visible:ring-kumkum"
     >
       <video
         ref={previewVideoRef}

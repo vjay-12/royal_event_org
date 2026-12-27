@@ -25,9 +25,36 @@ const notoTamil = Noto_Serif_Tamil({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://royaleventorg.vercel.app"),
   title: "Royal Event Organizer — South Indian Weddings & Corporate Celebrations",
   description:
     "Editorial event design, architectural wedding mandaps, all-inclusive wedding packages starting from ₹2.99L for up to 700 guests, corporate events, and milestone birthdays across Vellore & Tamil Nadu.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "Royal Event Organizer",
+    title:
+      "Royal Event Organizer — South Indian Weddings & Corporate Celebrations",
+    description:
+      "Architectural Muhurtham mandaps, grand reception stages, 700-guest feast hospitality (500 Reception + 200 Muhurtham), and corporate events across Vellore & Tamil Nadu starting from ₹2.99L.",
+    images: [
+      {
+        url: "/images/hero/entrance-corridor-01.webp",
+        width: 1079,
+        height: 1080,
+        alt: "Royal Event Organizer fairy-lit wedding corridor in Vellore",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Royal Event Organizer — South Indian Weddings & Corporate Celebrations",
+    description:
+      "Single-team wedding and corporate event execution across Vellore & Tamil Nadu starting from ₹2.99L.",
+    images: ["/images/hero/entrance-corridor-01.webp"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

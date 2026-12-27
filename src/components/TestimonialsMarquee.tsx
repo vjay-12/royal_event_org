@@ -183,7 +183,7 @@ export default function TestimonialsMarquee() {
                   e.preventDefault();
                 }
               }}
-              className="flex min-h-[268px] w-[300px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 sm:min-h-[276px] sm:w-[372px] sm:p-6"
+              className="flex min-h-[268px] w-[300px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumkum sm:min-h-[276px] sm:w-[372px] sm:p-6"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}
@@ -207,6 +207,11 @@ export default function TestimonialsMarquee() {
                 <blockquote className="mt-3.5 line-clamp-4 font-serif text-lg leading-[1.48] italic text-ink-primary sm:text-[1.18rem]">
                   “{story.quote}”
                 </blockquote>
+                {story.highlightNote && (
+                  <p className="mt-2 text-[11px] leading-snug font-normal tracking-[0.02em] text-ink-muted">
+                    {story.highlightNote}
+                  </p>
+                )}
               </div>
 
               <div className="mt-4 border-t border-brass-light/20 pt-3">

@@ -63,7 +63,7 @@ export default function Hero() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#1A120B] pt-24 pb-20 sm:pt-24 sm:pb-16 lg:py-24"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#1A120B] pt-[74px]"
     >
       {/* Full-Bleed 5-Image Background Slideshow */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -104,8 +104,8 @@ export default function Hero() {
       </div>
 
       {/* Stationary Left-Aligned Editorial Copy Block */}
-      <div className="relative z-10 mx-auto w-full max-w-[1260px] px-5 sm:px-8 lg:px-10">
-        <div className="max-w-xl xl:max-w-2xl">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-74px)] w-full max-w-[1260px] flex-1 items-center px-5 pt-8 pb-20 sm:px-8 md:py-12 md:pb-16 lg:px-10">
+        <div className="max-w-3xl lg:max-w-4xl">
           {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -117,7 +117,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Curtain-Mask Display Headline (Bodoni Moda Fluid Scale) */}
-          <h1 className="mt-2.5 font-serif text-[clamp(2.15rem,4.3vw,4.1rem)] leading-[1.03] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3">
+          <h1 className="mt-2.5 font-serif text-[clamp(2.1rem,4.5vw,4.5rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
@@ -192,11 +192,11 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom-Right Interactive Slideshow Indicators (01-05 + Thin Gold Progress Bars) */}
+      {/* Bottom-Right Interactive Slideshow Indicators (01-05 + Thin Gold Progress Bars, Clear of WhatsApp Button) */}
       <div
         role="tablist"
         aria-label="Hero celebration highlights"
-        className="absolute right-5 bottom-6 z-20 flex items-center gap-3 sm:right-8 sm:bottom-8 lg:right-10"
+        className="absolute right-22 bottom-6 z-20 flex items-center gap-2.5 sm:right-24 sm:bottom-8 sm:gap-3"
       >
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
@@ -208,7 +208,7 @@ export default function Hero() {
               aria-selected={isActive}
               aria-label={`View slide ${slide.num}: ${slide.label}`}
               onClick={() => setActiveIndex(idx)}
-              className="group flex cursor-pointer flex-col items-start gap-1.5 py-1 text-left focus:outline-none"
+              className="group flex cursor-pointer flex-col items-start gap-1.5 rounded-[3px] py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B]/80"
             >
               <span
                 className={`font-sans text-[10px] tracking-[0.18em] tabular-nums transition-colors duration-300 ${

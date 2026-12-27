@@ -124,7 +124,7 @@ export default function StudioLocationMap() {
                         onClick={() =>
                           setOpenIndex((prev) => (prev === idx ? null : idx))
                         }
-                        className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left focus:outline-none"
+                        className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[4px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F2D1E]/50"
                       >
                         <span
                           className={`font-serif text-[17px] leading-snug font-normal transition-colors sm:text-lg ${

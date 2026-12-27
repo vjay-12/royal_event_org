@@ -169,7 +169,7 @@ export default function WeddingPackage() {
                   role="button"
                   tabIndex={0}
                   aria-expanded={isExpanded}
-                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border p-5 transition-colors duration-300 focus:outline-none sm:p-5 ${
+                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border p-5 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B] sm:p-5 ${
                     isExpanded
                       ? "border-[#CFA65B]/75 bg-[#2B221D]"
                       : "border-[#CFA65B]/25 bg-[#261E1A] hover:border-[#CFA65B]/55"

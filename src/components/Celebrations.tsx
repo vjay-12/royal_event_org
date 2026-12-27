@@ -144,6 +144,7 @@ export default function Celebrations() {
                                 alt={chapter.imageAlt}
                                 width={chapter.imageWidth}
                                 height={chapter.imageHeight}
+                                loading="lazy"
                                 className={chapter.imageClass}
                               />
                             </div>
@@ -182,6 +183,7 @@ export default function Celebrations() {
                         alt={activeChapter.imageAlt}
                         width={activeChapter.imageWidth}
                         height={activeChapter.imageHeight}
+                        loading="lazy"
                         className={activeChapter.imageClass}
                       />
                     </motion.div>
