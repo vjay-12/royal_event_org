@@ -1,37 +1,96 @@
 "use client";
 
+import { ReactNode, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const PACKAGE_PILLARS = [
+interface PackagePillar {
+  num: string;
+  title: string;
+  shortSummary: ReactNode;
+  expandedDetails: ReactNode;
+}
+
+const PACKAGE_PILLARS: PackagePillar[] = [
   {
     num: "01",
-    title: "Mandap & Stage Craft",
-    description:
-      "Temple pillars, fresh jasmine & marigold garlands & reception floral stage.",
+    title: "Mandap, Entry & Traditions",
+    shortSummary: "Temple pillars, floral stage & traditional welcome setup.",
+    expandedDetails: (
+      <>
+        <strong className="font-medium text-[#F7F1E5]">Varaverpu</strong>{" "}
+        (couple entry), custom{" "}
+        <strong className="font-medium text-[#F7F1E5]">aarti plates</strong>,
+        fresh jasmine &amp; marigold garlands, reception floral stage, and
+        return{" "}
+        <strong className="font-medium text-[#F7F1E5]">
+          thambulam / return gifts
+        </strong>
+        .
+      </>
+    ),
   },
   {
     num: "02",
-    title: "700-Guest Feast Hospitality",
-    description:
-      "Traditional banana-leaf Muhurtham virundhu & disciplined dining flow for up to 700 guests.",
+    title: "Dining & Feast Hospitality",
+    shortSummary: (
+      <>
+        700-guest split (
+        <strong className="font-medium text-[#CFA65B]">
+          500 Reception + 200 Muhurtham
+        </strong>
+        ) dining &amp; live counters.
+      </>
+    ),
+    expandedDetails: (
+      <>
+        <strong className="font-medium text-[#F7F1E5]">Veg &amp; Non-Veg</strong>{" "}
+        &middot;{" "}
+        <strong className="font-medium text-[#F7F1E5]">South Indian</strong>,{" "}
+        <strong className="font-medium text-[#F7F1E5]">North Indian</strong>,{" "}
+        <strong className="font-medium text-[#F7F1E5]">Chinese</strong>,{" "}
+        <strong className="font-medium text-[#F7F1E5]">Live Buffet</strong> &amp;{" "}
+        <strong className="font-medium text-[#F7F1E5]">Evening Snacks</strong>{" "}
+        counters, plus traditional banana-leaf Muhurtham virundhu.
+      </>
+    ),
   },
   {
     num: "03",
-    title: "Photo, Video & Mangala Vathiyam",
-    description: "4K candid/traditional coverage + live Nadaswaram & Thavil.",
+    title: "Photo, Video & Entertainment",
+    shortSummary: "4K coverage, live Nadaswaram & reception sound.",
+    expandedDetails: (
+      <>
+        Candid &amp; traditional photo/video, live{" "}
+        <strong className="font-medium text-[#F7F1E5]">Mangala Vathiyam</strong>{" "}
+        (Nadaswaram &amp; Thavil),{" "}
+        <strong className="font-medium text-[#F7F1E5]">DJ &amp; sound</strong>,
+        and stage lighting cues.
+      </>
+    ),
   },
   {
     num: "04",
-    title: "Single-Point Coordination",
-    description:
-      "Dedicated floor manager, welcome garlands & return thamboolam bags.",
+    title: "Styling, Crew & Coordination",
+    shortSummary: "One accountable team handling everything on-site.",
+    expandedDetails: (
+      <>
+        <strong className="font-medium text-[#F7F1E5]">Bridal makeup</strong>,{" "}
+        <strong className="font-medium text-[#F7F1E5]">security bouncers</strong>
+        , dedicated floor manager, guest hospitality, and{" "}
+        <strong className="font-medium text-[#F7F1E5]">return gifts</strong>{" "}
+        distribution.
+      </>
+    ),
   },
 ];
 
 export default function WeddingPackage() {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [tappedIdx, setTappedIdx] = useState<number | null>(null);
+
   return (
     <section
       id="package"
@@ -56,8 +115,11 @@ export default function WeddingPackage() {
             </h2>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed font-light text-[#EDE3D2]/85 sm:text-base">
-              For up to 700 guests &amp; members&mdash;complete single-team
-              Muhurtham &amp; Reception execution across Vellore, itemized and
+              For up to 700 guests (
+              <strong className="font-medium text-[#CFA65B]">
+                500 Reception + 200 Muhurtham
+              </strong>
+              )&mdash;complete single-team execution across Vellore, itemized and
               stress-free.
             </p>
 
@@ -79,33 +141,91 @@ export default function WeddingPackage() {
             </div>
           </motion.div>
 
-          {/* Right Column: 2x2 Inclusion Grid */}
+          {/* Right Column: Stable 2x2 Inclusion Grid (Hover / Tap to Reveal) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-            {PACKAGE_PILLARS.map((card, idx) => (
-              <motion.article
-                key={card.num}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
-                className="rounded-[6px] border border-[#CFA65B]/25 bg-[#261E1A] p-5 transition-colors hover:border-[#CFA65B]/50 sm:p-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
-                    <span className="text-[#CFA65B]">{card.num} &middot; </span>
-                    {card.title}
-                  </h3>
-                  <CheckCircle2
-                    aria-hidden="true"
-                    className="mt-1 h-4 w-4 shrink-0 text-[#CFA65B]"
-                  />
-                </div>
+            {PACKAGE_PILLARS.map((card, idx) => {
+              const isExpanded = hoveredIdx === idx || tappedIdx === idx;
+              return (
+                <motion.article
+                  key={card.num}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => {
+                    setHoveredIdx((prev) => (prev === idx ? null : prev));
+                    setTappedIdx((prev) => (prev === idx ? null : prev));
+                  }}
+                  onClick={() =>
+                    setTappedIdx((prev) => (prev === idx ? null : idx))
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setTappedIdx((prev) => (prev === idx ? null : idx));
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
+                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border p-5 transition-colors duration-300 focus:outline-none sm:p-5 ${
+                    isExpanded
+                      ? "border-[#CFA65B]/75 bg-[#2B221D]"
+                      : "border-[#CFA65B]/25 bg-[#261E1A] hover:border-[#CFA65B]/55"
+                  }`}
+                >
+                  {/* Fixed Top Row: Number, Title, Check Icon */}
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
+                      <span className="text-[#CFA65B]">{card.num} &middot; </span>
+                      {card.title}
+                    </h3>
+                    <CheckCircle2
+                      aria-hidden="true"
+                      className={`mt-0.5 h-4 w-4 shrink-0 transition-colors duration-300 ${
+                        isExpanded ? "text-[#F7F1E5]" : "text-[#CFA65B]"
+                      }`}
+                    />
+                  </div>
 
-                <p className="mt-2 text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
-                  {card.description}
-                </p>
-              </motion.article>
-            ))}
+                  {/* Same-Track CSS Grid Overlay: Keeps Zero Grid Jump Between States */}
+                  <div className="mt-2.5 grid">
+                    {/* Rest Summary State */}
+                    <div
+                      aria-hidden={isExpanded}
+                      className={`col-start-1 row-start-1 flex flex-col justify-between gap-3 transition-all duration-300 ease-out ${
+                        isExpanded
+                          ? "pointer-events-none -translate-y-1.5 opacity-0"
+                          : "translate-y-0 opacity-100"
+                      }`}
+                    >
+                      <p className="text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
+                        {card.shortSummary}
+                      </p>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]/80">
+                        <span>Hover or tap for inclusions</span>
+                        <ChevronDown className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    {/* Expanded Details State */}
+                    <div
+                      aria-hidden={!isExpanded}
+                      className={`col-start-1 row-start-1 transition-all duration-300 ease-out ${
+                        isExpanded
+                          ? "translate-y-0 opacity-100"
+                          : "pointer-events-none translate-y-2 opacity-0"
+                      }`}
+                    >
+                      <p className="text-xs leading-relaxed font-light text-[#EDE3D2]/90">
+                        {card.expandedDetails}
+                      </p>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </div>
