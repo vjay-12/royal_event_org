@@ -222,11 +222,11 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Sculptural Backdrops • Crystal Canopies • Lighting",
     description:
       "Architectural lotus reliefs, pleated velvet and silk drapery, monogrammed crests, and fairy-lit entrance corridors designed to photograph effortlessly from every angle.",
-    image: "/images/receptions/reception-lotus-canopy-02.webp",
-    imageWidth: 1280,
-    imageHeight: 573,
-    imageAlt: "Sculptural ivory and rose-gold lotus petal reception stage beneath cascading floral chandeliers",
-    imageClass: "h-full w-full object-cover object-center",
+    image: "/images/receptions/reception-violet-wings-01.webp",
+    imageWidth: 1080,
+    imageHeight: 788,
+    imageAlt: "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
+    imageClass: "h-full w-full scale-[1.06] object-cover object-center",
     highlights: ["Custom Stage Architecture", "700-Guest Grand Dinner", "DJ & Concert Soundscape"],
   },
   {
