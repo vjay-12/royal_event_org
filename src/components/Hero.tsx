@@ -63,7 +63,7 @@ export default function Hero() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#1A120B] pt-20 pb-20 sm:pb-14 md:pt-24"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#1A120B] pt-24 pb-20 sm:pt-24 sm:pb-16 lg:py-24"
     >
       {/* Full-Bleed 5-Image Background Slideshow */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -116,8 +116,8 @@ export default function Hero() {
             &mdash; ROYAL EVENT ORGANIZER &middot; VELLORE, TAMIL NADU
           </motion.div>
 
-          {/* Curtain-Mask Display Headline (Bodoni Moda) */}
-          <h1 className="mt-2.5 font-serif text-4xl leading-[1.03] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3 sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
+          {/* Curtain-Mask Display Headline (Bodoni Moda Fluid Scale) */}
+          <h1 className="mt-2.5 font-serif text-[clamp(2.15rem,4.3vw,4.1rem)] leading-[1.03] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span

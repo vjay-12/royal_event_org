@@ -99,10 +99,10 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop Links (switches to drawer below 1280px to prevent crowding/wrapping) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-3.5 lg:flex xl:gap-5"
+          className="hidden items-center gap-4 xl:flex 2xl:gap-5"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -145,7 +145,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-[4px] border transition-colors duration-300 lg:hidden ${
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-[4px] border transition-colors duration-300 xl:hidden ${
               isLightNav
                 ? "border-[#9A7234]/40 text-[#211B18]"
                 : "border-[#CFA65B]/35 text-[#F7F1E5]"
@@ -164,7 +164,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`overflow-hidden border-t transition-colors duration-300 lg:hidden ${
+            className={`overflow-hidden border-t transition-colors duration-300 xl:hidden ${
               isLightNav
                 ? "border-[#9A7234]/20 bg-[#F7F1E5]"
                 : "border-[#CFA65B]/20 bg-[#1D1714]/95"

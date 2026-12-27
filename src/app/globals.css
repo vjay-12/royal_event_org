@@ -30,13 +30,14 @@
 html {
   background-color: var(--bg-silk);
   color: var(--ink-primary);
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-silk);
   color: var(--ink-primary);
   font-weight: 300;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 

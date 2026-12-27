@@ -86,7 +86,7 @@ export default function StudioLocationMap() {
                 </div>
               </div>
 
-              <div className="h-[400px] w-full overflow-hidden rounded-xl border border-[#1A120B]/15 bg-[#EDE3D2] shadow-sm lg:h-[440px]">
+              <div className="h-[320px] w-full overflow-hidden rounded-xl border border-[#1A120B]/15 bg-[#EDE3D2] shadow-sm sm:h-[380px] lg:h-[440px]">
                 <iframe
                   title="Royal Events organizer (REO) Vellore Studio Location"
                   src={CONTACT_DETAILS.googleMapsEmbedUrl}

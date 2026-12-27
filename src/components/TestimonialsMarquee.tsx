@@ -183,7 +183,7 @@ export default function TestimonialsMarquee() {
                   e.preventDefault();
                 }
               }}
-              className="flex h-[276px] w-[310px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 sm:h-[280px] sm:w-[372px] sm:p-6"
+              className="flex min-h-[268px] w-[300px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 sm:min-h-[276px] sm:w-[372px] sm:p-6"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}

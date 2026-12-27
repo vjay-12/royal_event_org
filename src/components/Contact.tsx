@@ -354,7 +354,7 @@ export default function Contact() {
             <div
               role="group"
               aria-label="Guest scale"
-              className="grid grid-cols-3 gap-2"
+              className="flex flex-wrap gap-2 sm:grid sm:grid-cols-3"
             >
               {GUEST_SCALES.map((scale) => {
                 const isActive = guestScale === scale;
@@ -364,7 +364,7 @@ export default function Contact() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setGuestScale(scale)}
-                    className={`cursor-pointer whitespace-nowrap rounded-[4px] border px-2 py-2 text-center text-[11px] transition-colors sm:px-3 ${
+                    className={`min-w-[118px] flex-1 cursor-pointer whitespace-nowrap rounded-[4px] border px-3 py-2 text-center text-[11px] transition-colors ${
                       isActive
                         ? "border-[#8F2D1E] bg-[#9A7234]/15 font-semibold text-[#8F2D1E]"
                         : "border-[#9A7234]/20 bg-[#F7F1E5] font-medium text-[#211B18] hover:border-[#9A7234]/50"

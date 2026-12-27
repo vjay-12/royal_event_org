@@ -147,7 +147,7 @@ export default function VideoStories() {
       </div>
 
       {/* 3-Card Vertical 9:16 Reels Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
         {/* Reels 01, 02 & 03 (Active Local Videos) */}
         {ACTIVE_REELS.map((reel) => (
           <ActiveReelCard key={reel.id} reel={reel} onOpen={setSelectedReel} />
