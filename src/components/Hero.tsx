@@ -20,7 +20,7 @@ export default function Hero() {
       {/* Leveled & Right-Framed Entrance.webp Backdrop */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-0 w-full overflow-hidden lg:left-[34%] lg:w-[66%]">
         <Image
-          src="/images/Entrance.webp"
+          src="/images/hero/entrance-corridor-01.webp"
           alt="Draped peach silk wedding entrance walkway illuminated with fairy lights, brass chandeliers, ornate urns, and red carpet"
           fill
           priority

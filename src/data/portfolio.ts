@@ -41,17 +41,17 @@ export interface FamilyStory {
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: "wed-muhurtham",
-    src: "/images/muhurtham.jpg",
-    width: 1080,
-    height: 810,
+    src: "/images/muhurtham/temple-bg-01.webp",
+    width: 1600,
+    height: 720,
     category: "wedding",
-    tag: "Traditional Muhurtham",
-    title: "Temple-Arch Garland Mandapam",
-    note: "Auspicious South Indian Muhurtham stage with marigold, jasmine, and crimson floral temple arches beneath a hanging blossom canopy.",
+    tag: "Temple Muhurtham",
+    title: "Golden Pillar & Marigold Temple Mandapam",
+    note: "Sculpted gold temple pillars framed by marigold, jasmine, and crimson floral arches for sacred Muhurtham rituals.",
   },
   {
     id: "wed-entrance",
-    src: "/images/royal/wed/Entrance.webp",
+    src: "/images/hero/entrance-corridor-01.webp",
     width: 1079,
     height: 1080,
     category: "wedding",
@@ -61,7 +61,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-6",
-    src: "/images/royal/wed/wed6.jpg",
+    src: "/images/receptions/reception-lotus-canopy-02.webp",
     width: 1280,
     height: 573,
     category: "wedding",
@@ -71,7 +71,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-3",
-    src: "/images/bd/bd3.jpg",
+    src: "/images/milestones/milestone-butterfly-birthday-02.webp",
     width: 1360,
     height: 621,
     category: "birthday",
@@ -81,7 +81,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-767560413",
-    src: "/images/royal/wed/767560413_17903274492498426_2586168786115629126_n.webp",
+    src: "/images/lookbook/lookbook-floral-ring-arch-02.webp",
     width: 1080,
     height: 724,
     category: "wedding",
@@ -91,7 +91,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-625572065",
-    src: "/images/royal/wed/625572065_17875339446498426_6905909445561280079_n.webp",
+    src: "/images/lookbook/lookbook-ivory-monogram-01.webp",
     width: 1080,
     height: 688,
     category: "wedding",
@@ -101,7 +101,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-1",
-    src: "/images/royal/bd/bd1.webp",
+    src: "/images/milestones/milestone-sky-balloon-ring-03.webp",
     width: 838,
     height: 1080,
     category: "birthday",
@@ -111,7 +111,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-1",
-    src: "/images/wed/wed1.webp",
+    src: "/images/receptions/reception-violet-wings-01.webp",
     width: 1080,
     height: 788,
     category: "wedding",
@@ -121,7 +121,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-625509619",
-    src: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    src: "/images/milestones/milestone-chenda-melam-01.webp",
     width: 1080,
     height: 1080,
     category: "wedding",
@@ -131,7 +131,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-509278127",
-    src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
+    src: "/images/milestones/milestone-rose-safari-birthday-04.webp",
     width: 1080,
     height: 907,
     category: "birthday",
@@ -141,7 +141,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-769294764",
-    src: "/images/royal/wed/769294764_17903272713498426_3462190160121176296_n.webp",
+    src: "/images/lookbook/lookbook-teal-peacock-04.webp",
     width: 1080,
     height: 566,
     category: "wedding",
@@ -151,7 +151,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-768247420",
-    src: "/images/royal/wed/768247420_17903272323498426_9111678285524270600_n.webp",
+    src: "/images/lookbook/lookbook-emerald-botanical-03.webp",
     width: 1080,
     height: 629,
     category: "wedding",
@@ -161,7 +161,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-2",
-    src: "/images/royal/bd/bd2.webp",
+    src: "/images/lookbook/lookbook-neon-balloon-05.webp",
     width: 1080,
     height: 1080,
     category: "birthday",
@@ -171,7 +171,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-768567725",
-    src: "/images/royal/wed/768567725_17903273310498426_6689961633286674887_n.webp",
+    src: "/images/receptions/reception-champagne-drapes-03.webp",
     width: 1080,
     height: 600,
     category: "wedding",
@@ -181,7 +181,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-5",
-    src: "/images/royal/wed/wed5.jpg",
+    src: "/images/receptions/reception-lilac-waves-04.webp",
     width: 1020,
     height: 566,
     category: "wedding",
@@ -191,7 +191,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "bd-509642858",
-    src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
+    src: "/images/milestones/milestone-botanical-neon-05.webp",
     width: 1080,
     height: 994,
     category: "birthday",
@@ -208,7 +208,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Dawn Rituals • Vaazhai Maram • Sacred Floristry",
     description:
       "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, and live Mangala Vathiyam.",
-    image: "/images/muhurtham/templebg.webp",
+    image: "/images/muhurtham/temple-bg-01.webp",
     imageWidth: 1600,
     imageHeight: 720,
     imageAlt: "Golden-pillared temple Muhurtham mandapam adorned with marigold, jasmine, and crimson floral arches",
@@ -221,12 +221,12 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Sculptural Backdrops • Crystal Canopies • Lighting",
     description:
       "Architectural lotus reliefs, pleated velvet and silk drapery, monogrammed crests, and fairy-lit entrance corridors designed to photograph effortlessly from every angle.",
-    image: "/images/wed/wed1.webp",
+    image: "/images/receptions/reception-violet-wings-01.webp",
     imageWidth: 1080,
     imageHeight: 788,
     imageAlt: "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
     imageClass: "h-full w-full scale-[1.06] object-cover object-center",
-    highlights: ["Custom Stage Architecture", "400-Guest Grand Dinner", "DJ & Concert Soundscape"],
+    highlights: ["Custom Stage Architecture", "700-Guest Grand Dinner", "DJ & Concert Soundscape"],
   },
   {
     num: "03",
@@ -234,7 +234,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Percussion Welcomes • Live Stalls • Folk Energy",
     description:
       "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral rings, interactive beverage and chaat stalls, and seamless stage transitions.",
-    image: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    image: "/images/milestones/milestone-chenda-melam-01.webp",
     imageWidth: 1080,
     imageHeight: 1080,
     imageAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
@@ -247,7 +247,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Organic Balloon Rings • Neon Signage • Custom Cutouts",
     description:
       "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, and outdoor lawn balloon rings crafted with the same design discipline.",
-    image: "/images/bd/bd3.jpg",
+    image: "/images/milestones/milestone-butterfly-birthday-02.webp",
     imageWidth: 1360,
     imageHeight: 621,
     imageAlt: "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
@@ -260,7 +260,7 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "LED Stages • Conferences • Executive Hospitality",
     description:
       "Polished corporate summits, annual awards nights, dealer meets, and institution conventions featuring geometric LED stages, pro acoustics, and structured round-table dining.",
-    image: "/images/corporate/corporate-1.webp",
+    image: "/images/corporate/corporate-gala-stage-01.webp",
     imageWidth: 1000,
     imageHeight: 666,
     imageAlt: "Corporate conference and gala hall with geometric LED stage screen and round-table banquet seating",

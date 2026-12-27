@@ -35,19 +35,19 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   // 6 Essential Highlights (2 Muhurtham & Mandaps, 2 Receptions & Stages, 2 Birthdays & Haldi)
   {
     id: "hl-muhurtham-1",
-    src: "/images/muhurtham.jpg",
-    width: 1080,
-    height: 810,
+    src: "/images/muhurtham/temple-bg-01.webp",
+    width: 1600,
+    height: 720,
     category: "muhurtham",
     categoryLabel: "Muhurtham & Mandaps",
-    tag: "Traditional Muhurtham",
-    title: "Temple-Arch Garland Mandapam",
-    note: "Fresh marigold, jasmine, and crimson temple floral arches beneath a hanging blossom canopy.",
+    tag: "Temple Mandapam",
+    title: "Golden Pillar & Marigold Temple Mandapam",
+    note: "Sculpted gold temple pillars paired with Perumal & Thayar idols and cascading fresh marigold & jasmine arches.",
     highlight: true,
   },
   {
     id: "hl-muhurtham-2",
-    src: "/images/royal/wed/625572065_17875339446498426_6905909445561280079_n.webp",
+    src: "/images/lookbook/lookbook-ivory-monogram-01.webp",
     width: 1080,
     height: 688,
     category: "muhurtham",
@@ -59,7 +59,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "hl-reception-1",
-    src: "/images/wed/wed1.webp",
+    src: "/images/receptions/reception-violet-wings-01.webp",
     width: 1080,
     height: 788,
     category: "reception",
@@ -72,7 +72,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "hl-reception-2",
-    src: "/images/royal/wed/wed6.jpg",
+    src: "/images/receptions/reception-lotus-canopy-02.webp",
     width: 1280,
     height: 573,
     category: "reception",
@@ -84,7 +84,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "hl-haldi-1",
-    src: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    src: "/images/milestones/milestone-chenda-melam-01.webp",
     width: 1080,
     height: 1080,
     category: "haldi",
@@ -97,7 +97,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "hl-birthday-1",
-    src: "/images/bd/bd3.jpg",
+    src: "/images/milestones/milestone-butterfly-birthday-02.webp",
     width: 1360,
     height: 621,
     category: "birthday",
@@ -110,19 +110,19 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
 
   // Additional Curated Archive Installations
   {
-    id: "ar-muhurtham-templebg",
-    src: "/images/muhurtham/templebg.webp",
-    width: 1600,
-    height: 720,
+    id: "ar-muhurtham-garland",
+    src: "/images/muhurtham/muhurtham-garland-03.webp",
+    width: 1080,
+    height: 810,
     category: "muhurtham",
     categoryLabel: "Muhurtham & Mandaps",
-    tag: "Temple Mandapam",
-    title: "Golden Pillar & Marigold Temple Mandapam",
-    note: "Sculpted gold temple pillars paired with Perumal & Thayar idols and cascading fresh marigold & jasmine arches.",
+    tag: "Traditional Muhurtham",
+    title: "Temple-Arch Garland Mandapam",
+    note: "Fresh marigold, jasmine, and crimson temple floral arches beneath a hanging blossom canopy.",
   },
   {
     id: "ar-muhurtham-manavarai",
-    src: "/images/muhurtham/muhurtham-manavarai.webp",
+    src: "/images/muhurtham/muhurtham-manavarai-02.webp",
     width: 1440,
     height: 1080,
     category: "muhurtham",
@@ -133,7 +133,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-muhurtham-entrance",
-    src: "/images/royal/wed/Entrance.webp",
+    src: "/images/hero/entrance-corridor-01.webp",
     width: 1079,
     height: 1080,
     category: "muhurtham",
@@ -144,7 +144,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-muhurtham-ring",
-    src: "/images/royal/wed/767560413_17903274492498426_2586168786115629126_n.webp",
+    src: "/images/lookbook/lookbook-floral-ring-arch-02.webp",
     width: 1080,
     height: 724,
     category: "muhurtham",
@@ -155,7 +155,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-reception-teal",
-    src: "/images/royal/wed/769294764_17903272713498426_3462190160121176296_n.webp",
+    src: "/images/lookbook/lookbook-teal-peacock-04.webp",
     width: 1080,
     height: 566,
     category: "reception",
@@ -166,7 +166,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-reception-champagne",
-    src: "/images/royal/wed/768567725_17903273310498426_6689961633286674887_n.webp",
+    src: "/images/receptions/reception-champagne-drapes-03.webp",
     width: 1080,
     height: 600,
     category: "reception",
@@ -177,7 +177,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-reception-lilac",
-    src: "/images/wed/wed5.jpg",
+    src: "/images/receptions/reception-lilac-waves-04.webp",
     width: 1020,
     height: 566,
     category: "reception",
@@ -188,7 +188,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-haldi-botanical",
-    src: "/images/royal/wed/768247420_17903272323498426_9111678285524270600_n.webp",
+    src: "/images/lookbook/lookbook-emerald-botanical-03.webp",
     width: 1080,
     height: 629,
     category: "haldi",
@@ -199,7 +199,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-birthday-sky",
-    src: "/images/royal/bd/bd1.webp",
+    src: "/images/milestones/milestone-sky-balloon-ring-03.webp",
     width: 838,
     height: 1080,
     category: "birthday",
@@ -210,7 +210,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-birthday-safari",
-    src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
+    src: "/images/milestones/milestone-rose-safari-birthday-04.webp",
     width: 1080,
     height: 907,
     category: "birthday",
@@ -221,7 +221,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-birthday-neon",
-    src: "/images/royal/bd/bd2.webp",
+    src: "/images/lookbook/lookbook-neon-balloon-05.webp",
     width: 1080,
     height: 1080,
     category: "birthday",
@@ -232,7 +232,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-birthday-azure",
-    src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
+    src: "/images/milestones/milestone-botanical-neon-05.webp",
     width: 1080,
     height: 994,
     category: "birthday",
@@ -244,7 +244,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
 
   {
     id: "ar-corporate-gala",
-    src: "/images/corporate/corporate-1.webp",
+    src: "/images/corporate/corporate-gala-stage-01.webp",
     width: 1000,
     height: 666,
     category: "corporate",
@@ -255,7 +255,7 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
   },
   {
     id: "ar-corporate-summit",
-    src: "/images/corporate/corporate-2.webp",
+    src: "/images/corporate/corporate-banquet-hall-02.webp",
     width: 1000,
     height: 669,
     category: "corporate",

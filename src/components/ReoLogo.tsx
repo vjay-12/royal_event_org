@@ -10,7 +10,9 @@ export default function ReoLogo({
   className = "h-8 w-auto",
 }: ReoLogoProps) {
   const src =
-    variant === "dark" ? "/images/logo-REO-light.png" : "/images/logo-REO.png";
+    variant === "dark"
+      ? "/images/brand/logo-reo-brass.png"
+      : "/images/brand/logo-reo-dark.png";
 
   return (
     <Image

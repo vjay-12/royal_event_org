@@ -78,7 +78,7 @@ export default function VideoStories() {
           <video
             ref={previewVideoRef}
             src="/videos/reel-01.mp4"
-            poster="/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp"
+            poster="/images/milestones/milestone-chenda-melam-01.webp"
             muted
             loop
             playsInline

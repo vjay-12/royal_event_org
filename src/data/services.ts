@@ -44,27 +44,27 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, live Mangala Vathiyam, and 200-guest dawn tiffin hospitality.",
     culturalNote:
       "Every Muhurtham mandapam is proportioned to the priest's homam sightlines, the couple's seating elevation, and traditional Vaazhai Maram entrance auspiciousness—never blocking elders' blessings or sacred Mangalya Dharanam moments.",
-    previewImage: "/images/muhurtham/templebg.webp",
+    previewImage: "/images/muhurtham/temple-bg-01.webp",
     previewAlt:
       "Golden-pillared temple Muhurtham mandapam adorned with marigold, jasmine, and crimson floral arches",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/muhurtham/templebg.webp",
+        src: "/images/muhurtham/temple-bg-01.webp",
         alt: "Golden-pillared temple Muhurtham mandapam adorned with vibrant floral arches",
         caption: "Temple Pillar Mandapam",
         width: 1600,
         height: 720,
       },
       {
-        src: "/images/muhurtham/muhurtham-manavarai.webp",
+        src: "/images/muhurtham/muhurtham-manavarai-02.webp",
         alt: "Tamil Muhurtham Manavarai four-pillar mandap with twin banana trees, jasmine, and pooja trays",
         caption: "Vaazhai Maram Manavarai",
         width: 1440,
         height: 1080,
       },
       {
-        src: "/images/muhurtham.jpg",
+        src: "/images/muhurtham/muhurtham-garland-03.webp",
         alt: "Temple-arch floral Muhurtham mandapam crafted with fresh marigold and jasmine canopy",
         caption: "Garland Arch Stage",
         width: 1080,
@@ -118,20 +118,20 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Architectural lotus reliefs, pleated velvet and silk drapery, glowing entrance corridors, DJ & hall lighting, five live refreshment stalls, and up to 700-guest grand reception dinner execution.",
     culturalNote:
       "A reception stage is where every family portrait lives for generations. We tune stage width, velvet sofa elevation, chandelier glow, and dining hall flow so both the welcome walk and the 700-guest feast feel effortless.",
-    previewImage: "/images/wed/wed1.webp",
+    previewImage: "/images/receptions/reception-violet-wings-01.webp",
     previewAlt:
       "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
     imageClass: "h-full w-full scale-[1.06] object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/Entrance.webp",
+        src: "/images/hero/entrance-corridor-01.webp",
         alt: "Fairy-lit peach silk reception corridor with brass chandeliers and classical floral urns",
         caption: "Entrance & Walkway",
         width: 1079,
         height: 1080,
       },
       {
-        src: "/images/wed/wed1.webp",
+        src: "/images/receptions/reception-violet-wings-01.webp",
         alt: "Royal violet draped reception stage with LED lotus wings and floral borders",
         caption: "Reception Stage",
         width: 1080,
@@ -139,14 +139,14 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         imageClass: "h-full w-full scale-[1.06] object-cover object-center",
       },
       {
-        src: "/images/royal/wed/wed6.jpg",
+        src: "/images/receptions/reception-lotus-canopy-02.webp",
         alt: "Sculptural ivory lotus relief reception backdrop with crystal garlands",
         caption: "Lotus Canopy Craft",
         width: 1280,
         height: 573,
       },
       {
-        src: "/images/royal/wed/768567725_17903273310498426_6689961633286674887_n.webp",
+        src: "/images/receptions/reception-champagne-drapes-03.webp",
         alt: "Warm champagne fairy-light curtain stage with carved antique seating",
         caption: "Champagne Lighting",
         width: 1080,
@@ -200,13 +200,12 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral ring arches, botanical green walls, interactive beverage & chaat stalls, and rhythmic sound setups.",
     culturalNote:
       "Haldi, Nalangu, and Sangeet evenings set the emotional warmth for both families meeting for the first time. We pair vibrant South Indian folk energy with stain-conscious surface prep and effortless snack hospitality.",
-    previewImage:
-      "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+    previewImage: "/images/milestones/milestone-chenda-melam-01.webp",
     previewAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
     imageClass: "h-full w-full object-cover object-[50%_28%]",
     galleryPhotos: [
       {
-        src: "/images/royal/wed/625509619_17875339416498426_7536678926800242364_n.webp",
+        src: "/images/milestones/milestone-chenda-melam-01.webp",
         alt: "Live Chenda Melam drummers welcoming couple onto floral celebration stage",
         caption: "Chenda Melam Entry",
         width: 1080,
@@ -214,21 +213,21 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         imageClass: "h-full w-full object-cover object-[50%_28%]",
       },
       {
-        src: "/images/royal/wed/768247420_17903272323498426_9111678285524270600_n.webp",
+        src: "/images/lookbook/lookbook-emerald-botanical-03.webp",
         alt: "Emerald botanical hedge wall topped with fresh roses and globe lamps",
         caption: "Botanical Stage",
         width: 1080,
         height: 629,
       },
       {
-        src: "/images/wed/wed5.jpg",
+        src: "/images/receptions/reception-lilac-waves-04.webp",
         alt: "Pastel lilac draped stage with architectural floral screens",
         caption: "Pastel Sangeet Framing",
         width: 1020,
         height: 566,
       },
       {
-        src: "/images/Entrance.webp",
+        src: "/images/hero/entrance-corridor-01.webp",
         alt: "Warm illuminated drapery walkway welcoming families into evening festivities",
         caption: "Evening Walkway",
         width: 1079,
@@ -282,20 +281,20 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, organic double-stuffed balloon rings, dessert pedestals, and joyful family hospitality.",
     culturalNote:
       "Whether celebrating a baby's first birthday in Vellore or an elder's 60th Shashtiabdapoorthi milestone, we build bespoke photo-ready stages hours ahead of arrival so parents enjoy every moment with their child.",
-    previewImage: "/images/bd/bd3.jpg",
+    previewImage: "/images/milestones/milestone-butterfly-birthday-02.webp",
     previewAlt:
       "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/bd/bd3.jpg",
+        src: "/images/milestones/milestone-butterfly-birthday-02.webp",
         alt: "Krithvika butterfly garden first birthday backdrop with marquee name letters",
         caption: "Custom Theme Stage",
         width: 1360,
         height: 621,
       },
       {
-        src: "/images/royal/bd/bd1.webp",
+        src: "/images/milestones/milestone-sky-balloon-ring-03.webp",
         alt: "Outdoor lawn installation with powder-blue, white, and gold balloon ring",
         caption: "Lawn Balloon Ring",
         width: 838,
@@ -303,14 +302,14 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         imageClass: "h-full w-full object-cover object-[50%_30%]",
       },
       {
-        src: "/images/royal/bd/509278127_17848074327498426_7122904083605352180_n.webp",
+        src: "/images/milestones/milestone-rose-safari-birthday-04.webp",
         alt: "Crimson rose backdrop paired with metallic balloon arch and cake pedestals",
         caption: "Cake & Plinth Styling",
         width: 1080,
         height: 907,
       },
       {
-        src: "/images/royal/bd/509642858_17848074273498426_5605753903983820926_n.webp",
+        src: "/images/milestones/milestone-botanical-neon-05.webp",
         alt: "Botanical green wall stage framed with sky-blue and gold balloons and neon script",
         caption: "Neon & Botanical Wall",
         width: 1080,
@@ -364,34 +363,34 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Turnkey production for corporate conferences, medical & institutional summits, product launches, dealer meets, and annual gala dinners across Vellore and Tamil Nadu.",
     culturalNote:
       "Corporate and institutional events run on exact audio clarity, brand-accurate backdrop printing, and swift executive banquet pacing—managed by one accountable production lead from rig-in to teardown.",
-    previewImage: "/images/corporate/corporate-1.webp",
+    previewImage: "/images/corporate/corporate-gala-stage-01.webp",
     previewAlt:
       "Corporate conference and gala banquet hall with LED stage screen and structured round-table seating",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/corporate/corporate-1.webp",
+        src: "/images/corporate/corporate-gala-stage-01.webp",
         alt: "Corporate conference hall with geometric LED stage and banquet tables",
         caption: "LED Stage & Hall",
         width: 1000,
         height: 666,
       },
       {
-        src: "/images/corporate/corporate-2.webp",
+        src: "/images/corporate/corporate-banquet-hall-02.webp",
         alt: "Chandelier convention hall arranged for executive keynote and dining",
         caption: "Executive Banquet",
         width: 1000,
         height: 669,
       },
       {
-        src: "/images/Entrance.webp",
+        src: "/images/hero/entrance-corridor-01.webp",
         alt: "Illuminated arrival walkway welcoming corporate guests and delegates",
         caption: "VIP Arrival Corridor",
         width: 1079,
         height: 1080,
       },
       {
-        src: "/images/wed/wed1.webp",
+        src: "/images/receptions/reception-violet-wings-01.webp",
         alt: "Grand evening stage lighting and audio setup for gala awards",
         caption: "Awards Night Lighting",
         width: 1080,
