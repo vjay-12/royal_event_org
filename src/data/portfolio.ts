@@ -343,6 +343,15 @@ export const FAMILY_STORIES: FamilyStory[] = [
     reviewUrl: "https://maps.app.goo.gl/Vsmti3wH1pTzrsy18",
   },
   {
+    family: "Nandhakumar",
+    location: "RANIPET",
+    occasion: "GOOGLE REVIEW",
+    quote:
+      "ராயல் ஈவன்ட் ரியலி சூப்பராக செய்து கொடுத்தீங்க அண்ணா நன்றி அண்ணா — Royal event very very super",
+    rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/nx9rRmMGa95uk9L26",
+  },
+  {
     family: "Sree",
     location: "VELLORE",
     occasion: "GOOGLE REVIEW",
@@ -350,14 +359,6 @@ export const FAMILY_STORIES: FamilyStory[] = [
       "One of the best Events Organizer, everything is good and affordable price, very very decent person Mr P.Athithan",
     rating: 5,
     reviewUrl: "https://maps.app.goo.gl/6G3bEKhkL4jK2WXNA",
-  },
-  {
-    family: "Ponmudi Vasanthi",
-    location: "KANCHIPURAM",
-    occasion: "GOOGLE REVIEW",
-    quote: "Excellent event planner, good communication, affordable price",
-    rating: 5,
-    reviewUrl: "https://maps.app.goo.gl/1LhFtGz7Tuse6Wz68",
   },
   {
     family: "Rajalakashmi Yadav",
@@ -368,12 +369,11 @@ export const FAMILY_STORIES: FamilyStory[] = [
     reviewUrl: "https://maps.app.goo.gl/iHRw1gYGsULhtwwa6",
   },
   {
-    family: "Nandhakumar",
-    location: "RANIPET",
+    family: "Ponmudi Vasanthi",
+    location: "KANCHIPURAM",
     occasion: "GOOGLE REVIEW",
-    quote:
-      "ராயல் ஈவன்ட் ரியலி சூப்பராக செய்து கொடுத்தீங்க அண்ணா நன்றி அண்ணா — Royal event very very super",
+    quote: "Excellent event planner, good communication, affordable price",
     rating: 5,
-    reviewUrl: "https://maps.app.goo.gl/nx9rRmMGa95uk9L26",
+    reviewUrl: "https://maps.app.goo.gl/1LhFtGz7Tuse6Wz68",
   },
 ];

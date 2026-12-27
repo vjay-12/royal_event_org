@@ -170,11 +170,11 @@ export default function TestimonialsMarquee() {
                   e.preventDefault();
                 }
               }}
-              className="flex w-[310px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-6 sm:w-[372px] sm:p-7"
+              className="flex h-[276px] w-[310px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 sm:h-[280px] sm:w-[372px] sm:p-6"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}
-                <div className="flex items-center justify-between gap-3 border-b border-brass-light/20 pb-3.5">
+                <div className="flex items-center justify-between gap-3 border-b border-brass-light/20 pb-3">
                   <div
                     className="flex items-center gap-1"
                     aria-label={`${story.rating} out of 5 stars`}
@@ -191,12 +191,12 @@ export default function TestimonialsMarquee() {
                   </span>
                 </div>
 
-                <blockquote className="mt-4 font-serif text-lg leading-[1.55] italic text-ink-primary sm:text-[1.22rem]">
+                <blockquote className="mt-3.5 line-clamp-4 font-serif text-lg leading-[1.48] italic text-ink-primary sm:text-[1.18rem]">
                   “{story.quote}”
                 </blockquote>
               </div>
 
-              <div className="mt-6 border-t border-brass-light/20 pt-3.5">
+              <div className="mt-4 border-t border-brass-light/20 pt-3">
                 <div className="text-sm font-medium text-ink-primary">
                   {story.family}
                 </div>
