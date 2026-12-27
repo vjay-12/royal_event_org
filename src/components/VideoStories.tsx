@@ -36,15 +36,14 @@ const ACTIVE_REELS: ActiveReelItem[] = [
     ariaLabel:
       "Play Reel 02: Mascot Welcome and Reception Entertainment in Vellore",
   },
-];
-
-// TODO: Add /videos/reel-03.mp4 when additional wedding reel is exported
-const COMING_SOON_REELS = [
   {
     id: "reel-03",
-    label: "REEL 03 · VIRUNDHU & FAMILY BLESSINGS — COMING SOON",
-    sublabel: "Banana-Leaf Feast & Mangala Vathiyam",
-    slotLabel: "Reel 03 Slot",
+    badge: "Reel 03 \u2022 Live Sound",
+    title: "Virundhu Feast, Chenda Melam & Live Stalls \u00B7 Vellore",
+    src: "/videos/reel-03.mp4",
+    previewSrc: "/videos/reel-03.mp4#t=0.1",
+    ariaLabel:
+      "Play Reel 03: Virundhu Feast, Chenda Melam and Live Stalls in Vellore",
   },
 ];
 
@@ -149,43 +148,9 @@ export default function VideoStories() {
 
       {/* 3-Card Vertical 9:16 Reels Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {/* Reels 01 & 02 (Active Local Videos) */}
+        {/* Reels 01, 02 & 03 (Active Local Videos) */}
         {ACTIVE_REELS.map((reel) => (
           <ActiveReelCard key={reel.id} reel={reel} onOpen={setSelectedReel} />
-        ))}
-
-        {/* Reel 03 (Aged Teakwood Editorial Placeholder) */}
-        {COMING_SOON_REELS.map((reel) => (
-          <div
-            key={reel.id}
-            className="relative flex aspect-[9/16] flex-col items-center justify-between overflow-hidden rounded-[6px] border border-[#CFA65B]/40 bg-[#1D1714] p-5 text-center"
-          >
-            {/* Subtle Arch Framing */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-4 rounded-t-full rounded-b-[4px] border border-[#CFA65B]/25"
-            />
-
-            <div className="relative z-10 pt-3 text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]/85">
-              Vellore Archive
-            </div>
-
-            <div className="relative z-10 flex flex-col items-center px-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#CFA65B]/45 bg-[#241D19] text-[#CFA65B]/80">
-                <Play className="ml-0.5 h-4 w-4" />
-              </span>
-              <p className="mt-5 text-[11px] font-medium leading-relaxed tracking-[0.16em] uppercase text-[#CFA65B]">
-                {reel.label}
-              </p>
-              <p className="mt-2 font-serif text-base italic text-silk/70">
-                {reel.sublabel}
-              </p>
-            </div>
-
-            <div className="relative z-10 pb-2 text-[10px] tracking-[0.16em] uppercase text-silk/45">
-              {reel.slotLabel}
-            </div>
-          </div>
         ))}
       </div>
 
