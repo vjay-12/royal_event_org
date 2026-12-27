@@ -110,6 +110,28 @@ export const LOOKBOOK_ARCHIVE: LookbookEntry[] = [
 
   // Additional Curated Archive Installations
   {
+    id: "ar-muhurtham-templebg",
+    src: "/images/muhurtham/templebg.webp",
+    width: 1600,
+    height: 720,
+    category: "muhurtham",
+    categoryLabel: "Muhurtham & Mandaps",
+    tag: "Temple Mandapam",
+    title: "Golden Pillar & Marigold Temple Mandapam",
+    note: "Sculpted gold temple pillars paired with Perumal & Thayar idols and cascading fresh marigold & jasmine arches.",
+  },
+  {
+    id: "ar-muhurtham-manavarai",
+    src: "/images/muhurtham/muhurtham-manavarai.webp",
+    width: 1440,
+    height: 1080,
+    category: "muhurtham",
+    categoryLabel: "Muhurtham & Mandaps",
+    tag: "Manavarai Craft",
+    title: "Vaazhai Maram Four-Pillar Manavarai",
+    note: "Classic Tamil wedding mandap dressed in fresh malligai garlands, twin green banana trees, and ritual pooja platters.",
+  },
+  {
     id: "ar-muhurtham-entrance",
     src: "/images/royal/wed/Entrance.webp",
     width: 1079,

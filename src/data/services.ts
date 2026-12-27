@@ -23,12 +23,7 @@ export interface CelebrationGuide {
   previewImage: string;
   previewAlt: string;
   imageClass: string;
-  galleryPhotos: [
-    ChapterGalleryPhoto,
-    ChapterGalleryPhoto,
-    ChapterGalleryPhoto,
-    ChapterGalleryPhoto,
-  ];
+  galleryPhotos: ChapterGalleryPhoto[];
   deliverablePillars: [
     DeliverablePillar,
     DeliverablePillar,
@@ -49,38 +44,31 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, live Mangala Vathiyam, and 200-guest dawn tiffin hospitality.",
     culturalNote:
       "Every Muhurtham mandapam is proportioned to the priest's homam sightlines, the couple's seating elevation, and traditional Vaazhai Maram entrance auspiciousness—never blocking elders' blessings or sacred Mangalya Dharanam moments.",
-    previewImage: "/images/muhurtham.jpg",
+    previewImage: "/images/muhurtham/templebg.webp",
     previewAlt:
-      "Traditional temple-arch floral Muhurtham mandapam with fresh marigold, jasmine canopy, and golden backdrop",
+      "Golden-pillared temple Muhurtham mandapam adorned with marigold, jasmine, and crimson floral arches",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/Entrance.webp",
-        alt: "Peach-chiffon wedding entrance corridor with warm fairy lights, brass chandeliers, and ornate floral urns",
-        caption: "Entrance & Walkway",
-        width: 1079,
+        src: "/images/muhurtham/templebg.webp",
+        alt: "Golden-pillared temple Muhurtham mandapam adorned with vibrant floral arches",
+        caption: "Temple Pillar Mandapam",
+        width: 1600,
+        height: 720,
+      },
+      {
+        src: "/images/muhurtham/muhurtham-manavarai.webp",
+        alt: "Tamil Muhurtham Manavarai four-pillar mandap with twin banana trees, jasmine, and pooja trays",
+        caption: "Vaazhai Maram Manavarai",
+        width: 1440,
         height: 1080,
       },
       {
         src: "/images/muhurtham.jpg",
-        alt: "Temple-arch floral Muhurtham mandapam crafted with fresh marigold and jasmine",
-        caption: "Mandap Stage",
+        alt: "Temple-arch floral Muhurtham mandapam crafted with fresh marigold and jasmine canopy",
+        caption: "Garland Arch Stage",
         width: 1080,
         height: 810,
-      },
-      {
-        src: "/images/royal/wed/625572065_17875339446498426_6905909445561280079_n.webp",
-        alt: "Ivory chrysanthemum and carved gold royal Muhurtham seating frame",
-        caption: "Floral Mandap Framing",
-        width: 1080,
-        height: 688,
-      },
-      {
-        src: "/images/royal/wed/767560413_17903274492498426_2586168786115629126_n.webp",
-        alt: "Circular fresh-floral ring mandap with warm butterfly accent lights",
-        caption: "Sacred Blessing Stage",
-        width: 1080,
-        height: 724,
       },
     ],
     deliverablePillars: [

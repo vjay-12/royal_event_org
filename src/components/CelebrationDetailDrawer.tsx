@@ -136,7 +136,13 @@ export default function CelebrationDetailDrawer({
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div
+                className={`mt-4 grid gap-3 ${
+                  guide.galleryPhotos.length === 3
+                    ? "grid-cols-1 sm:grid-cols-3"
+                    : "grid-cols-2 md:grid-cols-4"
+                }`}
+              >
                 {guide.galleryPhotos.map((photo) => (
                   <figure
                     key={`${guide.slug}-${photo.caption}`}
