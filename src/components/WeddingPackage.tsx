@@ -134,7 +134,7 @@ export default function WeddingPackage() {
             </div>
 
             <div className="mt-3.5">
-              <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/30 bg-[#234232]/90 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#F7F1E5]">
+              <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/35 bg-[#CFA65B]/10 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]">
                 <Check className="h-3.5 w-3.5 text-[#CFA65B]" />
                 <span>ZERO HIDDEN VENDOR MARKUPS</span>
               </span>

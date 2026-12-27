@@ -50,7 +50,7 @@ export default function WhatsAppQuickChat() {
             className="mb-3 w-[315px] overflow-hidden rounded-[6px] border border-[#9A7234]/30 bg-[#F7F1E5] shadow-lg sm:w-[348px]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-[#9A7234]/25 bg-vaazhai px-4 py-3.5 text-silk">
+            <div className="flex items-start justify-between gap-3 border-b border-[#CFA65B]/30 bg-[#1A120B] px-4 py-3.5 text-silk">
               <div>
                 <div className="font-serif text-base font-medium leading-tight">
                   Royal Event Organizer &middot; Vellore
@@ -108,7 +108,7 @@ export default function WhatsAppQuickChat() {
                 />
                 <button
                   type="submit"
-                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-[4px] bg-vaazhai px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-silk transition-colors hover:bg-kumkum"
+                  className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#C5A059]/45 bg-[#1A120B] px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#8F2D1E]"
                 >
                   <span>Send on WhatsApp</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export default function WhatsAppQuickChat() {
         )}
       </AnimatePresence>
 
-      {/* Circular Vaazhai Leaf Trigger + Hover Pill Label */}
+      {/* Circular Espresso + Gold Trigger + Hover Pill Label */}
       <div className="group flex items-center gap-3">
         {!open && (
           <span className="pointer-events-none hidden translate-x-2 rounded-[4px] border border-[#CFA65B]/70 bg-teak px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-silk opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
@@ -135,12 +135,12 @@ export default function WhatsAppQuickChat() {
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="flex h-14 w-14 items-center justify-center rounded-full border border-[#CFA65B] bg-[#234232] text-silk shadow-md transition-colors hover:bg-kumkum focus:outline-none"
+          className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-[#C5A059]/70 bg-[#1A120B] text-[#D4AF37] shadow-lg transition-colors duration-200 hover:bg-[#C5A059] hover:text-[#1A120B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B]"
         >
           {open ? (
-            <X className="h-5 w-5 text-[#CFA65B]" />
+            <X className="h-5 w-5" />
           ) : (
-            <MessageCircle className="h-5 w-5 text-[#CFA65B]" />
+            <MessageCircle className="h-5 w-5" />
           )}
         </motion.button>
       </div>
