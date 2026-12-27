@@ -63,7 +63,7 @@ export default function Hero() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#1A120B] pt-28 pb-24 sm:pb-20 lg:min-h-screen"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#1A120B] pt-20 pb-20 sm:pb-14 md:pt-24"
     >
       {/* Full-Bleed 5-Image Background Slideshow */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -111,13 +111,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="text-xs font-medium tracking-[0.18em] uppercase text-[#CFA65B]"
+            className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#CFA65B] sm:text-xs"
           >
             &mdash; ROYAL EVENT ORGANIZER &middot; VELLORE, TAMIL NADU
           </motion.div>
 
           {/* Curtain-Mask Display Headline (Bodoni Moda) */}
-          <h1 className="mt-4 font-serif text-4xl leading-[1.04] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
+          <h1 className="mt-2.5 font-serif text-4xl leading-[1.03] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3 sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
@@ -148,7 +148,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
-            className="mt-5 text-xs font-medium tracking-[0.16em] uppercase text-[#CFA65B]"
+            className="mt-3.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#CFA65B] sm:text-xs"
           >
             ONE TEAM &middot; ONE BUDGET &middot; NO STRESS
           </motion.p>
@@ -158,7 +158,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.45, ease: EASE }}
-            className="mt-4 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base lg:text-[17px]"
+            className="mt-3 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base"
           >
             Across Vellore and Tamil Nadu, we unite architectural Muhurtham
             mandaps, up to 700-guest feast hospitality, corporate events,
@@ -171,22 +171,22 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.55, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-5 flex flex-wrap items-center gap-3.5 sm:mt-6"
           >
             <a
               href="#package"
-              className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#8F2D1E] px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
+              className="group inline-flex items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417] sm:text-xs"
             >
-              <span>EXPLORE PACKAGE &middot; ₹2.99L (700 GUESTS)</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <span>EXPLORE PACKAGE &middot; ₹2.99L</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
 
             <a
               href="#lookbook"
-              className="group inline-flex items-center gap-2.5 rounded-[4px] border border-[#CFA65B]/60 px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#CFA65B]/10"
+              className="group inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/60 px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#CFA65B]/10 sm:text-xs"
             >
               <span>BROWSE LOOKBOOK</span>
-              <ArrowRight className="h-4 w-4 text-[#CFA65B] transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#CFA65B] transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </motion.div>
         </div>
