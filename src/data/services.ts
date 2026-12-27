@@ -44,9 +44,9 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Traditional Tamil Muhurtham setups framed by twin auspicious banana trees, fresh jasmine and marigold garlands, brass kuthuvilakku lamps, live Mangala Vathiyam, and 200-guest dawn tiffin hospitality.",
     culturalNote:
       "Every Muhurtham mandapam is proportioned to the priest's homam sightlines, the couple's seating elevation, and traditional Vaazhai Maram entrance auspiciousness—never blocking elders' blessings or sacred Mangalya Dharanam moments.",
-    previewImage: "/images/muhurtham/temple-bg-01.webp",
+    previewImage: "/images/muhurtham/muhurtham-manavarai-02.webp",
     previewAlt:
-      "Golden-pillared temple Muhurtham mandapam adorned with marigold, jasmine, and crimson floral arches",
+      "Tamil Muhurtham Manavarai mandap framed by twin banana trees, brass kuthuvilakku lamps, and fresh jasmine garlands",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
@@ -118,10 +118,10 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Architectural lotus reliefs, pleated velvet and silk drapery, glowing entrance corridors, DJ & hall lighting, five live refreshment stalls, and up to 700-guest grand reception dinner execution.",
     culturalNote:
       "A reception stage is where every family portrait lives for generations. We tune stage width, velvet sofa elevation, chandelier glow, and dining hall flow so both the welcome walk and the 700-guest feast feel effortless.",
-    previewImage: "/images/receptions/reception-violet-wings-01.webp",
+    previewImage: "/images/receptions/reception-lotus-canopy-02.webp",
     previewAlt:
-      "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
-    imageClass: "h-full w-full scale-[1.06] object-cover object-center",
+      "Sculptural ivory and rose-gold lotus petal reception stage beneath cascading floral chandeliers",
+    imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
         src: "/images/hero/entrance-corridor-01.webp",
@@ -281,9 +281,9 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Tailored first-birthday butterfly gardens, marquee letter installations, milestone portrait easels, organic double-stuffed balloon rings, dessert pedestals, and joyful family hospitality.",
     culturalNote:
       "Whether celebrating a baby's first birthday in Vellore or an elder's 60th Shashtiabdapoorthi milestone, we build bespoke photo-ready stages hours ahead of arrival so parents enjoy every moment with their child.",
-    previewImage: "/images/milestones/milestone-butterfly-birthday-02.webp",
+    previewImage: "/images/milestones/milestone-rose-safari-birthday-04.webp",
     previewAlt:
-      "Custom first birthday butterfly garden backdrop with marquee name letters and milestone portrait easel",
+      "Crimson rose milestone celebration arch paired with metallic balloons and dessert plinths",
     imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
