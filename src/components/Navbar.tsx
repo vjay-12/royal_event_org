@@ -49,15 +49,15 @@ export default function Navbar() {
     <header
       className={`fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
         isLightNav
-          ? "border-[#9A7234]/20 bg-[#F7F1E5]/95"
-          : "border-[#CFA65B]/20 bg-[#1D1714]/80"
+          ? "border-[#E2D9C9] bg-[#F8F5F0]/95"
+          : "border-[#C8A44D]/25 bg-[#1A0E24]/90"
       }`}
     >
       {/* Top 2px Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}
         className={`fixed top-0 right-0 left-0 z-50 h-[2px] origin-left transition-colors duration-300 ${
-          isLightNav ? "bg-[#8F2D1E]" : "bg-[#CFA65B]"
+          isLightNav ? "bg-[#3A1456]" : "bg-[#C8A44D]"
         }`}
         aria-hidden="true"
       />
@@ -77,21 +77,21 @@ export default function Navbar() {
           <span
             aria-hidden="true"
             className={`h-7 w-[1px] shrink-0 transition-colors duration-300 ${
-              isLightNav ? "bg-[#9A7234]/25" : "bg-[#CFA65B]/25"
+              isLightNav ? "bg-[#E2D9C9]" : "bg-[#C8A44D]/25"
             }`}
           />
 
           <span className="flex flex-col leading-[1.1]">
             <span
               className={`whitespace-nowrap font-serif text-[11.5px] font-semibold tracking-[0.06em] uppercase transition-colors duration-300 sm:text-[12px] ${
-                isLightNav ? "text-[#9A7234]" : "text-[#F7F1E5]"
+                isLightNav ? "text-[#3A1456]" : "text-[#F8F5F0]"
               }`}
             >
               ROYAL EVENT ORGANIZER
             </span>
             <span
               className={`mt-0.5 hidden whitespace-nowrap text-[9.5px] font-normal leading-tight tracking-wide transition-colors duration-300 sm:block sm:text-[10px] ${
-                isLightNav ? "text-[#665B52]" : "text-[#EDE3D2]/80"
+                isLightNav ? "text-[#5B5263]" : "text-[#F8F5F0]/75"
               }`}
             >
               Vellore, Tamil Nadu
@@ -110,8 +110,8 @@ export default function Navbar() {
               href={item.href}
               className={`relative whitespace-nowrap py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full xl:text-xs ${
                 isLightNav
-                  ? "text-[#211B18]/85 hover:text-[#8F2D1E] after:bg-[#8F2D1E]"
-                  : "text-[#F7F1E5]/90 hover:text-[#CFA65B] after:bg-[#CFA65B]"
+                  ? "text-[#1C191F]/85 hover:text-[#3A1456] after:bg-[#3A1456]"
+                  : "text-[#F8F5F0]/90 hover:text-[#C8A44D] after:bg-[#C8A44D]"
               }`}
             >
               {item.label}
@@ -128,13 +128,13 @@ export default function Navbar() {
             aria-label="Follow Royal Event Organizer on Instagram"
             className={`hidden whitespace-nowrap items-center gap-1.5 border-b pb-0.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 sm:inline-flex ${
               isLightNav
-                ? "border-[#9A7234]/60 text-[#211B18] hover:border-[#8F2D1E] hover:text-[#8F2D1E]"
-                : "border-[#CFA65B]/55 text-[#CFA65B] hover:border-[#F7F1E5] hover:text-[#F7F1E5]"
+                ? "border-[#8F6D24]/55 text-[#1C191F] hover:border-[#3A1456] hover:text-[#3A1456]"
+                : "border-[#C8A44D]/55 text-[#C8A44D] hover:border-[#F8F5F0] hover:text-[#F8F5F0]"
             }`}
           >
             <InstagramGlyph
               className={`h-3.5 w-3.5 transition-colors duration-300 ${
-                isLightNav ? "text-[#8F2D1E]" : "text-[#CFA65B]"
+                isLightNav ? "text-[#8F6D24]" : "text-[#C8A44D]"
               }`}
             />
             <span>INSTAGRAM</span>
@@ -147,8 +147,8 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-[4px] border transition-colors duration-300 xl:hidden ${
               isLightNav
-                ? "border-[#9A7234]/40 text-[#211B18]"
-                : "border-[#CFA65B]/35 text-[#F7F1E5]"
+                ? "border-[#E2D9C9] text-[#1C191F]"
+                : "border-[#C8A44D]/35 text-[#F8F5F0]"
             }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -166,13 +166,13 @@ export default function Navbar() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={`overflow-hidden border-t transition-colors duration-300 xl:hidden ${
               isLightNav
-                ? "border-[#9A7234]/20 bg-[#F7F1E5]"
-                : "border-[#CFA65B]/20 bg-[#1D1714]/95"
+                ? "border-[#E2D9C9] bg-[#F8F5F0]"
+                : "border-[#C8A44D]/20 bg-[#1A0E24]/95"
             }`}
           >
             <div
               className={`flex flex-col divide-y px-6 py-4 ${
-                isLightNav ? "divide-[#9A7234]/20" : "divide-[#CFA65B]/15"
+                isLightNav ? "divide-[#E2D9C9]" : "divide-[#C8A44D]/15"
               }`}
             >
               {NAV_LINKS.map((item) => (
@@ -181,7 +181,7 @@ export default function Navbar() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={`py-3 text-xs font-medium tracking-[0.18em] uppercase ${
-                    isLightNav ? "text-[#211B18]" : "text-[#F7F1E5]"
+                    isLightNav ? "text-[#1C191F]" : "text-[#F8F5F0]"
                   }`}
                 >
                   {item.label}
@@ -193,12 +193,12 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2 py-3 text-xs font-medium tracking-[0.18em] uppercase ${
-                  isLightNav ? "text-[#9A7234]" : "text-[#CFA65B]"
+                  isLightNav ? "text-[#8F6D24]" : "text-[#C8A44D]"
                 }`}
               >
                 <InstagramGlyph
                   className={`h-3.5 w-3.5 ${
-                    isLightNav ? "text-[#8F2D1E]" : "text-[#CFA65B]"
+                    isLightNav ? "text-[#8F6D24]" : "text-[#C8A44D]"
                   }`}
                 />
                 <span>INSTAGRAM</span>

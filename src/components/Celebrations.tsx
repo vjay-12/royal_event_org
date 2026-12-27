@@ -28,13 +28,13 @@ export default function Celebrations() {
   return (
     <section
       id="celebrations"
-      className="scroll-mt-20 border-b border-brass-light/30 bg-sand py-16 md:py-24"
+      className="scroll-mt-20 border-b border-[#E2D9C9] bg-[#F8F5F0] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E2D9C9] pb-8 md:flex-row md:items-end">
           <div>
-            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#8F6D24]">
               04 · Celebration Chapters
             </span>
             <div className="mt-2 overflow-hidden">
@@ -136,9 +136,9 @@ export default function Celebrations() {
                             ))}
                           </div>
 
-                          {/* Mobile/Tablet Inline Photo Preview with Silk Mat */}
-                          <div className="mt-4 overflow-hidden rounded-[6px] border border-brass-light/45 bg-silk p-1.5 lg:hidden">
-                            <div className="aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-brass-light/30 bg-silk">
+                          {/* Mobile/Tablet Inline Photo Preview with Parchment Mat */}
+                          <div className="mt-4 overflow-hidden rounded-[6px] border border-[#E2D9C9] bg-[#EFE9DF] p-1.5 lg:hidden">
+                            <div className="aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#E2D9C9] bg-[#EFE9DF]">
                               <Image
                                 src={chapter.image}
                                 alt={chapter.imageAlt}
@@ -164,11 +164,11 @@ export default function Celebrations() {
             })}
           </div>
 
-          {/* Desktop Editorial Photo Preview Frame with Silk Mat */}
+          {/* Desktop Editorial Photo Preview Frame with Parchment Mat */}
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-24">
-              <div className="overflow-hidden rounded-[6px] border border-brass-light/50 bg-silk p-3">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-brass-light/40 bg-silk">
+              <div className="overflow-hidden rounded-[6px] border border-[#E2D9C9] bg-[#EFE9DF] p-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] border border-[#E2D9C9] bg-[#F8F5F0]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeChapter.num}

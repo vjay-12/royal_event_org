@@ -68,13 +68,13 @@ export default function LookbookSection() {
   return (
     <section
       id="lookbook"
-      className="scroll-mt-20 border-b border-brass-light/30 bg-silk py-16 md:py-24"
+      className="scroll-mt-20 border-b border-[#E2D9C9] bg-[#F8F5F0] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
         {/* Editorial Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E2D9C9] pb-8 md:flex-row md:items-end">
           <div>
-            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#8F6D24]">
               05 · Curated Lookbook
             </span>
             <div className="mt-2 overflow-hidden">
@@ -183,10 +183,10 @@ export default function LookbookSection() {
             role="dialog"
             aria-modal="true"
             aria-label="Curated Gallery Archive"
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#F7F1E5] text-ink-primary"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#F8F5F0] text-ink-primary"
           >
             {/* Sticky Archive Header & Category Filter Tabs */}
-            <div className="sticky top-0 z-20 border-b border-brass-light/30 bg-[#F7F1E5]/95 backdrop-blur-md">
+            <div className="sticky top-0 z-20 border-b border-[#E2D9C9] bg-[#F8F5F0]/95 backdrop-blur-md">
               <div className="mx-auto max-w-[1260px] px-5 pt-4 pb-3 sm:px-8 lg:px-10">
                 <div className="flex items-center justify-between gap-4">
                   <div>
@@ -265,9 +265,9 @@ export default function LookbookSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.96 }}
                         transition={{ duration: 0.3, ease: EASE }}
-                        className="flex flex-col justify-between rounded-[6px] border border-dashed border-[#9A7234]/40 bg-[#EDE3D2]/60 p-6"
+                        className="flex flex-col justify-between rounded-[6px] border border-dashed border-[#E2D9C9] bg-[#EFE9DF]/70 p-6"
                       >
-                        <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-[4px] border border-dashed border-[#9A7234]/35 bg-[#F7F1E5]/60 p-5 text-center">
+                        <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-[4px] border border-dashed border-[#E2D9C9] bg-[#F8F5F0]/80 p-5 text-center">
                           <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-brass-light">
                             {entry.categoryLabel}
                           </span>

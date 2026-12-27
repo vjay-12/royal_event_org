@@ -47,14 +47,14 @@ export default function StudioLocationMap() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="bg-[#F7F1E5] pb-16 text-[#1A120B] lg:pb-20">
+    <div className="bg-[#F8F5F0] pb-16 text-[#1C191F] lg:pb-20">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="border-t border-[#9A7234]/20 pt-12 lg:pt-14">
+        <div className="border-t border-[#E2D9C9] pt-12 lg:pt-14">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left Column — Embedded Google Map */}
             <div>
               <div className="mb-5">
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8F2D1E]">
+                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8F6D24]">
                   VISIT US
                 </p>
                 <a
@@ -63,8 +63,8 @@ export default function StudioLocationMap() {
                   rel="noopener noreferrer"
                   className="group mt-2 inline-block"
                 >
-                  <h3 className="font-serif text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-[#1A120B] transition-colors group-hover:text-[#8F2D1E] sm:text-4xl">
-                    Find Our <em className="italic text-[#8F2D1E]">Studio</em>
+                  <h3 className="font-serif text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-[#1C191F] transition-colors group-hover:text-[#3A1456] sm:text-4xl">
+                    Find Our <em className="italic text-[#3A1456]">Studio</em>
                   </h3>
                 </a>
                 <div className="mt-2">
@@ -72,10 +72,10 @@ export default function StudioLocationMap() {
                     href={CONTACT_DETAILS.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-normal tracking-[0.02em] text-[#5C534C] transition-colors hover:text-[#8F2D1E] sm:text-sm"
+                    className="inline-flex items-center gap-2 text-xs font-normal tracking-[0.02em] text-[#5B5263] transition-colors hover:text-[#3A1456] sm:text-sm"
                   >
                     <MapPin
-                      className="h-3.5 w-3.5 shrink-0 text-[#9A7234]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#8F6D24]"
                       aria-hidden="true"
                     />
                     <span>
@@ -86,7 +86,7 @@ export default function StudioLocationMap() {
                 </div>
               </div>
 
-              <div className="h-[320px] w-full overflow-hidden rounded-xl border border-[#1A120B]/15 bg-[#EDE3D2] shadow-sm sm:h-[380px] lg:h-[440px]">
+              <div className="h-[320px] w-full overflow-hidden rounded-xl border border-[#E2D9C9] bg-[#EFE9DF] shadow-sm sm:h-[380px] lg:h-[440px]">
                 <iframe
                   title="Royal Events organizer (REO) Vellore Studio Location"
                   src={CONTACT_DETAILS.googleMapsEmbedUrl}
@@ -101,36 +101,41 @@ export default function StudioLocationMap() {
             {/* Right Column — FAQ Accordion */}
             <div>
               <div className="mb-5">
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8F2D1E]">
+                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8F6D24]">
                   GOOD QUESTIONS
                 </p>
-                <h3 className="mt-2 font-serif text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-[#1A120B] sm:text-4xl">
-                  Before You <em className="italic text-[#8F2D1E]">Book</em>
+                <h3 className="mt-2 font-serif text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-[#1C191F] sm:text-4xl">
+                  Before You <em className="italic text-[#3A1456]">Book</em>
                 </h3>
-                <p className="mt-2 text-xs font-normal tracking-[0.02em] text-[#5C534C] sm:text-sm">
+                <p className="mt-2 text-xs font-normal tracking-[0.02em] text-[#5B5263] sm:text-sm">
                   Everything families ask before locking their Muhurtham or
                   celebration dates.
                 </p>
               </div>
 
-              <div className="divide-y divide-[#9A7234]/20 border-t border-b border-[#9A7234]/20">
+              <div className="divide-y divide-[#E2D9C9] border-t border-b border-[#E2D9C9]">
                 {STUDIO_FAQS.map((faq, idx) => {
                   const isOpen = openIndex === idx;
                   return (
-                    <div key={faq.question} className="py-3.5">
+                    <div
+                      key={faq.question}
+                      className={`py-3.5 transition-colors ${
+                        isOpen ? "rounded-[4px] bg-[#EFE9DF]/65 px-3 -mx-3" : ""
+                      }`}
+                    >
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() =>
                           setOpenIndex((prev) => (prev === idx ? null : idx))
                         }
-                        className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[4px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F2D1E]/50"
+                        className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[4px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A1456]/50"
                       >
                         <span
                           className={`font-serif text-[17px] leading-snug font-normal transition-colors sm:text-lg ${
                             isOpen
-                              ? "text-[#8F2D1E]"
-                              : "text-[#1A120B] group-hover:text-[#8F2D1E]"
+                              ? "text-[#3A1456]"
+                              : "text-[#1C191F] group-hover:text-[#3A1456]"
                           }`}
                         >
                           {faq.question}
@@ -138,8 +143,8 @@ export default function StudioLocationMap() {
                         <span
                           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
                             isOpen
-                              ? "border-[#8F2D1E] bg-[#8F2D1E] text-[#F7F1E5]"
-                              : "border-[#9A7234]/35 bg-[#EDE3D2]/60 text-[#1A120B] group-hover:border-[#8F2D1E] group-hover:text-[#8F2D1E]"
+                              ? "border-[#3A1456] bg-[#3A1456] text-[#F8F5F0]"
+                              : "border-[#E2D9C9] bg-[#EFE9DF] text-[#1C191F] group-hover:border-[#3A1456] group-hover:bg-[#3A1456] group-hover:text-[#F8F5F0]"
                           }`}
                         >
                           {isOpen ? (
@@ -159,7 +164,7 @@ export default function StudioLocationMap() {
                             transition={{ duration: 0.28, ease: EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="pt-2.5 pr-9 text-sm leading-relaxed font-light text-[#5C534C]">
+                            <p className="pt-2.5 pr-9 text-sm leading-relaxed font-light text-[#5B5263]">
                               {faq.answer}
                             </p>
                           </motion.div>
@@ -176,10 +181,10 @@ export default function StudioLocationMap() {
                   href={ASK_ANYTHING_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 rounded-[4px] border border-[#9A7234]/35 bg-[#EDE3D2]/75 py-2 pr-2 pl-4 text-xs font-medium tracking-[0.1em] uppercase text-[#1A120B] transition-colors hover:border-[#8F2D1E] hover:bg-[#EDE3D2]"
+                  className="group inline-flex items-center gap-3 rounded-[4px] border border-[#C8A44D]/45 bg-[#3A1456] py-2 pr-2 pl-4 text-xs font-medium tracking-[0.1em] uppercase text-[#F8F5F0] transition-colors hover:bg-[#4A1D6D]"
                 >
                   <span>Ask us anything</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#1A120B] text-[#CFA65B] transition-colors group-hover:bg-[#8F2D1E] group-hover:text-[#F7F1E5]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#C8A44D] text-[#1A0E24] transition-colors group-hover:bg-[#DFC47B]">
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </a>

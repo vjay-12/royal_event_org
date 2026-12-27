@@ -88,7 +88,7 @@ function ActiveReelCard({
       role="button"
       tabIndex={0}
       aria-label={reel.ariaLabel}
-      className="group relative aspect-[9/16] cursor-pointer overflow-hidden rounded-[6px] border border-[#9A7234]/45 bg-[#EDE3D2] focus:outline-none focus-visible:ring-2 focus-visible:ring-kumkum"
+      className="group relative aspect-[9/16] cursor-pointer overflow-hidden rounded-[6px] border border-[#E2D9C9] bg-[#EFE9DF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A1456]"
     >
       <video
         ref={previewVideoRef}
@@ -103,25 +103,25 @@ function ActiveReelCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1714]/85 via-transparent to-[#1D1714]/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0E24]/85 via-transparent to-[#1A0E24]/25"
       />
 
-      <div className="absolute top-3.5 left-3.5 rounded-[4px] border border-[#CFA65B]/50 bg-[#1D1714]/80 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-[#CFA65B] backdrop-blur-sm">
+      <div className="absolute top-3.5 left-3.5 rounded-[4px] border border-[#C8A44D]/40 bg-[#1A0E24]/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.16em] uppercase text-[#DFC47B] backdrop-blur-sm">
         {reel.badge}
       </div>
 
       {/* Centered Play Button */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-13 w-13 items-center justify-center rounded-full border border-[#CFA65B] bg-[#1D1714]/75 text-silk transition-transform duration-300 group-hover:scale-110 group-hover:bg-kumkum">
+        <span className="flex h-13 w-13 items-center justify-center rounded-full border border-[#C8A44D] bg-[#1A0E24]/80 text-[#F8F5F0] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#3A1456]">
           <Play className="ml-0.5 h-5 w-5 fill-current" />
         </span>
       </div>
 
       <div className="absolute right-4 bottom-4 left-4">
-        <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
+        <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#DFC47B]">
           Active Feature
         </div>
-        <p className="mt-1 font-serif text-lg leading-snug font-normal text-silk">
+        <p className="mt-1 font-serif text-lg leading-snug font-normal text-[#F8F5F0]">
           {reel.title}
         </p>
       </div>
@@ -166,7 +166,7 @@ export default function VideoStories() {
             role="dialog"
             aria-modal="true"
             aria-label={`${selectedReel.id.toUpperCase()} Video Player`}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1D1714]/92 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1A0E24]/92 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -174,18 +174,18 @@ export default function VideoStories() {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ type: "spring", stiffness: 290, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[400px] overflow-hidden rounded-[6px] border border-[#CFA65B] bg-[#1D1714]"
+              className="relative w-full max-w-[400px] overflow-hidden rounded-[6px] border border-[#C8A44D] bg-[#1A0E24]"
             >
               <button
                 type="button"
                 onClick={closeReelModal}
                 aria-label="Close video player"
-                className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#CFA65B]/60 bg-[#1D1714]/85 text-silk transition-colors hover:bg-kumkum"
+                className="absolute top-3 right-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#C8A44D]/60 bg-[#1A0E24]/85 text-[#F8F5F0] transition-colors hover:bg-[#3A1456]"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="aspect-[9/16] w-full bg-[#1D1714]">
+              <div className="aspect-[9/16] w-full bg-[#1A0E24]">
                 <video
                   src={selectedReel.src}
                   controls
@@ -195,8 +195,8 @@ export default function VideoStories() {
                 />
               </div>
 
-              <div className="border-t border-[#CFA65B]/30 px-4 py-3 text-center">
-                <p className="font-serif text-base text-silk">
+              <div className="border-t border-[#C8A44D]/30 px-4 py-3 text-center">
+                <p className="font-serif text-base text-[#F8F5F0]">
                   {selectedReel.title}
                 </p>
               </div>

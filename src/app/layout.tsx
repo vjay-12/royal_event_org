@@ -25,7 +25,7 @@ const notoTamil = Noto_Serif_Tamil({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://royaleventorg.vercel.app"),
+  metadataBase: new URL("https://royaleventorg-v3.vercel.app"),
   title: "Royal Event Organizer — South Indian Weddings & Corporate Celebrations",
   description:
     "Editorial event design, architectural wedding mandaps, all-inclusive wedding packages starting from ₹2.99L for up to 700 guests, corporate events, and milestone birthdays across Vellore & Tamil Nadu.",

@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --bg-silk: #F7F1E5;
-  --bg-sand: #EDE3D2;
-  --bg-teak: #1D1714;
-  --ink-primary: #211B18;
-  --ink-muted: #665B52;
-  --accent-kumkum: #8F2D1E;
-  --accent-vaazhai: #234232;
-  --brass-light: #9A7234;
-  --brass-dark: #CFA65B;
+  --bg-silk: #F8F5F0;
+  --bg-sand: #EFE9DF;
+  --bg-teak: #1A0E24;
+  --bg-plum: #241433;
+  --ink-primary: #1C191F;
+  --ink-muted: #5B5263;
+  --accent-kumkum: #3A1456;
+  --accent-royal-hover: #4A1D6D;
+  --accent-vaazhai: #3A1456;
+  --brass-light: #8F6D24;
+  --brass-dark: #C8A44D;
+  --champagne-gold: #DFC47B;
+  --hairline-light: #E2D9C9;
 }
 
 @theme inline {
   --color-silk: var(--bg-silk);
   --color-sand: var(--bg-sand);
   --color-teak: var(--bg-teak);
+  --color-plum: var(--bg-plum);
   --color-ink-primary: var(--ink-primary);
   --color-ink-muted: var(--ink-muted);
   --color-kumkum: var(--accent-kumkum);
+  --color-royal-hover: var(--accent-royal-hover);
   --color-vaazhai: var(--accent-vaazhai);
   --color-brass-light: var(--brass-light);
   --color-brass-dark: var(--brass-dark);
+  --color-champagne: var(--champagne-gold);
+  --color-hairline: var(--hairline-light);
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
   --font-tamil: var(--font-tamil);

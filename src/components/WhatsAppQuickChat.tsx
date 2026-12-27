@@ -47,15 +47,15 @@ export default function WhatsAppQuickChat() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="Direct WhatsApp Quick-Chat"
-            className="mb-3 w-[315px] overflow-hidden rounded-[6px] border border-[#9A7234]/30 bg-[#F7F1E5] shadow-lg sm:w-[348px]"
+            className="mb-3 w-[315px] overflow-hidden rounded-[6px] border border-[#C8A44D]/35 bg-[#F8F5F0] shadow-lg sm:w-[348px]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-[#CFA65B]/30 bg-[#1A120B] px-4 py-3.5 text-silk">
+            <div className="flex items-start justify-between gap-3 border-b border-[#C8A44D]/25 bg-[#1A0E24] px-4 py-3.5 text-[#F8F5F0]">
               <div>
                 <div className="font-serif text-base font-medium leading-tight">
                   Royal Event Organizer &middot; Vellore
                 </div>
-                <div className="mt-0.5 text-[10px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]">
+                <div className="mt-0.5 text-[10px] font-medium tracking-[0.14em] uppercase text-[#DFC47B]">
                   Replies within ~15 mins
                 </div>
               </div>
@@ -64,7 +64,7 @@ export default function WhatsAppQuickChat() {
                 type="button"
                 onClick={closePopover}
                 aria-label="Close WhatsApp quick-chat"
-                className="flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#CFA65B]/40 text-silk transition-colors hover:bg-teak"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-[#C8A44D]/40 text-[#F8F5F0] transition-colors hover:bg-[#3A1456]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -72,7 +72,7 @@ export default function WhatsAppQuickChat() {
 
             {/* 3 One-Tap Enquiry Starters */}
             <div className="space-y-2 p-4">
-              <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-ink-muted">
+              <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#5B5263]">
                 Quick Enquiry Starters
               </div>
 
@@ -84,7 +84,7 @@ export default function WhatsAppQuickChat() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block rounded-[4px] border border-[#9A7234]/30 bg-[#FBF8F2] px-3 py-2 text-xs leading-relaxed font-light text-ink-primary transition-colors hover:border-kumkum hover:bg-sand/60"
+                  className="block rounded-[4px] border border-[#E2D9C9] bg-[#EFE9DF]/55 px-3 py-2 text-xs leading-relaxed font-light text-[#1C191F] transition-colors hover:border-[#3A1456] hover:bg-[#EFE9DF]"
                 >
                   {starter}
                 </a>
@@ -93,7 +93,7 @@ export default function WhatsAppQuickChat() {
               {/* Custom Message Form */}
               <form
                 onSubmit={handleCustomSubmit}
-                className="mt-3 border-t border-[#9A7234]/20 pt-3"
+                className="mt-3 border-t border-[#E2D9C9] pt-3"
               >
                 <label htmlFor="wa-custom-msg" className="sr-only">
                   Custom WhatsApp message
@@ -104,11 +104,11 @@ export default function WhatsAppQuickChat() {
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder="Write your date, venue, or guest count..."
-                  className="w-full rounded-[4px] border border-[#9A7234]/35 bg-white px-3 py-2 text-xs font-light text-ink-primary placeholder:text-ink-muted/60 focus:border-kumkum focus:outline-none"
+                  className="w-full rounded-[4px] border border-[#E2D9C9] bg-white px-3 py-2 text-xs font-light text-[#1C191F] placeholder:text-[#5B5263]/60 focus:border-[#3A1456] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#C5A059]/45 bg-[#1A120B] px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#8F2D1E]"
+                  className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#C8A44D]/45 bg-[#3A1456] px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F8F5F0] transition-colors hover:bg-[#4A1D6D]"
                 >
                   <span>Send on WhatsApp</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -119,10 +119,10 @@ export default function WhatsAppQuickChat() {
         )}
       </AnimatePresence>
 
-      {/* Circular Espresso + Gold Trigger + Hover Pill Label */}
+      {/* Circular Aubergine + Antique Gold Trigger + Hover Label */}
       <div className="group flex items-center gap-3">
         {!open && (
-          <span className="pointer-events-none hidden translate-x-2 rounded-[4px] border border-[#CFA65B]/70 bg-teak px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-silk opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+          <span className="pointer-events-none hidden translate-x-2 rounded-[4px] border border-[#C8A44D]/65 bg-[#1A0E24] px-3 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F8F5F0] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
             Chat on WhatsApp
           </span>
         )}
@@ -135,7 +135,7 @@ export default function WhatsAppQuickChat() {
           whileHover={{ scale: 1.07 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: "spring", stiffness: 360, damping: 22 }}
-          className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-[#C5A059]/70 bg-[#1A120B] text-[#D4AF37] shadow-lg transition-colors duration-200 hover:bg-[#C5A059] hover:text-[#1A120B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B]"
+          className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-[#C8A44D]/75 bg-[#1A0E24] text-[#C8A44D] shadow-lg transition-colors duration-200 hover:bg-[#C8A44D] hover:text-[#1A0E24] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A44D]"
         >
           {open ? (
             <X className="h-5 w-5" />

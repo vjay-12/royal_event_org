@@ -63,7 +63,7 @@ export default function Hero() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#1A120B] pt-[74px]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#1A0E24] pt-[74px]"
     >
       {/* Full-Bleed 5-Image Background Slideshow */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -90,16 +90,16 @@ export default function Hero() {
           );
         })}
 
-        {/* Left-Side Espresso Gradient Scrim for Stationary Copy Legibility */}
+        {/* Deep Aubergine Gradient Scrim for Stationary Copy Legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#1A120B]/95 via-[#1A120B]/65 to-transparent"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#1A0E24]/85 via-[#1A0E24]/60 to-[#1A0E24]/45"
         />
 
         {/* Subtle Vertical Vignette for Navbar Contrast & Bottom Controls */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#1A120B]/65 via-transparent to-[#1A120B]/80 lg:from-[#1A120B]/55 lg:to-[#1A120B]/70"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#1A0E24]/50 via-transparent to-[#1A0E24]/70"
         />
       </div>
 
@@ -111,13 +111,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE }}
-            className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#CFA65B] sm:text-xs"
+            className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#DFC47B] sm:text-xs"
           >
             &mdash; ROYAL EVENT ORGANIZER &middot; VELLORE, TAMIL NADU
           </motion.div>
 
           {/* Curtain-Mask Display Headline (Bodoni Moda Fluid Scale) */}
-          <h1 className="mt-2.5 font-serif text-[clamp(2.1rem,4.5vw,4.5rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:mt-3">
+          <h1 className="mt-2.5 font-serif text-[clamp(2.1rem,4.5vw,4.5rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[#F8F5F0] sm:mt-3">
             {HEADLINE_LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <motion.span
@@ -132,7 +132,7 @@ export default function Hero() {
                 >
                   {i === 1 ? (
                     <>
-                      Our <em className="italic text-[#CFA65B]">Royal</em>{" "}
+                      Our <em className="italic text-[#C8A44D]">Royal</em>{" "}
                       Responsibility
                     </>
                   ) : (
@@ -148,7 +148,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
-            className="mt-3.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#CFA65B] sm:text-xs"
+            className="mt-3.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#DFC47B] sm:text-xs"
           >
             ONE TEAM &middot; ONE BUDGET &middot; NO STRESS
           </motion.p>
@@ -158,7 +158,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.45, ease: EASE }}
-            className="mt-3 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base"
+            className="mt-3 max-w-lg text-sm leading-relaxed font-light text-[#F8F5F0]/90 sm:text-base"
           >
             Across Vellore and Tamil Nadu, we unite architectural Muhurtham
             mandaps, feast hospitality, corporate events, Mangala Vathiyam, and
@@ -175,7 +175,7 @@ export default function Hero() {
           >
             <a
               href="#package"
-              className="group inline-flex items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417] sm:text-xs"
+              className="group inline-flex items-center gap-2 rounded-[4px] border border-[#C8A44D]/60 bg-[#3A1456] px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F8F5F0] transition-colors hover:bg-[#4A1D6D] sm:text-xs"
             >
               <span>EXPLORE PACKAGE &middot; ₹2.99L</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -183,10 +183,10 @@ export default function Hero() {
 
             <a
               href="#lookbook"
-              className="group inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/60 px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F7F1E5] transition-colors hover:border-[#CFA65B] hover:bg-[#CFA65B]/10 sm:text-xs"
+              className="group inline-flex items-center gap-2 rounded-[4px] border border-[#C8A44D]/60 bg-[#1A0E24]/45 px-5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F8F5F0] transition-colors hover:border-[#C8A44D] hover:bg-[#241433]/80 sm:text-xs"
             >
               <span>BROWSE LOOKBOOK</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#CFA65B] transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#C8A44D] transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </motion.div>
         </div>
@@ -208,20 +208,20 @@ export default function Hero() {
               aria-selected={isActive}
               aria-label={`View slide ${slide.num}: ${slide.label}`}
               onClick={() => setActiveIndex(idx)}
-              className="group flex cursor-pointer flex-col items-start gap-1.5 rounded-[3px] py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B]/80"
+              className="group flex cursor-pointer flex-col items-start gap-1.5 rounded-[3px] py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A44D]/80"
             >
               <span
                 className={`font-sans text-[10px] tracking-[0.18em] tabular-nums transition-colors duration-300 ${
                   isActive
-                    ? "font-medium text-[#CFA65B]"
-                    : "text-[#EDE3D2]/55 group-hover:text-[#F7F1E5]"
+                    ? "font-medium text-[#C8A44D]"
+                    : "text-[#F8F5F0]/60 group-hover:text-[#F8F5F0]"
                 }`}
               >
                 {slide.num}
               </span>
-              <span className="block h-[2px] w-7 overflow-hidden rounded-[2px] bg-[#F7F1E5]/20 sm:w-9">
+              <span className="block h-[2px] w-7 overflow-hidden rounded-[2px] bg-[#F8F5F0]/20 sm:w-9">
                 <span
-                  className={`block h-full bg-[#CFA65B] transition-all duration-500 ease-out ${
+                  className={`block h-full bg-[#C8A44D] transition-all duration-500 ease-out ${
                     isActive
                       ? "w-full opacity-100"
                       : "w-0 opacity-0 group-hover:w-1/2 group-hover:opacity-60"

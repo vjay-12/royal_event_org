@@ -89,17 +89,17 @@ export default function TestimonialsMarquee() {
     <section
       id="stories"
       aria-label="Family Stories"
-      className="scroll-mt-20 overflow-hidden border-b border-brass-light/30 bg-sand py-16 md:py-24"
+      className="scroll-mt-20 overflow-hidden border-b border-[#E2D9C9] bg-[#F8F5F0] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-7 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E2D9C9] pb-7 md:flex-row md:items-end">
           <div>
-            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#8F6D24]">
               07 · Family Stories
             </span>
-            <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink-primary sm:text-4xl lg:text-[2.85rem]">
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#1C191F] sm:text-4xl lg:text-[2.85rem]">
               Trusted Across{" "}
-              <em className="italic text-kumkum">Generations</em>
+              <em className="italic text-[#3A1456]">Generations</em>
             </h2>
           </div>
 
@@ -108,9 +108,9 @@ export default function TestimonialsMarquee() {
               href={CONTACT_DETAILS.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-b border-brass-light pb-1 text-xs font-medium tracking-[0.18em] uppercase text-ink-primary transition-colors hover:border-kumkum hover:text-kumkum"
+              className="inline-flex items-center gap-2 border-b border-[#8F6D24] pb-1 text-xs font-medium tracking-[0.18em] uppercase text-[#1C191F] transition-colors hover:border-[#3A1456] hover:text-[#3A1456]"
             >
-              <MapPin className="h-3.5 w-3.5 text-kumkum" />
+              <MapPin className="h-3.5 w-3.5 text-[#3A1456]" />
               <span>Google Business Profile (5.0 &#9733;)</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -121,7 +121,7 @@ export default function TestimonialsMarquee() {
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label="Previous family testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-brass-light/50 bg-[#FBF8F2] text-ink-primary transition-colors hover:border-kumkum hover:bg-kumkum hover:text-silk"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#E2D9C9] bg-[#EFE9DF] text-[#1C191F] transition-colors hover:border-[#3A1456] hover:bg-[#3A1456] hover:text-[#F8F5F0]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -129,7 +129,7 @@ export default function TestimonialsMarquee() {
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label="Next family testimonial"
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-brass-light/50 bg-[#FBF8F2] text-ink-primary transition-colors hover:border-kumkum hover:bg-kumkum hover:text-silk"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#E2D9C9] bg-[#EFE9DF] text-[#1C191F] transition-colors hover:border-[#3A1456] hover:bg-[#3A1456] hover:text-[#F8F5F0]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -183,11 +183,11 @@ export default function TestimonialsMarquee() {
                   e.preventDefault();
                 }
               }}
-              className="flex min-h-[268px] w-[300px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-kumkum sm:min-h-[276px] sm:w-[372px] sm:p-6"
+              className="flex min-h-[268px] w-[300px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-[#E2D9C9] bg-[#EFE9DF]/65 p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A1456] sm:min-h-[276px] sm:w-[372px] sm:p-6"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}
-                <div className="flex items-center justify-between gap-3 border-b border-brass-light/20 pb-3">
+                <div className="flex items-center justify-between gap-3 border-b border-[#E2D9C9] pb-3">
                   <div
                     className="flex items-center gap-1"
                     aria-label={`${story.rating} out of 5 stars`}
@@ -195,33 +195,33 @@ export default function TestimonialsMarquee() {
                     {Array.from({ length: story.rating }).map((_, sIdx) => (
                       <Star
                         key={sIdx}
-                        className="h-3.5 w-3.5 fill-brass-light text-brass-light"
+                        className="h-3.5 w-3.5 fill-[#C8A44D] text-[#C8A44D]"
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-kumkum">
+                  <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#3A1456]">
                     {story.occasion}
                   </span>
                 </div>
 
-                <blockquote className="mt-3.5 line-clamp-4 font-serif text-lg leading-[1.48] italic text-ink-primary sm:text-[1.18rem]">
+                <blockquote className="mt-3.5 line-clamp-4 font-serif text-lg leading-[1.48] italic text-[#1C191F] sm:text-[1.18rem]">
                   “{story.quote}”
                 </blockquote>
                 {story.highlightNote && (
-                  <p className="mt-2 text-[11px] leading-snug font-normal tracking-[0.02em] text-ink-muted">
+                  <p className="mt-2 text-[11px] leading-snug font-normal tracking-[0.02em] text-[#5B5263]">
                     {story.highlightNote}
                   </p>
                 )}
               </div>
 
-              <div className="mt-4 border-t border-brass-light/20 pt-3">
-                <div className="text-sm font-medium text-ink-primary">
+              <div className="mt-4 border-t border-[#E2D9C9] pt-3">
+                <div className="text-sm font-medium text-[#1C191F]">
                   {story.family}
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium tracking-[0.16em] uppercase">
-                  <span className="text-ink-muted">{story.location}</span>
-                  <span className="inline-flex items-center gap-1 text-vaazhai">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span className="text-[#5B5263]">{story.location}</span>
+                  <span className="inline-flex items-center gap-1 text-[#3A1456]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#8F6D24]" />
                     <span>Verified Celebration</span>
                   </span>
                 </div>

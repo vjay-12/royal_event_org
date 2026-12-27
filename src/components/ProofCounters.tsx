@@ -59,7 +59,7 @@ function AnimatedStatNumber({
   }, [active, target, delayMs]);
 
   return (
-    <div className="font-serif text-4xl font-normal tracking-[-0.02em] text-[#9A7234] tabular-nums md:text-5xl">
+    <div className="font-serif text-4xl font-normal tracking-[-0.02em] text-[#3A1456] tabular-nums md:text-5xl">
       <span className="tabular-nums">
         {displayValue.toLocaleString("en-IN")}
       </span>
@@ -76,9 +76,9 @@ export default function ProofCounters() {
     <div
       ref={containerRef}
       aria-label="Track Record Metrics"
-      className="mt-12 border-t border-[#9A7234]/25 pt-10"
+      className="mt-12 border-t border-[#E2D9C9] pt-10"
     >
-      <div className="grid grid-cols-1 divide-y divide-[#9A7234]/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[#E2D9C9] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {PROOF_STATS.map((stat, idx) => (
           <motion.div
             key={stat.label}
@@ -99,7 +99,7 @@ export default function ProofCounters() {
               active={isInView}
               delayMs={idx * 120}
             />
-            <p className="mt-2 text-[11px] font-medium tracking-[0.18em] uppercase text-[#665B52]">
+            <p className="mt-2 text-[11px] font-medium tracking-[0.18em] uppercase text-[#1C191F]">
               {stat.label}
             </p>
           </motion.div>
