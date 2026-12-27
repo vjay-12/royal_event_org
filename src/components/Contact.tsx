@@ -142,7 +142,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-16 overflow-hidden bg-[#F7F1E5] py-20 text-[#211B18] lg:py-24"
+      className="relative scroll-mt-16 overflow-hidden bg-[#F7F1E5] pt-20 pb-12 text-[#211B18] lg:pt-24 lg:pb-14"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 px-6 lg:grid-cols-12 lg:gap-12">
         {/* Left Column — Editorial Promise & Studio Ledger */}

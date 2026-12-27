@@ -3,6 +3,7 @@
 import Contact from "@/components/Contact";
 import InstagramGlyph from "@/components/InstagramGlyph";
 import ReoLogo from "@/components/ReoLogo";
+import StudioLocationMap from "@/components/StudioLocationMap";
 import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import WhatsAppQuickChat from "@/components/WhatsAppQuickChat";
 import { CONTACT_DETAILS } from "@/data/showcaseData";
@@ -13,9 +14,10 @@ export default function ContactFooter() {
       {/* 07A. Animated 5-Card Horizontal Scrolling Family Stories */}
       <TestimonialsMarquee />
 
-      {/* 07B. Interactive Celebration Brief & Aged Teakwood Brand Footer */}
+      {/* 07B. Interactive Celebration Brief & Studio Map */}
       <footer className="bg-[#F7F1E5] text-[#211B18]">
         <Contact />
+        <StudioLocationMap />
 
         {/* Aged Teakwood Bottom Brand / Copyright / Social Footer */}
         <div className="border-t border-brass-dark/30 bg-teak py-10 text-silk">
