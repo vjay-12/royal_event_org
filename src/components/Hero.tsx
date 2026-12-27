@@ -161,9 +161,9 @@ export default function Hero() {
             className="mt-3 max-w-lg text-sm leading-relaxed font-light text-[#EDE3D2]/90 sm:text-base"
           >
             Across Vellore and Tamil Nadu, we unite architectural Muhurtham
-            mandaps, up to 700-guest feast hospitality, corporate events,
-            Mangala Vathiyam, and milestone birthday craft under a single
-            accountable team&mdash;all-inclusive from ₹2.99L.
+            mandaps, feast hospitality, corporate events, Mangala Vathiyam, and
+            milestone birthday craft under a single accountable
+            team&mdash;all-inclusive from ₹2.99L.
           </motion.p>
 
           {/* Side-by-Side CTAs */}
