@@ -25,6 +25,7 @@ const SPEED_PX_PER_SEC = 38;
 
 export default function TestimonialsMarquee() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const wasDraggedRef = useRef(false);
   const x = useMotionValue(0);
 
   const [loopWidth, setLoopWidth] = useState(0);
@@ -141,19 +142,35 @@ export default function TestimonialsMarquee() {
           style={{ x }}
           drag="x"
           dragMomentum={false}
-          onDragStart={() => setIsDragging(true)}
+          onDragStart={() => {
+            wasDraggedRef.current = true;
+            setIsDragging(true);
+          }}
           onDragEnd={() => {
             setIsDragging(false);
             if (loopWidth > 0) {
               x.set(wrapX(x.get(), loopWidth));
             }
+            window.setTimeout(() => {
+              wasDraggedRef.current = false;
+            }, 80);
           }}
           className="flex w-max gap-6 px-5 sm:px-8"
         >
           {MARQUEE_ITEMS.map((story, idx) => (
-            <article
+            <a
               key={`${story.family}-${idx}`}
-              className="flex w-[310px] shrink-0 flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-6 sm:w-[372px] sm:p-7"
+              href={story.reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              draggable={false}
+              aria-label={`Read Google review by ${story.family} (${story.location})`}
+              onClick={(e) => {
+                if (wasDraggedRef.current) {
+                  e.preventDefault();
+                }
+              }}
+              className="flex w-[310px] shrink-0 cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-brass-light/40 bg-[#FBF8F2] p-6 sm:w-[372px] sm:p-7"
             >
               <div>
                 {/* Star Rating + Occasion Tag */}
@@ -191,7 +208,7 @@ export default function TestimonialsMarquee() {
                   </span>
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </motion.div>
       </div>

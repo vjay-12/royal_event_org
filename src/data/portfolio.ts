@@ -36,6 +36,7 @@ export interface FamilyStory {
   occasion: string;
   location: string;
   rating: number;
+  reviewUrl: string;
 }
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
@@ -324,43 +325,55 @@ export const WEDDING_PACKAGE_ITEMS: PackageLineItem[] = [
 
 export const FAMILY_STORIES: FamilyStory[] = [
   {
+    family: "Jana Priya",
+    location: "VELLORE",
+    occasion: "GOOGLE REVIEW",
     quote:
-      "From the 6 AM dawn Muhurtham floral mandapam to the banana-leaf breakfast for 200 relatives, our family stayed completely relaxed while every ritual ran on time.",
-    family: "Sundaram & Meenakshi Family",
-    occasion: "Muhurtham & Temple Mandapam",
-    location: "Vellore",
+      "I haven't seen such a wonderful organising ever. This team had a nice cooperation among themselves and handled everything from welcoming to sending off guests in a nice manner. The price is also too low and food was awesome. They are customising as per our interest. Totally loved their organising. Thank you Royal Event Organizer for making our spl day even more spl.",
     rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/VUtayv9K8zGfnZTG7",
   },
   {
+    family: "Parthi Deva",
+    location: "RANIPET",
+    occasion: "GOOGLE REVIEW",
     quote:
-      "Guests walked through the peach fairy-light corridor into the LED lotus wing reception stage and immediately asked who designed the hall.",
-    family: "Praveen & Kavya",
-    occasion: "Grand Reception & Stage Craft",
-    location: "Tamil Nadu",
+      "Had a wonderful experience with Royal Events Organizer! They handled everything seamlessly from decoration to catering and guest management. The team was very professional, responsive, and ensured we enjoyed our event stress-free. Highly recommended for any special occasion!",
     rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/Vsmti3wH1pTzrsy18",
   },
   {
+    family: "Sree",
+    location: "VELLORE",
+    occasion: "GOOGLE REVIEW",
     quote:
-      "Having one team handle the 400-guest dinner, five refreshment stalls, Mangala Vathiyam, mini-bus shuttle, and 400 return gifts kept our budget transparent and stress-free.",
-    family: "Karthikeyan & Nithya Family",
-    occasion: "Complete Wedding Package",
-    location: "Kanchipuram",
+      "One of the best Events Organizer, everything is good and affordable price, very very decent person Mr P.Athithan",
     rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/6G3bEKhkL4jK2WXNA",
   },
   {
-    quote:
-      "They transformed our daughter Krithvika’s first birthday into a butterfly storybook—custom cutouts, marquee letters, and dessert pedestals finished hours before guests arrived.",
-    family: "Aravind & Sneha",
-    occasion: "1st Year Birthday Celebration",
-    location: "Vellore",
+    family: "Ponmudi Vasanthi",
+    location: "KANCHIPURAM",
+    occasion: "GOOGLE REVIEW",
+    quote: "Excellent event planner, good communication, affordable price",
     rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/1LhFtGz7Tuse6Wz68",
   },
   {
-    quote:
-      "The live Chenda Melam procession brought unforgettable energy to our sangeet and reception entrance, backed by courteous uniformed dining staff throughout the night.",
-    family: "Vignesh & Deepika",
-    occasion: "Sangeet & Family Hospitality",
-    location: "Ranipet",
+    family: "Rajalakashmi Yadav",
+    location: "VELLORE",
+    occasion: "GOOGLE REVIEW",
+    quote: "Price is affordable. Good quality items. Customer service is good.",
     rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/iHRw1gYGsULhtwwa6",
+  },
+  {
+    family: "Nandhakumar",
+    location: "RANIPET",
+    occasion: "GOOGLE REVIEW",
+    quote:
+      "ராயல் ஈவன்ட் ரியலி சூப்பராக செய்து கொடுத்தீங்க அண்ணா நன்றி அண்ணா — Royal event very very super",
+    rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/nx9rRmMGa95uk9L26",
   },
 ];
