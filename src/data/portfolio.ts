@@ -113,7 +113,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
   {
     id: "wed-1",
-    src: "/images/receptions/grand-wed.webp",
+    src: "/images/receptions/reception-grand-wed-05.webp",
     width: 1920,
     height: 1080,
     category: "wedding",
@@ -236,11 +236,11 @@ export const CELEBRATION_CHAPTERS: CelebrationChapter[] = [
     subtitle: "Percussion Welcomes • Live Stalls • Folk Energy",
     description:
       "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral rings, interactive beverage and chaat stalls, and seamless stage transitions.",
-    image: "/images/milestones/milestone-chenda-melam-01.webp",
-    imageWidth: 1080,
-    imageHeight: 1080,
-    imageAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
-    imageClass: "h-full w-full object-cover object-[50%_28%]",
+    image: "/images/haldi-mehendi-sangeet/mehendi-bridal-closeup-01.jpg",
+    imageWidth: 545,
+    imageHeight: 407,
+    imageAlt: "Close-up of traditional bridal mehendi cone application on hands resting over velvet cushion under warm lights",
+    imageClass: "h-full w-full object-cover object-center",
     highlights: ["Chenda Melam Processions", "5 Live Refreshment Stalls", "Botanical & Ring Backdrops"],
   },
   {

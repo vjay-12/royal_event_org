@@ -124,16 +124,9 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
     imageClass: "h-full w-full scale-[1.06] object-cover object-center",
     galleryPhotos: [
       {
-        src: "/images/hero/entrance-corridor-01.webp",
-        alt: "Fairy-lit peach silk reception corridor with brass chandeliers and classical floral urns",
-        caption: "Entrance & Walkway",
-        width: 1079,
-        height: 1080,
-      },
-      {
         src: "/images/receptions/reception-violet-wings-01.webp",
         alt: "Royal violet draped reception stage with LED lotus wings and floral borders",
-        caption: "Reception Stage",
+        caption: "Royal Violet Wings Stage",
         width: 1080,
         height: 788,
         imageClass: "h-full w-full scale-[1.06] object-cover object-center",
@@ -151,6 +144,41 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         caption: "Champagne Lighting",
         width: 1080,
         height: 600,
+      },
+      {
+        src: "/images/receptions/reception-lilac-waves-04.webp",
+        alt: "Pastel lilac pleated drapery with sculptural floral wave frames",
+        caption: "Pastel Lilac Stage",
+        width: 1020,
+        height: 566,
+      },
+      {
+        src: "/images/receptions/reception-grand-wed-05.webp",
+        alt: "Peacock-teal velvet reception stage with illuminated lotus wings and crystal chandeliers",
+        caption: "Grand Teal Lotus Stage",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/images/receptions/reception-stage-hp-06.jpeg",
+        alt: "Crimson and metallic gold pleated reception stage with HP monogram crest",
+        caption: "Gold HP Monogram Stage",
+        width: 4096,
+        height: 1872,
+      },
+      {
+        src: "/images/receptions/reception-stage-sj-07.jpeg",
+        alt: "Plum velvet reception stage with hanging jasmine canopies and twin chandeliers",
+        caption: "Jasmine Canopy SJ Stage",
+        width: 4096,
+        height: 1872,
+      },
+      {
+        src: "/images/receptions/reception-stage-wed-08.webp",
+        alt: "Ivory chrysanthemum floral arch stage with antique carved settee",
+        caption: "Classic PK Floral Stage",
+        width: 1080,
+        height: 688,
       },
     ],
     deliverablePillars: [
@@ -200,10 +228,18 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "High-spirited pre-wedding gatherings animated by Chenda Melam processions, bright floral ring arches, botanical green walls, interactive beverage & chaat stalls, and rhythmic sound setups.",
     culturalNote:
       "Haldi, Nalangu, and Sangeet evenings set the emotional warmth for both families meeting for the first time. We pair vibrant South Indian folk energy with stain-conscious surface prep and effortless snack hospitality.",
-    previewImage: "/images/milestones/milestone-chenda-melam-01.webp",
-    previewAlt: "Traditional percussion Chenda Melam welcome on wedding stage",
-    imageClass: "h-full w-full object-cover object-[50%_28%]",
+    previewImage: "/images/haldi-mehendi-sangeet/mehendi-bridal-closeup-01.jpg",
+    previewAlt:
+      "Close-up of traditional bridal mehendi cone application on hands resting over velvet cushion under warm lights",
+    imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
+      {
+        src: "/images/haldi-mehendi-sangeet/mehendi-bridal-closeup-01.jpg",
+        alt: "Close-up of traditional bridal mehendi application over velvet bolster",
+        caption: "Bridal Mehendi Artistry",
+        width: 545,
+        height: 407,
+      },
       {
         src: "/images/milestones/milestone-chenda-melam-01.webp",
         alt: "Live Chenda Melam drummers welcoming couple onto floral celebration stage",
@@ -225,13 +261,6 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
         caption: "Pastel Sangeet Framing",
         width: 1020,
         height: 566,
-      },
-      {
-        src: "/images/hero/entrance-corridor-01.webp",
-        alt: "Warm illuminated drapery walkway welcoming families into evening festivities",
-        caption: "Evening Walkway",
-        width: 1079,
-        height: 1080,
       },
     ],
     deliverablePillars: [
