@@ -93,7 +93,7 @@ export default function TestimonialsMarquee() {
 
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href={CONTACT_DETAILS.googleBusinessUrl}
+              href={CONTACT_DETAILS.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border-b border-brass-light pb-1 text-xs font-medium tracking-[0.18em] uppercase text-ink-primary transition-colors hover:border-kumkum hover:text-kumkum"
