@@ -5,6 +5,7 @@ import {
   animate,
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
 } from "framer-motion";
 import {
@@ -24,14 +25,25 @@ const CARD_STEP = 396; // 372px card + 24px gap
 const SPEED_PX_PER_SEC = 38;
 
 export default function TestimonialsMarquee() {
+  const marqueeContainerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const wasDraggedRef = useRef(false);
   const x = useMotionValue(0);
 
+  const isInView = useInView(marqueeContainerRef, { once: true, amount: 0.3 });
+  const [canAutoScroll, setCanAutoScroll] = useState(false);
   const [loopWidth, setLoopWidth] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isStepping, setIsStepping] = useState(false);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const timer = window.setTimeout(() => {
+      setCanAutoScroll(true);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [isInView]);
 
   useEffect(() => {
     const measure = () => {
@@ -52,7 +64,7 @@ export default function TestimonialsMarquee() {
   };
 
   useAnimationFrame((_, delta) => {
-    if (isHovered || isDragging || isStepping || loopWidth <= 0) return;
+    if (!canAutoScroll || isHovered || isDragging || isStepping || loopWidth <= 0) return;
     const next = x.get() - (SPEED_PX_PER_SEC * delta) / 1000;
     x.set(wrapX(next, loopWidth));
   });
@@ -129,8 +141,9 @@ export default function TestimonialsMarquee() {
       {/* Vertical 9:16 Celebration Reels & Moments */}
       <VideoStories />
 
-      {/* Seamless 5-Card Horizontal Scrolling Marquee Track */}
+      {/* Seamless 6-Card Horizontal Scrolling Marquee Track */}
       <div
+        ref={marqueeContainerRef}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsHovered(true)}

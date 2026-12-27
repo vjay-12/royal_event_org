@@ -325,6 +325,14 @@ export const WEDDING_PACKAGE_ITEMS: PackageLineItem[] = [
 
 export const FAMILY_STORIES: FamilyStory[] = [
   {
+    family: "Rajalakashmi Yadav",
+    location: "VELLORE",
+    occasion: "GOOGLE REVIEW",
+    quote: "Price is affordable. Good quality items. Customer service is good.",
+    rating: 5,
+    reviewUrl: "https://maps.app.goo.gl/iHRw1gYGsULhtwwa6",
+  },
+  {
     family: "Jana Priya",
     location: "VELLORE",
     occasion: "GOOGLE REVIEW",
@@ -359,14 +367,6 @@ export const FAMILY_STORIES: FamilyStory[] = [
       "One of the best Events Organizer, everything is good and affordable price, very very decent person Mr P.Athithan",
     rating: 5,
     reviewUrl: "https://maps.app.goo.gl/6G3bEKhkL4jK2WXNA",
-  },
-  {
-    family: "Rajalakashmi Yadav",
-    location: "VELLORE",
-    occasion: "GOOGLE REVIEW",
-    quote: "Price is affordable. Good quality items. Customer service is good.",
-    rating: 5,
-    reviewUrl: "https://maps.app.goo.gl/iHRw1gYGsULhtwwa6",
   },
   {
     family: "Ponmudi Vasanthi",
