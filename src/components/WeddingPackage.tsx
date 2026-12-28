@@ -1,11 +1,13 @@
 "use client";
 
-import { ReactNode, useCallback, useState } from "react";
+import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
 import { useModalBackClose } from "@/hooks/useModalBackClose";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const POPOVER_EASE = [0.16, 1, 0.3, 1] as const;
+const HOVER_CLOSE_DELAY_MS = 60;
 
 interface PackagePillar {
   num: string;
@@ -74,23 +76,122 @@ const PACKAGE_PILLARS: PackagePillar[] = [
   },
 ];
 
+function PopoverContent({
+  pillar,
+  onNavigate,
+  onClose,
+  showCloseButton = false,
+}: {
+  pillar: PackagePillar;
+  onNavigate: () => void;
+  onClose?: () => void;
+  showCloseButton?: boolean;
+}) {
+  return (
+    <>
+      {/* 1px Antique Gold Top Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"
+      />
+
+      <div className="flex items-start justify-between gap-3 border-b border-[#C5A059]/25 pb-3">
+        <div>
+          <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
+            PILLAR {pillar.num} &middot; INCLUDED
+          </span>
+          <h3 className="mt-1 font-serif text-xl leading-snug font-normal text-[#F7F1E5]">
+            {pillar.title}
+          </h3>
+        </div>
+
+        {showCloseButton && onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close inclusions modal"
+            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-[#C5A059]/40 text-[#EDE3D2] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
+
+      <ul className="mt-3.5 space-y-2.5">
+        {pillar.inclusions.map((bullet, bIdx) => (
+          <li
+            key={bIdx}
+            className="flex items-start gap-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/92"
+          >
+            <Check
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CFA65B]"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+            <span>{bullet}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-4 border-t border-[#C5A059]/20 pt-3">
+        <a
+          href="#contact"
+          onClick={onNavigate}
+          className="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#CFA65B] transition-colors hover:text-[#F7F1E5]"
+        >
+          <span>CHECK DATE AVAILABILITY</span>
+          <ArrowRight className="h-3 w-3" />
+        </a>
+      </div>
+    </>
+  );
+}
+
 export default function WeddingPackage() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [mobileIdx, setMobileIdx] = useState<number | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => clearCloseTimer(), [clearCloseTimer]);
+
+  const scheduleHoverClose = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setHoveredIdx(null);
+      closeTimerRef.current = null;
+    }, HOVER_CLOSE_DELAY_MS);
+  }, [clearCloseTimer]);
+
+  const openDesktopHover = useCallback(
+    (idx: number) => {
+      if (typeof window !== "undefined" && window.innerWidth < 768) return;
+      clearCloseTimer();
+      setHoveredIdx(idx);
+    },
+    [clearCloseTimer]
+  );
 
   const closeMobileModal = useCallback(() => setMobileIdx(null), []);
   useModalBackClose(mobileIdx !== null, closeMobileModal);
 
   const handleCardClick = (idx: number) => {
     if (typeof window !== "undefined" && window.innerWidth >= 768) {
+      clearCloseTimer();
       setHoveredIdx((prev) => (prev === idx ? null : idx));
     } else {
       setMobileIdx(idx);
     }
   };
 
-  const activeDesktopCard = hoveredIdx !== null ? PACKAGE_PILLARS[hoveredIdx] : null;
-  const activeMobileCard = mobileIdx !== null ? PACKAGE_PILLARS[mobileIdx] : null;
+  const activeMobileCard =
+    mobileIdx !== null ? PACKAGE_PILLARS[mobileIdx] : null;
 
   return (
     <section
@@ -142,226 +243,160 @@ export default function WeddingPackage() {
             </div>
           </motion.div>
 
-          {/* Right Column: Static 2x2 Inclusion Grid + 2x Floating Desktop Popover */}
-          <div
-            onMouseLeave={() => setHoveredIdx(null)}
-            className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7"
-          >
+          {/* Right Column: Static 2x2 Inclusion Grid with True Vertical Floating Popover */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {PACKAGE_PILLARS.map((card, idx) => {
-              const isSelected = hoveredIdx === idx || mobileIdx === idx;
+              const isActive = hoveredIdx === idx;
+              const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
+              const isLeftCol = idx % 2 === 0;
+              const isBottomRow = idx >= 2;
+
               return (
-                <motion.article
+                <div
                   key={card.num}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
-                  onMouseEnter={() => {
-                    if (
-                      typeof window !== "undefined" &&
-                      window.innerWidth >= 768
-                    ) {
-                      setHoveredIdx(idx);
-                    }
-                  }}
-                  onClick={() => handleCardClick(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleCardClick(idx);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isSelected}
-                  className="group relative flex cursor-pointer flex-col justify-between rounded-[6px] border border-[#CFA65B]/25 bg-[#261E1A] p-5 transition-colors duration-200 hover:border-[#CFA65B]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B] sm:p-5"
+                  onMouseEnter={() => openDesktopHover(idx)}
+                  onMouseLeave={scheduleHoverClose}
+                  className={`relative transition-opacity duration-300 ${
+                    isActive ? "z-30 opacity-100" : isDimmed ? "z-10 opacity-45" : "z-10 opacity-100"
+                  }`}
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
-                        <span className="text-[#CFA65B]">
-                          {card.num} &middot;{" "}
-                        </span>
-                        {card.title}
-                      </h3>
-                      <CheckCircle2
-                        aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA65B]"
-                      />
+                  <motion.article
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                    onClick={() => handleCardClick(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleCardClick(idx);
+                      } else if (e.key === "Escape") {
+                        setHoveredIdx(null);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isActive || mobileIdx === idx}
+                    className={`group flex h-full cursor-pointer flex-col justify-between rounded-[6px] border p-5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B] sm:p-5 ${
+                      isActive
+                        ? "border-[#C5A059]/80 bg-[#261E1A]"
+                        : "border-[#CFA65B]/25 bg-[#261E1A] hover:border-[#C5A059]/80"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
+                          <span className="text-[#CFA65B]">
+                            {card.num} &middot;{" "}
+                          </span>
+                          {card.title}
+                        </h3>
+                        <CheckCircle2
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA65B]"
+                        />
+                      </div>
+
+                      <p className="mt-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
+                        {card.shortSummary}
+                      </p>
                     </div>
 
-                    <p className="mt-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
-                      {card.shortSummary}
-                    </p>
-                  </div>
+                    <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]/80 transition-colors group-hover:text-[#CFA65B]">
+                      <span>Hover or tap for inclusions</span>
+                      <ChevronDown className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </motion.article>
 
-                  <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]/80 transition-colors group-hover:text-[#CFA65B]">
-                    <span>Hover or tap for inclusions</span>
-                    <ChevronDown className="h-3 w-3" aria-hidden="true" />
-                  </span>
-                </motion.article>
+                  {/* Desktop Floating Vertical Popover (Anchored Beside Active Card) */}
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        key={`popover-${card.num}`}
+                        onMouseEnter={clearCloseTimer}
+                        onMouseLeave={scheduleHoverClose}
+                        initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          transition: { duration: 0.25, ease: POPOVER_EASE },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          y: 6,
+                          scale: 0.98,
+                          transition: { duration: 0.16, ease: "easeIn" },
+                        }}
+                        role="region"
+                        aria-label={`${card.title} full inclusions`}
+                        className={`hidden md:block md:absolute md:z-30 w-[320px] sm:w-[340px] rounded-md border border-[#C5A059]/45 bg-[#1A120B]/88 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md ${
+                          isLeftCol
+                            ? "md:left-[calc(100%+12px)]"
+                            : "md:right-[calc(100%+12px)]"
+                        } ${isBottomRow ? "md:bottom-0" : "md:top-0"}`}
+                      >
+                        {/* Small Pointer Caret Facing Trigger Card */}
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute h-3 w-3 rotate-45 bg-[#1A120B] ${
+                            isLeftCol
+                              ? "-left-[7px] border-b border-l border-[#C5A059]/45"
+                              : "-right-[7px] border-t border-r border-[#C5A059]/45"
+                          } ${isBottomRow ? "bottom-7" : "top-7"}`}
+                        />
+
+                        <PopoverContent
+                          pillar={card}
+                          onNavigate={() => setHoveredIdx(null)}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
-
-            {/* Desktop (~2x Width & Height) Floating Popover Spanning Grid Area */}
-            <AnimatePresence>
-              {activeDesktopCard && hoveredIdx !== null && (
-                <motion.div
-                  key={activeDesktopCard.num}
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  role="region"
-                  aria-label={`${activeDesktopCard.title} full inclusions`}
-                  className="hidden md:flex md:flex-col md:justify-between md:absolute md:inset-0 md:z-30 rounded-[6px] border border-[#C5A059]/60 bg-[#1A120B] p-6 shadow-2xl"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-4 border-b border-[#C5A059]/25 pb-3.5">
-                      <div>
-                        <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
-                          Pillar {activeDesktopCard.num} &middot; Included in
-                          ₹2.99L Package
-                        </span>
-                        <h3 className="mt-1 font-serif text-2xl font-normal text-[#F7F1E5]">
-                          {activeDesktopCard.title}
-                        </h3>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        {PACKAGE_PILLARS.map((pillar, pIdx) => (
-                          <button
-                            key={pillar.num}
-                            type="button"
-                            onMouseEnter={() => setHoveredIdx(pIdx)}
-                            onClick={() => setHoveredIdx(pIdx)}
-                            aria-label={`Inspect ${pillar.title}`}
-                            className={`cursor-pointer rounded-[4px] border px-2 py-1 text-[10px] font-medium tracking-[0.14em] transition-colors ${
-                              pIdx === hoveredIdx
-                                ? "border-[#C5A059] bg-[#C5A059] text-[#1A120B]"
-                                : "border-[#C5A059]/30 bg-[#261E1A] text-[#CFA65B] hover:border-[#C5A059]"
-                            }`}
-                          >
-                            {pillar.num}
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          onClick={() => setHoveredIdx(null)}
-                          aria-label="Close inclusions popover"
-                          className="ml-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-[#C5A059]/35 text-[#EDE3D2] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {activeDesktopCard.inclusions.map((bullet, bIdx) => (
-                        <li
-                          key={bIdx}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/92 sm:text-sm"
-                        >
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA65B]"
-                            strokeWidth={2.2}
-                            aria-hidden="true"
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#C5A059]/20 pt-3">
-                    <span className="text-[11px] font-light text-[#EDE3D2]/75">
-                      Zero hidden vendor markups &middot; Single accountable
-                      crew
-                    </span>
-                    <a
-                      href="#contact"
-                      onClick={() => setHoveredIdx(null)}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.15em] uppercase text-[#CFA65B] transition-colors hover:text-[#F7F1E5]"
-                    >
-                      <span>Check Date Availability</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         </div>
       </div>
 
-      {/* Mobile / Touch Detail Modal (< md) */}
+      {/* Mobile / Touch Vertical Floating Modal (< md) */}
       <AnimatePresence>
         {activeMobileCard && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
             onClick={closeMobileModal}
             role="dialog"
             aria-modal="true"
             aria-label={`${activeMobileCard.title} inclusions`}
-            className="fixed inset-0 z-50 flex items-end justify-center bg-[#1A120B]/85 p-3 backdrop-blur-sm sm:items-center md:hidden"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm md:hidden"
           >
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 12, scale: 0.97 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: { duration: 0.24, ease: POPOVER_EASE },
+              }}
+              exit={{
+                opacity: 0,
+                y: 8,
+                scale: 0.98,
+                transition: { duration: 0.16, ease: "easeIn" },
+              }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-[6px] border border-[#C5A059]/60 bg-[#1A120B] p-5 text-[#F7F1E5] shadow-2xl"
+              className="relative w-[320px] max-w-full rounded-md border border-[#C5A059]/45 bg-[#1A120B]/92 p-5 text-[#F7F1E5] shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:w-[340px]"
             >
-              <div className="flex items-start justify-between gap-3 border-b border-[#C5A059]/25 pb-3.5">
-                <div>
-                  <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
-                    Pillar {activeMobileCard.num} &middot; ₹2.99L Package
-                  </span>
-                  <h3 className="mt-1 font-serif text-xl font-normal text-[#F7F1E5]">
-                    {activeMobileCard.title}
-                  </h3>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={closeMobileModal}
-                  aria-label="Close inclusions modal"
-                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-[#C5A059]/40 text-[#EDE3D2] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <ul className="mt-4 space-y-3">
-                {activeMobileCard.inclusions.map((bullet, bIdx) => (
-                  <li
-                    key={bIdx}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed font-light text-[#EDE3D2]/90"
-                  >
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA65B]"
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                    />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 border-t border-[#C5A059]/20 pt-4">
-                <a
-                  href="#contact"
-                  onClick={closeMobileModal}
-                  className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-3 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
-                >
-                  <span>BOOK DATE &amp; GET CUSTOM QUOTE</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
+              <PopoverContent
+                pillar={activeMobileCard}
+                onNavigate={closeMobileModal}
+                onClose={closeMobileModal}
+                showCloseButton
+              />
             </motion.div>
           </motion.div>
         )}
