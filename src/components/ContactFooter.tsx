@@ -21,7 +21,7 @@ export default function ContactFooter() {
 
         {/* Aged Teakwood Bottom Brand / Copyright / Social Footer */}
         <div className="border-t border-brass-dark/30 bg-teak py-10 text-silk">
-          <div className="mx-auto flex max-w-[1260px] flex-col items-center gap-4 px-5 text-center sm:px-8 lg:px-10">
+          <div className="mx-auto flex w-full max-w-[1560px] flex-col items-center gap-4 px-5 text-center sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
             <a
               href="#home"
               aria-label="Back to top — Royal Event Organizer"

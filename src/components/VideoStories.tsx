@@ -136,7 +136,7 @@ export default function VideoStories() {
   useModalBackClose(Boolean(selectedReel), closeReelModal);
 
   return (
-    <div className="mx-auto mt-10 max-w-[1260px] px-5 sm:px-8 lg:px-10">
+    <div className="mx-auto mt-10 w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-vaazhai">
           Celebration Reels &amp; Moments

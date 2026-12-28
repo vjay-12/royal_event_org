@@ -103,7 +103,7 @@ export default function Hero() {
       />
 
       {/* Stationary Left-Aligned Editorial Copy Block */}
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-74px)] w-full max-w-[1260px] flex-1 items-center px-5 pt-8 pb-20 sm:px-8 md:py-12 md:pb-16 lg:px-10">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-74px)] w-full max-w-[1560px] flex-1 items-center px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16 2xl:px-20">
         <div className="max-w-3xl lg:max-w-4xl">
           {/* Eyebrow */}
           <motion.div

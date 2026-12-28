@@ -91,7 +91,7 @@ export default function TestimonialsMarquee() {
       aria-label="Family Stories"
       className="scroll-mt-20 overflow-hidden border-b border-brass-light/30 bg-sand py-16 md:py-24"
     >
-      <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-7 md:flex-row md:items-end">
           <div>
             <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
@@ -168,7 +168,7 @@ export default function TestimonialsMarquee() {
               wasDraggedRef.current = false;
             }, 80);
           }}
-          className="flex w-max gap-6 px-5 sm:px-8"
+          className="flex w-max gap-6 px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
         >
           {MARQUEE_ITEMS.map((story, idx) => (
             <a

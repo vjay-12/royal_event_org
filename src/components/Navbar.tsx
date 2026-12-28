@@ -62,7 +62,7 @@ export default function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex h-[74px] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 lg:gap-8 lg:px-10">
+      <div className="mx-auto flex h-[74px] w-full max-w-[1560px] items-center justify-between gap-6 px-5 sm:px-8 lg:gap-8 lg:px-12 xl:px-16 2xl:px-20">
         {/* REO Crown Mark + Hairline + Two-Line Brand Typography */}
         <Link
           href="#home"

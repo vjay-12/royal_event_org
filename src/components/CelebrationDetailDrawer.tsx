@@ -40,7 +40,7 @@ export default function CelebrationDetailDrawer({
         >
           {/* Sticky Top Bar */}
           <div className="sticky top-0 z-20 border-b border-[#9A7234]/25 bg-[#F7F1E5]/95 backdrop-blur-md">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+            <div className="mx-auto flex w-full max-w-[1560px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
               <button
                 type="button"
                 onClick={onClose}
@@ -79,7 +79,7 @@ export default function CelebrationDetailDrawer({
           </div>
 
           {/* Detail Content Body */}
-          <div className="mx-auto max-w-6xl space-y-10 px-5 py-8 sm:px-8 sm:py-12">
+          <div className="mx-auto w-full max-w-[1560px] space-y-10 px-5 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-16 2xl:px-20">
             {/* Hero Cover & Editorial Overview */}
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-6">

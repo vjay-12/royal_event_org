@@ -30,7 +30,7 @@ export default function Celebrations() {
       id="celebrations"
       className="scroll-mt-20 border-b border-brass-light/30 bg-sand py-16 md:py-24"
     >
-      <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-8 md:flex-row md:items-end">
           <div>

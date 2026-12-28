@@ -70,7 +70,7 @@ export default function LookbookSection() {
       id="lookbook"
       className="scroll-mt-20 border-b border-brass-light/30 bg-silk py-16 md:py-24"
     >
-      <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         {/* Editorial Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-8 md:flex-row md:items-end">
           <div>
@@ -187,7 +187,7 @@ export default function LookbookSection() {
           >
             {/* Sticky Archive Header & Category Filter Tabs */}
             <div className="sticky top-0 z-20 border-b border-brass-light/30 bg-[#F7F1E5]/95 backdrop-blur-md">
-              <div className="mx-auto max-w-[1260px] px-5 pt-4 pb-3 sm:px-8 lg:px-10">
+              <div className="mx-auto w-full max-w-[1560px] px-5 pt-4 pb-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-kumkum">
@@ -250,7 +250,7 @@ export default function LookbookSection() {
             </div>
 
             {/* Archive Grid */}
-            <div className="mx-auto max-w-[1260px] px-5 py-10 sm:px-8 lg:px-10">
+            <div className="mx-auto w-full max-w-[1560px] px-5 py-10 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
               <motion.div
                 layout
                 className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"

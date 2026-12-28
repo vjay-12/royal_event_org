@@ -144,7 +144,7 @@ export default function Contact() {
       id="contact"
       className="relative scroll-mt-16 overflow-hidden bg-[#F7F1E5] pt-20 pb-12 text-[#211B18] lg:pt-24 lg:pb-14"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 px-6 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid w-full max-w-[1560px] grid-cols-1 items-stretch gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 xl:px-16 2xl:px-20">
         {/* Left Column — Editorial Promise & Studio Ledger */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>

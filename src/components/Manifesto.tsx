@@ -12,7 +12,7 @@ export default function Manifesto() {
       aria-label="Cultural Manifesto"
       className="scroll-mt-20 border-b border-brass-light/30 bg-sand py-16 md:py-24"
     >
-      <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="mx-auto grid w-full max-w-[1560px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 xl:px-16 2xl:px-20">
         <div className="lg:col-span-6">
           <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-brass-light">
             03 · Cultural Ethos &amp; Promise
@@ -52,7 +52,7 @@ export default function Manifesto() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1260px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <ProofCounters />
       </div>
     </section>

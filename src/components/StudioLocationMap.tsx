@@ -48,7 +48,7 @@ export default function StudioLocationMap() {
 
   return (
     <div className="bg-[#F7F1E5] pb-16 text-[#1A120B] lg:pb-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <div className="border-t border-[#9A7234]/20 pt-12 lg:pt-14">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Left Column — Embedded Google Map */}
