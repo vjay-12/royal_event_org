@@ -29,7 +29,7 @@ const HERO_SLIDES = [
   {
     num: "03",
     label: "Violet Wings Stage",
-    src: "/images/hero/violet-wings-stage-04.webp",
+    src: "/images/hero/violet-wings-stage-04_edit.jpg",
     alt: "Royal violet draped reception stage with illuminated architectural wings and fresh rose-border floristry",
   },
   {
