@@ -21,9 +21,13 @@ export default function CelebrationDetailDrawer({
   useModalBackClose(guide !== null, onClose);
 
   const buildWhatsAppUrl = (message: string) =>
-    `https://wa.me/${CONTACT_DETAILS.whatsappNumber}?text=${encodeURIComponent(
+    `https://api.whatsapp.com/send/?phone=${CONTACT_DETAILS.whatsappNumber}&text=${encodeURIComponent(
       message
     )}`;
+
+  const chapterWhatsappUrl = guide
+    ? buildWhatsAppUrl(guide.whatsappPrefill)
+    : "#";
 
   return (
     <AnimatePresence>
@@ -58,7 +62,7 @@ export default function CelebrationDetailDrawer({
 
               <div className="flex items-center gap-2.5">
                 <a
-                  href={buildWhatsAppUrl(guide.whatsappPrefill)}
+                  href={chapterWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-4 py-2 text-[11px] font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417] sm:inline-flex"
@@ -224,9 +228,7 @@ export default function CelebrationDetailDrawer({
               </div>
 
               <a
-                href={buildWhatsAppUrl(
-                  `Namaskaram Royal Event Organizer, we are interested in ${guide.title} (${guide.guestSummary}). ${guide.whatsappPrefill}`
-                )}
+                href={chapterWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"

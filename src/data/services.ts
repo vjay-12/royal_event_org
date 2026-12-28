@@ -106,7 +106,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Muhurtham & Temple Mandap celebration and would like chapter details & availability.",
+      "Hi REO, we're planning a Muhurtham & Temple Mandap celebration and would like details on Mandap & Feast execution.",
   },
   {
     num: "02",
@@ -298,7 +298,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Haldi, Mehendi & Sangeet celebration and want full chapter details.",
+      "Hi REO, we're planning a Haldi, Mehendi & Sangeet celebration and would like details on Decor, Percussion & Hospitality.",
   },
   {
     num: "04",
@@ -380,7 +380,7 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Milestone Birthday / 1st Year Party and want full chapter details.",
+      "Hi REO, we're planning a Milestone Birthday / 1st Year Party and would like details on Stage Styling & Hospitality.",
   },
   {
     num: "05",
@@ -462,6 +462,6 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       },
     ],
     whatsappPrefill:
-      "Hi REO, we're planning a Corporate Event / Gala and would like full production details.",
+      "Hi REO, we're planning a Corporate Event / Gala and would like details on Production & Banquet execution.",
   },
 ];
