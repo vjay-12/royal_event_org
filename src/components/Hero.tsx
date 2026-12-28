@@ -48,27 +48,24 @@ const HERO_SLIDES = [
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex, isPaused]);
+  }, []);
 
   return (
     <section
       id="home"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#1A120B] pt-[74px]"
     >
-      {/* Full-Bleed 5-Image Background Slideshow */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      {/* Right-Framed 5-Image Background Slideshow */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-0 w-full overflow-hidden lg:left-[34%] lg:w-[66%]">
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;
+          const isEntrance = idx === 0;
           return (
             <div
               key={slide.src}
@@ -81,27 +78,35 @@ export default function Hero() {
                 src={slide.src}
                 alt={slide.alt}
                 fill
-                priority={idx === 0}
-                loading={idx === 0 ? "eager" : "eager"}
-                sizes="100vw"
-                className="h-full w-full object-cover object-center"
+                priority
+                loading="eager"
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className={`h-full w-full object-cover object-center opacity-100 ${
+                  isEntrance ? "-rotate-[1.2deg] scale-[1.06]" : ""
+                }`}
               />
             </div>
           );
         })}
 
-        {/* Left-Side Espresso Gradient Scrim for Stationary Copy Legibility */}
+        {/* Desktop Left-Edge Horizontal Blend into #1A120B */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#1A120B]/95 via-[#1A120B]/65 to-transparent"
+          className="pointer-events-none absolute inset-0 z-[2] hidden bg-gradient-to-r from-[#1A120B] from-5% via-[#1A120B]/75 via-25% to-transparent to-55% lg:block"
         />
 
-        {/* Subtle Vertical Vignette for Navbar Contrast & Bottom Controls */}
+        {/* Mobile Vertical Gradient for Crisp Text Legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#1A120B]/65 via-transparent to-[#1A120B]/80 lg:from-[#1A120B]/55 lg:to-[#1A120B]/70"
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#1A120B] via-[#1A120B]/85 to-[#1A120B]/35 lg:hidden"
         />
       </div>
+
+      {/* Subtle Top & Bottom Editorial Vignette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#1A120B]/50 via-transparent to-[#1A120B]/65"
+      />
 
       {/* Stationary Left-Aligned Editorial Copy Block */}
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-74px)] w-full max-w-[1260px] flex-1 items-center px-5 pt-8 pb-20 sm:px-8 md:py-12 md:pb-16 lg:px-10">
