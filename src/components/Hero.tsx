@@ -28,18 +28,12 @@ const HERO_SLIDES = [
   },
   {
     num: "03",
-    label: "Monogram Reception",
-    src: "/images/hero/sj-reception-stage-03.webp",
-    alt: "Grand plum and ivory monogrammed reception stage with hanging jasmine canopies and twin crystal chandeliers",
-  },
-  {
-    num: "04",
     label: "Violet Wings Stage",
     src: "/images/hero/violet-wings-stage-04.webp",
     alt: "Royal violet draped reception stage with illuminated architectural wings and fresh rose-border floristry",
   },
   {
-    num: "05",
+    num: "04",
     label: "Milestone Celebrations",
     src: "/images/hero/butterfly-birthday-05.webp",
     alt: "Bespoke pastel butterfly first-birthday stage with glowing marquee letters and organic balloon garlands",
