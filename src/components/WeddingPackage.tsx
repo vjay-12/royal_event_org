@@ -167,7 +167,7 @@ export default function WeddingPackage() {
         <div className="flex flex-col justify-between gap-5 pb-6 md:flex-row md:items-end">
           <div>
             <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#C5A059]">
-              06 &middot; TURNKEY WEDDING LEDGER
+              TURNKEY WEDDING LEDGER
             </span>
 
             <h2 className="mt-2 font-serif text-3xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-4xl lg:text-[2.85rem]">

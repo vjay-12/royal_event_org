@@ -95,7 +95,7 @@ export default function TestimonialsMarquee() {
         <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-7 md:flex-row md:items-end">
           <div>
             <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
-              07 · Family Stories
+              Family Stories
             </span>
             <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink-primary sm:text-4xl lg:text-[2.85rem]">
               Trusted Across{" "}

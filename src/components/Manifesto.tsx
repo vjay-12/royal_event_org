@@ -15,7 +15,7 @@ export default function Manifesto() {
       <div className="mx-auto grid w-full max-w-[1560px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12 xl:px-16 2xl:px-20">
         <div className="lg:col-span-6">
           <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-brass-light">
-            03 · Cultural Ethos &amp; Promise
+            Cultural Ethos &amp; Promise
           </span>
           <div className="mt-3 overflow-hidden">
             <motion.h2

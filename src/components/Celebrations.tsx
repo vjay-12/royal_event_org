@@ -35,7 +35,7 @@ export default function Celebrations() {
         <div className="flex flex-col justify-between gap-6 border-b border-brass-light/35 pb-8 md:flex-row md:items-end">
           <div>
             <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-kumkum">
-              04 · Celebration Chapters
+              Celebration Chapters
             </span>
             <div className="mt-2 overflow-hidden">
               <motion.h2

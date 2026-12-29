@@ -149,7 +149,7 @@ export default function Contact() {
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#8F2D1E]">
-              07 &middot; PRIVATE CONSULTATION
+              PRIVATE CONSULTATION
             </p>
 
             <h2 className="mt-3 font-serif text-4xl leading-[1.1] font-normal tracking-[-0.02em] text-[#211B18] sm:text-5xl">
