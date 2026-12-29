@@ -118,10 +118,10 @@ export const CELEBRATION_GUIDES: CelebrationGuide[] = [
       "Architectural lotus reliefs, pleated velvet and silk drapery, glowing entrance corridors, DJ & hall lighting, five live refreshment stalls, and up to 700-guest grand reception dinner execution.",
     culturalNote:
       "A reception stage is where every family portrait lives for generations. We tune stage width, velvet sofa elevation, chandelier glow, and dining hall flow so both the welcome walk and the 700-guest feast feel effortless.",
-    previewImage: "/images/receptions/reception-violet-wings-01.webp",
+    previewImage: "/images/receptions/reception-stage-sj-07.jpeg",
     previewAlt:
       "Royal violet draped reception stage with illuminated LED lotus wings and crimson-pink florals",
-    imageClass: "h-full w-full scale-[1.06] object-cover object-center",
+    imageClass: "h-full w-full object-cover object-center",
     galleryPhotos: [
       {
         src: "/images/receptions/reception-violet-wings-01.webp",
