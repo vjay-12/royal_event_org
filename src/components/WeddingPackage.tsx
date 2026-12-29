@@ -19,7 +19,7 @@ interface PackagePillar {
   num: string;
   title: string;
   inclusions: string[];
-  photos: [PillarPhoto, PillarPhoto, PillarPhoto];
+  photos: PillarPhoto[];
 }
 
 const PACKAGE_PILLARS: PackagePillar[] = [
@@ -42,9 +42,21 @@ const PACKAGE_PILLARS: PackagePillar[] = [
         alt: "Grand draped peach silk entrance corridor illuminated with chandeliers",
       },
       {
+        src: "/images/muhurtham/muhurtham-manavarai-02.webp",
+        alt: "Traditional Vaazhai Maram four-pillar Manavarai with brass lamps",
+      },
+      {
+        src: "/images/muhurtham/muhurtham-garland-03.webp",
+        alt: "Layered jasmine and marigold garland temple mandap arch",
+      },
+      {
         src: "/images/package/traditions-aarti-return-gifts.webp",
         alt: "Curated Seer Varisai aarti platters and traditional return gift presentation",
         objectPosition: "object-[50%_62%]",
+      },
+      {
+        src: "/images/hero/temple-mandap-02.webp",
+        alt: "Sacred temple-pillar Muhurtham mandap setup with brass lamps and florals",
       },
     ],
   },
@@ -75,6 +87,21 @@ const PACKAGE_PILLARS: PackagePillar[] = [
         alt: "Formal grand ballroom banquet table setup with chandelier lighting",
         objectPosition: "object-center",
       },
+      {
+        src: "/images/corporate/corporate-gala-stage-01.webp",
+        alt: "Structured round-table feast dining hall coordinated by hospitality crew",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/receptions/reception-stage-sj-07.jpeg",
+        alt: "Grand Kalyana Mandapam hall prepared for 700-guest dining & reception",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/package/traditions-aarti-return-gifts.webp",
+        alt: "Curated welcome platters, sweets and fruit trays at the hospitality desk",
+        objectPosition: "object-[50%_62%]",
+      },
     ],
   },
   {
@@ -100,6 +127,21 @@ const PACKAGE_PILLARS: PackagePillar[] = [
       {
         src: "/images/receptions/reception-grand-wed-05.webp",
         alt: "Peacock-teal illuminated reception stage tuned for 4K portraits",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/receptions/reception-champagne-drapes-03.webp",
+        alt: "Warm champagne fairy-light reception stage lighting & antique seating",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/hero/violet-wings-stage-04_edit.jpg",
+        alt: "Architectural LED lotus wings reception stage illuminated for evening coverage",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/lookbook/lookbook-floral-ring-arch-02.webp",
+        alt: "Portrait floral ring archway and glowing stage lighting installation",
         objectPosition: "object-center",
       },
     ],
@@ -129,18 +171,46 @@ const PACKAGE_PILLARS: PackagePillar[] = [
         alt: "Curated Seer Varisai aarti plates and guest return gift coordination",
         objectPosition: "object-[50%_62%]",
       },
+      {
+        src: "/images/receptions/reception-lotus-canopy-02.webp",
+        alt: "Sculptural ivory lotus stage coordinated end-to-end by single REO crew",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/receptions/reception-stage-hp-06.jpeg",
+        alt: "Crimson and metallic-gold monogram stage with full floor coordination",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/receptions/reception-lilac-waves-04.webp",
+        alt: "Pastel lilac draped reception set executed seamlessly on schedule",
+        objectPosition: "object-center",
+      },
     ],
   },
 ];
 
 export default function WeddingPackage() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [photoIndex, setPhotoIndex] = useState(0);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [isInstantReset, setIsInstantReset] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
+  const activePillar = PACKAGE_PILLARS[activeIndex];
+  const totalPhotos = activePillar.photos.length;
+  const activeDot = trackIndex % totalPhotos;
+  const loopPhotos = [...activePillar.photos, ...activePillar.photos.slice(0, 3)];
 
   const selectPillar = useCallback((idx: number) => {
     setActiveIndex(idx);
-    setPhotoIndex(0);
+    setIsInstantReset(true);
+    setTrackIndex(0);
+  }, []);
+
+  const jumpToPhoto = useCallback((idx: number) => {
+    setIsInstantReset(false);
+    setTrackIndex(idx);
   }, []);
 
   // 3-second automatic pillar cycling (pauses on hover/focus/click)
@@ -148,23 +218,31 @@ export default function WeddingPackage() {
     if (isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % PACKAGE_PILLARS.length);
-      setPhotoIndex(0);
+      setIsInstantReset(true);
+      setTrackIndex(0);
     }, PILLAR_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isPaused]);
 
-  // 2-second automatic photo carousel advance inside active pillar
+  // 2-second automatic photo carousel advance inside active pillar (pauses on photo hover)
   useEffect(() => {
+    if (isCarouselPaused) return;
     const timer = window.setInterval(() => {
-      setPhotoIndex((prev) => (prev + 1) % 3);
+      setIsInstantReset(false);
+      setTrackIndex((prev) => (prev >= totalPhotos ? 1 : prev + 1));
     }, PHOTO_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex]);
+  }, [activeIndex, isCarouselPaused, totalPhotos]);
 
-  const activePillar = PACKAGE_PILLARS[activeIndex];
-  const orderedPhotos = [0, 1, 2].map(
-    (offset) => activePillar.photos[(photoIndex + offset) % 3]
-  );
+  // Seamlessly loop from trailing clone cards back to index 0
+  useEffect(() => {
+    if (trackIndex < totalPhotos) return;
+    const resetTimer = window.setTimeout(() => {
+      setIsInstantReset(true);
+      setTrackIndex(0);
+    }, 560);
+    return () => window.clearTimeout(resetTimer);
+  }, [trackIndex, totalPhotos]);
 
   return (
     <section
@@ -201,11 +279,15 @@ export default function WeddingPackage() {
         {/* Interactive Region (Row 2 Cards + Row 3 Detail Panel) */}
         <div
           onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onMouseLeave={() => {
+            setIsPaused(false);
+            setIsCarouselPaused(false);
+          }}
           onFocus={() => setIsPaused(true)}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget)) {
               setIsPaused(false);
+              setIsCarouselPaused(false);
             }
           }}
         >
@@ -297,19 +379,27 @@ export default function WeddingPackage() {
                   </ul>
                 </div>
 
-                {/* Right Column: 3-Photo Strip with 2s Auto-Scroll */}
-                <div className="lg:col-span-7">
+                {/* Right Column: Sliding Horizontal Gallery Carousel with 2s Auto-Scroll */}
+                <div
+                  className="lg:col-span-7"
+                  onMouseEnter={() => setIsCarouselPaused(true)}
+                  onMouseLeave={() => setIsCarouselPaused(false)}
+                >
                   {/* Mobile Single-Card Slide View (< sm) */}
-                  <div className="overflow-hidden rounded-[6px] sm:hidden">
+                  <div className="overflow-hidden rounded-md sm:hidden">
                     <motion.div
-                      animate={{ x: `-${photoIndex * 100}%` }}
-                      transition={{ duration: 0.45, ease: EASE }}
+                      animate={{ x: `-${trackIndex * 100}%` }}
+                      transition={
+                        isInstantReset
+                          ? { duration: 0 }
+                          : { duration: 0.52, ease: EASE }
+                      }
                       className="flex"
                     >
-                      {activePillar.photos.map((photo) => (
+                      {loopPhotos.map((photo, idx) => (
                         <div
-                          key={photo.src}
-                          className="w-full shrink-0 overflow-hidden rounded-[6px] border border-[#C5A059]/30 bg-[#1A120B]"
+                          key={`${activePillar.num}-mobile-${idx}`}
+                          className="w-full shrink-0 overflow-hidden rounded-md border border-[#C5A059]/35 bg-[#1A120B]"
                         >
                           <div className="relative aspect-[4/3] w-full overflow-hidden">
                             <Image
@@ -328,38 +418,52 @@ export default function WeddingPackage() {
                     </motion.div>
                   </div>
 
-                  {/* Tablet & Desktop 3-Photo Portrait Strip (>= sm) */}
-                  <div className="hidden grid-cols-3 gap-3 sm:grid">
-                    {orderedPhotos.map((photo, slotIdx) => {
-                      const actualIdx = (photoIndex + slotIdx) % 3;
-                      const isFeaturedSlot = slotIdx === 0;
-                      return (
-                        <motion.button
-                          key={`${activePillar.num}-${photo.src}`}
-                          layout
-                          type="button"
-                          onClick={() => setPhotoIndex(actualIdx)}
-                          aria-label={`View photo ${actualIdx + 1}: ${photo.alt}`}
-                          transition={{ duration: 0.4, ease: EASE }}
-                          className={`group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[6px] border bg-[#1A120B] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
-                            isFeaturedSlot
-                              ? "border-[#C5A059]/75 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
-                              : "border-[#C5A059]/25 opacity-85 hover:opacity-100"
-                          }`}
-                        >
-                          <Image
-                            src={photo.src}
-                            alt={photo.alt}
-                            fill
-                            loading="eager"
-                            sizes="(max-width: 1024px) 28vw, 18vw"
-                            className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
-                              photo.objectPosition ?? "object-center"
-                            }`}
-                          />
-                        </motion.button>
-                      );
-                    })}
+                  {/* Tablet & Desktop 3-Visible Sliding Track (>= sm) */}
+                  <div className="hidden overflow-hidden sm:block">
+                    <div className="-mx-2">
+                      <motion.div
+                        animate={{ x: `-${(trackIndex * 100) / 3}%` }}
+                        transition={
+                          isInstantReset
+                            ? { duration: 0 }
+                            : { duration: 0.52, ease: EASE }
+                        }
+                        className="flex"
+                      >
+                        {loopPhotos.map((photo, idx) => {
+                          const normalizedIdx = idx % totalPhotos;
+                          const isLeadingCard = normalizedIdx === activeDot;
+                          return (
+                            <div
+                              key={`${activePillar.num}-slide-${idx}`}
+                              className="w-1/3 shrink-0 px-2"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => jumpToPhoto(normalizedIdx)}
+                                aria-label={`View photo ${normalizedIdx + 1}: ${photo.alt}`}
+                                className={`group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-md border bg-[#1A120B] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                                  isLeadingCard
+                                    ? "border-[#C5A059]/75 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                                    : "border-[#C5A059]/30 opacity-90 hover:opacity-100"
+                                }`}
+                              >
+                                <Image
+                                  src={photo.src}
+                                  alt={photo.alt}
+                                  fill
+                                  loading="eager"
+                                  sizes="(max-width: 1024px) 28vw, 18vw"
+                                  className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                                    photo.objectPosition ?? "object-center"
+                                  }`}
+                                />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </motion.div>
+                    </div>
                   </div>
 
                   {/* Dot Indicators + GALLERY · AUTO-SCROLLING Caption */}
@@ -369,16 +473,16 @@ export default function WeddingPackage() {
                       aria-label={`${activePillar.title} photos`}
                       className="flex items-center gap-2"
                     >
-                      {[0, 1, 2].map((dotIdx) => {
-                        const isCurrent = photoIndex === dotIdx;
+                      {activePillar.photos.map((_, dotIdx) => {
+                        const isCurrent = activeDot === dotIdx;
                         return (
                           <button
                             key={dotIdx}
                             type="button"
                             role="tab"
                             aria-selected={isCurrent}
-                            aria-label={`Show photo ${dotIdx + 1} of 3`}
-                            onClick={() => setPhotoIndex(dotIdx)}
+                            aria-label={`Show photo ${dotIdx + 1} of ${totalPhotos}`}
+                            onClick={() => jumpToPhoto(dotIdx)}
                             className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 focus:outline-none ${
                               isCurrent
                                 ? "w-4 bg-[#C5A059]"
@@ -389,7 +493,7 @@ export default function WeddingPackage() {
                       })}
                     </div>
                     <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#C5A059]/75">
-                      GALLERY &middot; AUTO-SCROLLING
+                      GALLERY &middot; {isCarouselPaused ? "PAUSED" : "AUTO-SCROLLING"}
                     </span>
                   </div>
                 </div>
