@@ -42,8 +42,9 @@ const PACKAGE_PILLARS: PackagePillar[] = [
         alt: "Grand draped peach silk entrance corridor illuminated with chandeliers",
       },
       {
-        src: "/images/muhurtham/muhurtham-manavarai-02.webp",
-        alt: "Traditional Vaazhai Maram four-pillar Manavarai with brass lamps",
+        src: "/images/package/traditions-aarti-return-gifts.webp",
+        alt: "Curated Seer Varisai aarti platters and traditional return gift presentation",
+        objectPosition: "object-[50%_62%]",
       },
     ],
   },
@@ -60,16 +61,19 @@ const PACKAGE_PILLARS: PackagePillar[] = [
     ],
     photos: [
       {
+        src: "/images/package/feast-veg-banana-leaf.webp",
+        alt: "Authentic vegetarian banana-leaf wedding virundhu with paneer masala, biryani, parotta and sweets",
+        objectPosition: "object-center",
+      },
+      {
+        src: "/images/package/feast-nonveg-banana-leaf.webp",
+        alt: "Grand non-vegetarian mutton biryani banana-leaf feast with chicken 65, fish fry and curry",
+        objectPosition: "object-center",
+      },
+      {
         src: "/images/corporate/corporate-banquet-hall-02.webp",
         alt: "Formal grand ballroom banquet table setup with chandelier lighting",
-      },
-      {
-        src: "/images/receptions/reception-stage-sj-07.jpeg",
-        alt: "Grand Kalyana Mandapam hall prepared for 700-guest dining & reception",
-      },
-      {
-        src: "/images/corporate/corporate-gala-stage-01.webp",
-        alt: "Structured round-table feast dining hall coordinated by hospitality crew",
+        objectPosition: "object-center",
       },
     ],
   },
@@ -84,6 +88,11 @@ const PACKAGE_PILLARS: PackagePillar[] = [
     ],
     photos: [
       {
+        src: "/images/package/entertainment-dj-console.webp",
+        alt: "Live DJ mixing console, dual-platter deck and illuminated reception sound setup",
+        objectPosition: "object-[50%_78%]",
+      },
+      {
         src: "/images/milestones/milestone-chenda-melam-01.webp",
         alt: "Live traditional Mangala Vathiyam and Chenda Melam procession on stage",
         objectPosition: "object-[50%_25%]",
@@ -91,10 +100,7 @@ const PACKAGE_PILLARS: PackagePillar[] = [
       {
         src: "/images/receptions/reception-grand-wed-05.webp",
         alt: "Peacock-teal illuminated reception stage tuned for 4K portraits",
-      },
-      {
-        src: "/images/receptions/reception-champagne-drapes-03.webp",
-        alt: "Warm champagne fairy-light reception stage lighting & seating",
+        objectPosition: "object-center",
       },
     ],
   },
@@ -109,16 +115,19 @@ const PACKAGE_PILLARS: PackagePillar[] = [
     ],
     photos: [
       {
+        src: "/images/package/crew-bouncers-security.webp",
+        alt: "Uniformed REO event security and bouncers crew stationed at reception entrance",
+        objectPosition: "object-[50%_22%]",
+      },
+      {
         src: "/images/haldi-mehendi-sangeet/mehendi-bridal-closeup-01.jpg",
         alt: "Bridal styling and traditional henna craftsmanship",
+        objectPosition: "object-center",
       },
       {
-        src: "/images/receptions/reception-lotus-canopy-02.webp",
-        alt: "Sculptural lotus stage coordinated end-to-end by single REO crew",
-      },
-      {
-        src: "/images/receptions/reception-stage-hp-06.jpeg",
-        alt: "Gold and crimson pleated reception stage with full floor management",
+        src: "/images/package/traditions-aarti-return-gifts.webp",
+        alt: "Curated Seer Varisai aarti plates and guest return gift coordination",
+        objectPosition: "object-[50%_62%]",
       },
     ],
   },
@@ -332,7 +341,7 @@ export default function WeddingPackage() {
                           onClick={() => setPhotoIndex(actualIdx)}
                           aria-label={`View photo ${actualIdx + 1}: ${photo.alt}`}
                           transition={{ duration: 0.4, ease: EASE }}
-                          className={`group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-[6px] border bg-[#1A120B] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                          className={`group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[6px] border bg-[#1A120B] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                             isFeaturedSlot
                               ? "border-[#C5A059]/75 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
                               : "border-[#C5A059]/25 opacity-85 hover:opacity-100"
