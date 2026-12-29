@@ -1,406 +1,394 @@
 "use client";
 
-import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
-import { useModalBackClose } from "@/hooks/useModalBackClose";
+import { ArrowRight, Check } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const POPOVER_EASE = [0.16, 1, 0.3, 1] as const;
-const HOVER_CLOSE_DELAY_MS = 60;
+const PILLAR_INTERVAL_MS = 3000;
+const PHOTO_INTERVAL_MS = 2000;
+
+interface PillarPhoto {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
 
 interface PackagePillar {
   num: string;
   title: string;
-  shortSummary: ReactNode;
-  inclusions: ReactNode[];
+  inclusions: string[];
+  photos: [PillarPhoto, PillarPhoto, PillarPhoto];
 }
 
 const PACKAGE_PILLARS: PackagePillar[] = [
   {
     num: "01",
     title: "Mandap, Entry & Traditions",
-    shortSummary: "Temple pillars, floral stage & traditional welcome setup.",
     inclusions: [
-      "Architectural temple pillars & traditional Muhurtham mandapam",
-      "Fresh floral stage backdrop & custom reception stage styling",
-      "Grand entrance arch, Vaazhai Maram & traditional welcome setup",
+      "Architectural temple pillars & Muhurtham mandapam",
+      "Fresh floral stage backdrop & custom reception styling",
+      "Grand entrance arch, Vaazhai Maram & welcome setup",
       "Brass lamps, Kuthuvilakku & sacred ritual table arrangement",
+    ],
+    photos: [
+      {
+        src: "/images/muhurtham/temple-bg-01.webp",
+        alt: "Golden temple pillar Muhurtham mandapam with fresh marigold garlands",
+      },
+      {
+        src: "/images/hero/entrance-corridor-01.webp",
+        alt: "Grand draped peach silk entrance corridor illuminated with chandeliers",
+      },
+      {
+        src: "/images/muhurtham/muhurtham-manavarai-02.webp",
+        alt: "Traditional Vaazhai Maram four-pillar Manavarai with brass lamps",
+      },
     ],
   },
   {
     num: "02",
     title: "Dining & Feast Hospitality",
-    shortSummary: (
-      <>
-        700-guest split (
-        <strong className="font-medium text-[#CFA65B]">
-          500 Reception + 200 Muhurtham
-        </strong>
-        ) dining &amp; live counters.
-      </>
-    ),
     inclusions: [
-      <>
-        <strong className="font-medium text-[#CFA65B]">
-          700-guest split:
-        </strong>{" "}
-        500 Reception + 200 Muhurtham dining service
-      </>,
-      "Veg & Non-Veg menus (South Indian, North Indian & Chinese options)",
-      "Live buffet counters & fresh evening snacks station",
-      "Traditional banana-leaf service coordination & uniformed dining staff",
+      "700-guest split: 500 Reception + 200 Muhurtham dining service",
+      "Authentic Pure Veg & Non-Veg multi-cuisine menus",
+      "South Indian traditional, North Indian & Chinese live options",
+      "Interactive live buffet counters & evening snack stations",
+      "Fresh welcome drinks, traditional dessert & beverage bar",
+      "Uniformed banana-leaf service coordination & trained catering staff",
+    ],
+    photos: [
+      {
+        src: "/images/corporate/corporate-banquet-hall-02.webp",
+        alt: "Formal grand ballroom banquet table setup with chandelier lighting",
+      },
+      {
+        src: "/images/receptions/reception-stage-sj-07.jpeg",
+        alt: "Grand Kalyana Mandapam hall prepared for 700-guest dining & reception",
+      },
+      {
+        src: "/images/corporate/corporate-gala-stage-01.webp",
+        alt: "Structured round-table feast dining hall coordinated by hospitality crew",
+      },
     ],
   },
   {
     num: "03",
     title: "Photo, Video & Entertainment",
-    shortSummary: "4K coverage, live Nadaswaram & reception sound.",
     inclusions: [
       "4K cinematic photography & videography coverage",
       "Traditional live Nadaswaram / Mangala Vathiyam ensemble",
       "Professional reception DJ, sound system & stage lighting",
       "Dedicated candid & family portrait coordination",
     ],
+    photos: [
+      {
+        src: "/images/milestones/milestone-chenda-melam-01.webp",
+        alt: "Live traditional Mangala Vathiyam and Chenda Melam procession on stage",
+        objectPosition: "object-[50%_25%]",
+      },
+      {
+        src: "/images/receptions/reception-grand-wed-05.webp",
+        alt: "Peacock-teal illuminated reception stage tuned for 4K portraits",
+      },
+      {
+        src: "/images/receptions/reception-champagne-drapes-03.webp",
+        alt: "Warm champagne fairy-light reception stage lighting & seating",
+      },
+    ],
   },
   {
     num: "04",
     title: "Styling, Crew & Coordination",
-    shortSummary: "One accountable team handling everything on-site.",
     inclusions: [
       "Bridal makeup & styling coordination",
       "Trained bouncers & guest safety / crowd management",
       "End-to-end single-team on-site event coordination",
       "Curated return gifts arrangement & guest hospitality desk",
     ],
+    photos: [
+      {
+        src: "/images/haldi-mehendi-sangeet/mehendi-bridal-closeup-01.jpg",
+        alt: "Bridal styling and traditional henna craftsmanship",
+      },
+      {
+        src: "/images/receptions/reception-lotus-canopy-02.webp",
+        alt: "Sculptural lotus stage coordinated end-to-end by single REO crew",
+      },
+      {
+        src: "/images/receptions/reception-stage-hp-06.jpeg",
+        alt: "Gold and crimson pleated reception stage with full floor management",
+      },
+    ],
   },
 ];
 
-function PopoverContent({
-  pillar,
-  onNavigate,
-  onClose,
-  showCloseButton = false,
-}: {
-  pillar: PackagePillar;
-  onNavigate: () => void;
-  onClose?: () => void;
-  showCloseButton?: boolean;
-}) {
-  return (
-    <>
-      {/* 1px Antique Gold Top Hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"
-      />
-
-      <div className="flex items-start justify-between gap-3 border-b border-[#C5A059]/25 pb-3">
-        <div>
-          <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
-            PILLAR {pillar.num} &middot; INCLUDED
-          </span>
-          <h3 className="mt-1 font-serif text-xl leading-snug font-normal text-[#F7F1E5]">
-            {pillar.title}
-          </h3>
-        </div>
-
-        {showCloseButton && onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close inclusions modal"
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-[#C5A059]/40 text-[#EDE3D2] transition-colors hover:bg-[#8F2D1E] hover:text-[#F7F1E5]"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
-
-      <ul className="mt-3.5 space-y-2.5">
-        {pillar.inclusions.map((bullet, bIdx) => (
-          <li
-            key={bIdx}
-            className="flex items-start gap-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/92"
-          >
-            <Check
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#CFA65B]"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            />
-            <span>{bullet}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-4 border-t border-[#C5A059]/20 pt-3">
-        <a
-          href="#contact"
-          onClick={onNavigate}
-          className="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#CFA65B] transition-colors hover:text-[#F7F1E5]"
-        >
-          <span>CHECK DATE AVAILABILITY</span>
-          <ArrowRight className="h-3 w-3" />
-        </a>
-      </div>
-    </>
-  );
-}
-
 export default function WeddingPackage() {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [mobileIdx, setMobileIdx] = useState<number | null>(null);
-  const closeTimerRef = useRef<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const clearCloseTimer = useCallback(() => {
-    if (closeTimerRef.current !== null) {
-      window.clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
+  const selectPillar = useCallback((idx: number) => {
+    setActiveIndex(idx);
+    setPhotoIndex(0);
   }, []);
 
-  useEffect(() => () => clearCloseTimer(), [clearCloseTimer]);
+  // 3-second automatic pillar cycling (pauses on hover/focus/click)
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PACKAGE_PILLARS.length);
+      setPhotoIndex(0);
+    }, PILLAR_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
 
-  const scheduleHoverClose = useCallback(() => {
-    clearCloseTimer();
-    closeTimerRef.current = window.setTimeout(() => {
-      setHoveredIdx(null);
-      closeTimerRef.current = null;
-    }, HOVER_CLOSE_DELAY_MS);
-  }, [clearCloseTimer]);
+  // 2-second automatic photo carousel advance inside active pillar
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % 3);
+    }, PHOTO_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [activeIndex]);
 
-  const openDesktopHover = useCallback(
-    (idx: number) => {
-      if (typeof window !== "undefined" && window.innerWidth < 768) return;
-      clearCloseTimer();
-      setHoveredIdx(idx);
-    },
-    [clearCloseTimer]
+  const activePillar = PACKAGE_PILLARS[activeIndex];
+  const orderedPhotos = [0, 1, 2].map(
+    (offset) => activePillar.photos[(photoIndex + offset) % 3]
   );
-
-  const closeMobileModal = useCallback(() => setMobileIdx(null), []);
-  useModalBackClose(mobileIdx !== null, closeMobileModal);
-
-  const handleCardClick = (idx: number) => {
-    if (typeof window !== "undefined" && window.innerWidth >= 768) {
-      clearCloseTimer();
-      setHoveredIdx((prev) => (prev === idx ? null : idx));
-    } else {
-      setMobileIdx(idx);
-    }
-  };
-
-  const activeMobileCard =
-    mobileIdx !== null ? PACKAGE_PILLARS[mobileIdx] : null;
 
   return (
     <section
       id="package"
-      className="scroll-mt-20 border-y border-[#CFA65B]/20 bg-[#1D1714] py-16 text-[#F7F1E5] lg:py-20"
+      className="scroll-mt-20 border-y border-[#C5A059]/20 bg-[#1A120B] py-12 text-[#F7F1E5] lg:py-14"
     >
       <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Price Anchor & Action */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.65, ease: EASE }}
-            className="lg:col-span-5"
-          >
-            <span className="text-xs font-medium tracking-[0.18em] uppercase text-[#CFA65B]">
+        {/* Row 1 — Compact Header Bar */}
+        <div className="flex flex-col justify-between gap-5 pb-6 md:flex-row md:items-end">
+          <div>
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#C5A059]">
               06 &middot; TURNKEY WEDDING LEDGER
             </span>
 
-            <h2 className="mt-3 font-serif text-4xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-5xl lg:text-6xl">
-              Starts From <em className="italic text-[#CFA65B]">₹2.99L</em>
+            <h2 className="mt-2 font-serif text-3xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F7F1E5] sm:text-4xl lg:text-[2.85rem]">
+              Starts From <em className="italic text-[#C5A059]">₹2.99L</em>
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed font-light text-[#EDE3D2]/85 sm:text-base">
-              For up to 700 guests (
-              <strong className="font-medium text-[#CFA65B]">
-                500 Reception + 200 Muhurtham
-              </strong>
-              )&mdash;complete single-team execution across Vellore, itemized and
-              stress-free.
+            <p className="mt-2 text-xs leading-relaxed font-light text-[#EDE3D2]/85 sm:text-sm">
+              Up to 700 guests (500 Reception + 200 Muhurtham) &mdash; complete
+              single-team execution.
             </p>
+          </div>
 
-            <div className="mt-7">
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-6 py-3.5 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
-              >
-                <span>BOOK DATE &amp; GET CUSTOM QUOTE</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </div>
+          <a
+            href="#contact"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-[4px] bg-[#8F2D1E] px-5 py-3 text-xs font-medium tracking-[0.15em] uppercase text-[#F7F1E5] transition-colors hover:bg-[#762417]"
+          >
+            <span>BOOK DATE &amp; GET CUSTOM QUOTE</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </div>
 
-            <div className="mt-3.5">
-              <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#CFA65B]/35 bg-[#CFA65B]/10 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]">
-                <Check className="h-3.5 w-3.5 text-[#CFA65B]" />
-                <span>ZERO HIDDEN VENDOR MARKUPS</span>
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Static 2x2 Inclusion Grid with True Vertical Floating Popover */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-            {PACKAGE_PILLARS.map((card, idx) => {
-              const isActive = hoveredIdx === idx;
-              const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
-              const isLeftCol = idx % 2 === 0;
-              const isBottomRow = idx >= 2;
-
+        {/* Interactive Region (Row 2 Cards + Row 3 Detail Panel) */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsPaused(false);
+            }
+          }}
+        >
+          {/* Row 2 — 4 Horizontal Pillar Selector Cards */}
+          <div
+            role="tablist"
+            aria-label="Turnkey wedding package pillars"
+            className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+          >
+            {PACKAGE_PILLARS.map((pillar, idx) => {
+              const isActive = activeIndex === idx;
               return (
-                <div
-                  key={card.num}
-                  onMouseEnter={() => openDesktopHover(idx)}
-                  onMouseLeave={scheduleHoverClose}
-                  className={`relative transition-opacity duration-300 ${
-                    isActive ? "z-30 opacity-100" : isDimmed ? "z-10 opacity-45" : "z-10 opacity-100"
+                <button
+                  key={pillar.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onMouseEnter={() => selectPillar(idx)}
+                  onClick={() => selectPillar(idx)}
+                  className={`relative flex cursor-pointer flex-col justify-between rounded-[6px] border p-4 text-left transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] sm:p-5 ${
+                    isActive
+                      ? "border-[#C5A059] bg-[#C5A059]/10 shadow-[0_0_24px_rgba(197,160,89,0.14)]"
+                      : "border-[#C5A059]/20 bg-[#21170E]/60 hover:border-[#C5A059]/50"
                   }`}
                 >
-                  <motion.article
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
-                    onClick={() => handleCardClick(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleCardClick(idx);
-                      } else if (e.key === "Escape") {
-                        setHoveredIdx(null);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={isActive || mobileIdx === idx}
-                    className={`group flex h-full cursor-pointer flex-col justify-between rounded-[6px] border p-5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA65B] sm:p-5 ${
-                      isActive
-                        ? "border-[#C5A059]/80 bg-[#261E1A]"
-                        : "border-[#CFA65B]/25 bg-[#261E1A] hover:border-[#C5A059]/80"
+                  <span
+                    className={`text-xs font-medium tracking-[0.12em] tabular-nums transition-colors duration-300 ${
+                      isActive ? "text-[#C5A059]" : "text-[#C5A059]/65"
                     }`}
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-serif text-lg leading-snug font-normal text-[#F7F1E5]">
-                          <span className="text-[#CFA65B]">
-                            {card.num} &middot;{" "}
-                          </span>
-                          {card.title}
-                        </h3>
-                        <CheckCircle2
-                          aria-hidden="true"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA65B]"
-                        />
-                      </div>
+                    {pillar.num} &middot;
+                  </span>
+                  <h3
+                    className={`mt-2 font-serif text-base leading-snug font-normal transition-colors duration-300 sm:text-lg ${
+                      isActive ? "text-[#F7F1E5]" : "text-[#EDE3D2]/80"
+                    }`}
+                  >
+                    {pillar.title}
+                  </h3>
 
-                      <p className="mt-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/80 sm:text-sm">
-                        {card.shortSummary}
-                      </p>
-                    </div>
-
-                    <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[#CFA65B]/80 transition-colors group-hover:text-[#CFA65B]">
-                      <span>Hover or tap for inclusions</span>
-                      <ChevronDown className="h-3 w-3" aria-hidden="true" />
-                    </span>
-                  </motion.article>
-
-                  {/* Desktop Floating Vertical Popover (Anchored Beside Active Card) */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.div
-                        key={`popover-${card.num}`}
-                        onMouseEnter={clearCloseTimer}
-                        onMouseLeave={scheduleHoverClose}
-                        initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          scale: 1,
-                          transition: { duration: 0.25, ease: POPOVER_EASE },
-                        }}
-                        exit={{
-                          opacity: 0,
-                          y: 6,
-                          scale: 0.98,
-                          transition: { duration: 0.16, ease: "easeIn" },
-                        }}
-                        role="region"
-                        aria-label={`${card.title} full inclusions`}
-                        className={`hidden md:block md:absolute md:z-30 w-[320px] sm:w-[340px] rounded-md border border-[#C5A059]/45 bg-[#1A120B]/88 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md ${
-                          isLeftCol
-                            ? "md:left-[calc(100%+12px)]"
-                            : "md:right-[calc(100%+12px)]"
-                        } ${isBottomRow ? "md:bottom-0" : "md:top-0"}`}
-                      >
-                        {/* Small Pointer Caret Facing Trigger Card */}
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute h-3 w-3 rotate-45 bg-[#1A120B] ${
-                            isLeftCol
-                              ? "-left-[7px] border-b border-l border-[#C5A059]/45"
-                              : "-right-[7px] border-t border-r border-[#C5A059]/45"
-                          } ${isBottomRow ? "bottom-7" : "top-7"}`}
-                        />
-
-                        <PopoverContent
-                          pillar={card}
-                          onNavigate={() => setHoveredIdx(null)}
-                        />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                  {/* Bottom-Center Gold Caret / Indicator Dot */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-[1px] left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-t-full bg-[#C5A059] transition-opacity duration-300 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
+
+          {/* Row 3 — Inline Detail Panel */}
+          <div className="mt-4 rounded-lg border border-[#C5A059]/25 bg-[#21170E]/75 p-5 sm:p-6 lg:p-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePillar.num}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.3, ease: EASE }}
+                role="tabpanel"
+                aria-label={`${activePillar.title} inclusions`}
+                className="grid grid-cols-1 items-center gap-6 lg:min-h-[268px] lg:grid-cols-12 lg:gap-10"
+              >
+                {/* Left Column: Pillar Inclusions Bullets */}
+                <div className="lg:col-span-5">
+                  <h3 className="font-serif text-xl leading-snug font-normal text-[#F7F1E5] sm:text-2xl">
+                    {activePillar.title} Inclusions
+                  </h3>
+                  <p className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-[#C5A059]">
+                    INCLUDED IN ₹2.99L PACKAGE
+                  </p>
+
+                  <ul className="mt-4 space-y-2.5">
+                    {activePillar.inclusions.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-xs leading-relaxed font-light text-[#EDE3D2]/92 sm:text-sm"
+                      >
+                        <Check
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C5A059]"
+                          strokeWidth={2.2}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Right Column: 3-Photo Strip with 2s Auto-Scroll */}
+                <div className="lg:col-span-7">
+                  {/* Mobile Single-Card Slide View (< sm) */}
+                  <div className="overflow-hidden rounded-[6px] sm:hidden">
+                    <motion.div
+                      animate={{ x: `-${photoIndex * 100}%` }}
+                      transition={{ duration: 0.45, ease: EASE }}
+                      className="flex"
+                    >
+                      {activePillar.photos.map((photo) => (
+                        <div
+                          key={photo.src}
+                          className="w-full shrink-0 overflow-hidden rounded-[6px] border border-[#C5A059]/30 bg-[#1A120B]"
+                        >
+                          <div className="relative aspect-[4/3] w-full overflow-hidden">
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              loading="eager"
+                              sizes="90vw"
+                              className={`object-cover ${
+                                photo.objectPosition ?? "object-center"
+                              }`}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </motion.div>
+                  </div>
+
+                  {/* Tablet & Desktop 3-Photo Portrait Strip (>= sm) */}
+                  <div className="hidden grid-cols-3 gap-3 sm:grid">
+                    {orderedPhotos.map((photo, slotIdx) => {
+                      const actualIdx = (photoIndex + slotIdx) % 3;
+                      const isFeaturedSlot = slotIdx === 0;
+                      return (
+                        <motion.button
+                          key={`${activePillar.num}-${photo.src}`}
+                          layout
+                          type="button"
+                          onClick={() => setPhotoIndex(actualIdx)}
+                          aria-label={`View photo ${actualIdx + 1}: ${photo.alt}`}
+                          transition={{ duration: 0.4, ease: EASE }}
+                          className={`group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-[6px] border bg-[#1A120B] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                            isFeaturedSlot
+                              ? "border-[#C5A059]/75 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                              : "border-[#C5A059]/25 opacity-85 hover:opacity-100"
+                          }`}
+                        >
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            loading="eager"
+                            sizes="(max-width: 1024px) 28vw, 18vw"
+                            className={`object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                              photo.objectPosition ?? "object-center"
+                            }`}
+                          />
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Dot Indicators + GALLERY · AUTO-SCROLLING Caption */}
+                  <div className="mt-3.5 flex flex-col items-center gap-1.5">
+                    <div
+                      role="tablist"
+                      aria-label={`${activePillar.title} photos`}
+                      className="flex items-center gap-2"
+                    >
+                      {[0, 1, 2].map((dotIdx) => {
+                        const isCurrent = photoIndex === dotIdx;
+                        return (
+                          <button
+                            key={dotIdx}
+                            type="button"
+                            role="tab"
+                            aria-selected={isCurrent}
+                            aria-label={`Show photo ${dotIdx + 1} of 3`}
+                            onClick={() => setPhotoIndex(dotIdx)}
+                            className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 focus:outline-none ${
+                              isCurrent
+                                ? "w-4 bg-[#C5A059]"
+                                : "w-1.5 bg-[#C5A059]/35 hover:bg-[#C5A059]/70"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                    <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#C5A059]/75">
+                      GALLERY &middot; AUTO-SCROLLING
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
-
-      {/* Mobile / Touch Vertical Floating Modal (< md) */}
-      <AnimatePresence>
-        {activeMobileCard && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={closeMobileModal}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${activeMobileCard.title} inclusions`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm md:hidden"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.97 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                transition: { duration: 0.24, ease: POPOVER_EASE },
-              }}
-              exit={{
-                opacity: 0,
-                y: 8,
-                scale: 0.98,
-                transition: { duration: 0.16, ease: "easeIn" },
-              }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-[320px] max-w-full rounded-md border border-[#C5A059]/45 bg-[#1A120B]/92 p-5 text-[#F7F1E5] shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:w-[340px]"
-            >
-              <PopoverContent
-                pillar={activeMobileCard}
-                onNavigate={closeMobileModal}
-                onClose={closeMobileModal}
-                showCloseButton
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
